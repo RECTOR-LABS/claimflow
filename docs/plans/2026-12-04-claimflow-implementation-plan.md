@@ -173,9 +173,9 @@ curl -s -H "x-cg-pro-api-key: $(grep '^COINGECKO' ~/Documents/secret/claimflow/.
 | jq '{checkedAt: (now | todate), plan, rate_limit_request_per_minute, monthly_call_credit, current_remaining_monthly_calls}' \
 | tee evidence/day-1/g1-analyst-key.json
 ```
-Expected output: `"plan"` is `"analyst"`, `rate_limit_request_per_minute` ≥ 500. The key itself never appears in output.
+Expected output: HTTP 200 with `rate_limit_request_per_minute` ≥ 500 and `monthly_call_credit` ≥ 500,000 — the Analyst entitlements. The `plan` field is a free-form string (CoinGecko's own OpenAPI example reads `"Other"`); gate on the entitlement fields, not the plan string. The key itself never appears in output.
 
-- [ ] **Step 2: Fail action.** If the plan is not `analyst` or the call 401s: stop — "no build without confirmed access" (SPEC §3.1). Report BLOCKED; the controller holds the lane for RECTOR.
+- [ ] **Step 2: Fail action.** If the call 401s, or the entitlements fall short (rate limit < 500 or monthly credit < 500,000): stop — "no build without confirmed access" (SPEC §3.1). Report BLOCKED; the controller holds the lane for RECTOR. *(Controller ruling, 2026-12-04: the original `plan == "analyst"` string check was a wrong serialization assumption — the key returns `"plan": "Other"` with full Analyst entitlements; see the lane ledger and `evidence/day-1/g1-analyst-key.json`.)*
 
 - [ ] **Step 3: Commit**
 

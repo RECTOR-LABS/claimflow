@@ -149,9 +149,71 @@ Rule: the demo includes ≥ 1 rejected/no-claim path and never cuts from failure
 
 Same bar as `SPEC-FE.md` §8, from the design side: keyboard-complete flows; status never color-only (enum text + icon + color); AA contrast in both embed themes; 360px card without horizontal scroll; the claim sentence as first content element (screen-reader priority); tables with captions; focus visible on all interactive elements; no essential content behind animation or client JS.
 
-## 11. Visual language (constraints, not brand book)
+## 11. Design language (adopted system)
 
-- Typography: system stack or one self-hosted face; tabular numerals for all computed values.
-- The claim card is monochrome-first with one accent for status; it must remain legible when screenshotted into a newsletter (the shareability surface).
-- Embed themes: light/dark only; no theming surface beyond that.
-- No marketing chrome on public claim surfaces — the card reads like a citation, not an ad.
+Adopted design language, extracted and re-expressed from three reference products (see `DESIGN-ADR.md` ADR-013 for the stack decision and license discipline):
+
+- **cal.com/cal.com** (MIT): semantic surface/text/border tiers, `@theme inline` token architecture shared with embeds, `EmptyScreen` + content-wrapping Skeleton trio, brand-color → CSS-var runtime injection with WCAG-auto brand text, `CustomClassNames` embedder escape hatch, `font-cal text-2xl` + `text-sm text-subtle` section-header unit, crisp 4px-base radii scale.
+- **dub** (AGPL — patterns/values only, **no source copied**): 3-tier `bg/border/content` naming scheme, status scales, class dark mode with zero per-component `dark:` overrides, `cubic-bezier(0.16,1,0.3,1)` motion vocabulary with 2px micro-offsets, `fade-in-blur` page entrances, Button kbd-chip `shortcut` affordance, modal→drawer duality, URL-serialized filter system, keyboard-shortcut registry, `hover:ring-4 ring-border-subtle` soft hover ring.
+- **Tremor Raw (Apache-2.0, copy-in allowed with retained headers) + shadcn/ui (MIT)**: KPI card anatomy (metric + delta Badge + baseline), Tracker strip, BarList, CategoryBar, `ChartContainer`/`ChartConfig` per-chart series vars, `tabular-nums` on every number, right-aligned formatted values, delta badges keyed to direction.
+
+### 11.1 Semantic token vocabulary
+
+Tiers are declared once in `tokens.css` (`:root` + `.dark`, OKLCH) and exposed via `@theme inline` (`SPEC-FE.md` §1.2). Utility names map 1:1 to tokens; **no raw color utilities anywhere**.
+
+| Family | Tokens | Notes |
+|---|---|---|
+| Background | `background` / `muted` / `subtle` / `emphasis` / `inverted` | `emphasis` for skeletons + icon chips; `inverted` flips with theme |
+| Content | `foreground` / `subtle` / `muted` / `emphasis` | headings `foreground-emphasis`; body `foreground`; descriptions `subtle`; placeholders/disabled `muted` |
+| Border | `subtle` / `default` / `emphasis` | dividers `subtle`; inputs/cards `default`; hover/focus `emphasis` |
+| Brand quad | `primary` / `primary-emphasis` / `primary-subtle` / `primary-text` | `primary-text` auto-picked black/white by WCAG ≥ 4.5:1 |
+| Status pairs | `info` / `success` / `warning` / `destructive` — each `*-subtle` (washes, badges bg) + `*-emphasis` (badge text, CTAs) | status enum maps: `monitoring`=info, `claim-detected`=success, `blocked`/`no-claim`=warning/destructive per §9.2 reason severity; status is **never color-only** (enum text + icon) |
+| Visualization | `chart-1` … `chart-7` (+ `muted` for empty frames) | divergence target vs peer-median series; per-chart scoped via `ChartStyle` |
+
+Claim card register: **monochrome-first** — `background`/`foreground`/`border` + brand quad only; status pairs appear solely on the verification row and evidence grade. It must stay legible screenshotted into a newsletter.
+
+### 11.2 Typography
+
+- **Display face** (one open-licensed face, e.g. Satoshi — Cal Sans excluded as Cal.com brand font) on `--font-display`: every page heading, edition title, claim-sentence headline; used at `text-2xl` with `text-foreground-emphasis`.
+- **UI face: Inter** on `--font-sans`: all body, controls, tables. Body `text-sm`; step/field descriptions `text-sm text-subtle`.
+- **Numeric: `tabular-nums` mandatory** on every computed value, table cell, delta, chart axis; `font-mono tabular-nums` for the formula block and hashes. Content hierarchy leans on the 4-step content scale, not font-size inflation.
+- Dense labels/kbd chips: `text-2xs` (0.625rem). Anti-aliased body; `::selection` tinted with `primary-subtle`.
+
+### 11.3 Radii, borders, shadows
+
+- Radii: base 4px; buttons/inputs 10px (`rounded-lg`/`rounded-[10px]`); cards and modals `rounded-2xl`; chips/badges `rounded-md`. Crisp, low-radius look (cal.com register) — the citation, not an app-store card.
+- Borders 1px everywhere; `border-subtle` is the default UI hairline, `border-default` on inputs, `border-emphasis` on hover/focus.
+- Shadows named, not random: `shadow-outline-gray-{rested,hover,active,focused}` rest→press→focus elevation scale on buttons/inputs; `shadow-dropdown` for menus/popovers; hover affordance is dub's **soft ring** (`hover:ring-4 hover:ring-border-subtle`), not a growing shadow.
+
+### 11.4 Motion vocabulary
+
+Named, reused animations — nothing ad hoc:
+
+| Name | Spec | Where |
+|---|---|---|
+| `fade-in-up` | 600ms `cubic-bezier(.21,1.02,.73,1)`, translateY(2px→0) + opacity | page/section entrances; **the claim card reveal** (§11.6) |
+| `fade-in-blur` | 500ms blur(4px→0) + opacity | edition/watchlist page entrances (marketing register only) |
+| `scale-in` | 200ms scale(.96→1) + opacity | dialogs, popovers |
+| `slide-*-fade` | 200ms, 2px offset | sheets, tooltips, drawers |
+| `accordion-down/up` | 300ms on Radix `--radix-accordion-content-height` | evidence bundle tree |
+
+Rules: one easing family (`cubic-bezier(0.16,1,0.3,1)` unless named otherwise); transform + opacity only — never `transition: all`, never animating width/height/top/left; **every animation declares a `prefers-reduced-motion` fallback** rendering the final state instantly. The embed contains no animation at all (script-free, static CSS).
+
+### 11.5 State matrix (8 control states)
+
+Every interactive control (Button, Input, Select, Tabs, Tracker block, filter chip) is designed across: **rested / hover / active / focused / disabled / loading / success / error** — via the named shadow scale, `border-emphasis` focus, `ring-border-subtle` hover, sonner-linked loading (spinner in-button for form submits), and status-pair washes for success/error. Loading/empty/error are designed **first-class moments**, not leftovers:
+
+- **Loading:** Skeleton components wrap real content shape (never generic spinner rows); chart frames reserve `aspect-video bg-muted/50` before data (zero layout shift).
+- **Empty:** one EmptyScreen pattern (dashed `border-subtle` card, emphasis-circle icon, display-face headline, one CTA) on every list surface.
+- **Error:** the failure gallery (`§5`) — each is a designed moment. The **no-claim edition is the flagship**: "a state of the evidence" — evidence-bar statement, per-member rejection reasons, the week's aggregate facts (structural breaks, spread percentiles, bucket counts) laid out with the same typographic care as a claim edition. A week without a claim reads as rigor, not absence.
+- **Error boundaries** per card/row (failure isolation): a blocked member's gallery state renders inline on its watchlist row; sibling rows are unaffected.
+
+### 11.6 Signature moment — the claim card reveal
+
+A published claim assembles itself as **one inspectable artifact**: on `/claims/{id}` (and on the embed's first paint, via static CSS opacity only), the card enters with `fade-in-up`, then the formula block, verification Tracker strip, `asOf`/`cohortHash` context row, and counterargument resolve in sequence (staggered 80ms; reduced-motion: all present immediately). The composition communicates the product thesis — formula → evidence → counterargument, nothing hidden — and the same card is copyable as a script-free embed. The reveal never delays content: the claim sentence is the first content element and visible without animation under `prefers-reduced-motion`, and the embed renders fully formed (no-JS contract).
+
+### 11.7 Constraints carried forward
+
+- The claim card is monochrome-first with one accent for status (§11.1); no marketing chrome on public claim surfaces — the card reads like a citation, not an ad.
+- Embed themes: light/dark only via the shared token file; no other theming surface (issuer brand theming enters only through the §1.5 CSS-var injection contract).
+- Charts deliberately minimal (descope #4 unchanged): one divergence chart + peer-path table; Tremor Tracker/BarList appear only as micro-viz (stage progression, rejection breakdowns), never as dashboard furniture.

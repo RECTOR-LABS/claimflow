@@ -115,6 +115,27 @@
 
 ---
 
+## ADR-013: UI stack and design-language adoption — shadcn/ui + Tailwind CSS v4 + Radix UI — `Accepted`
+
+**Context.** The docs baseline left the UI visual language as constraints only (`SPEC-UIUX.md` v1.0 §11 "constraints, not brand book"). With a 68-submission field, "minimal just-works" styling is a differentiator failure: judges see the claim card as the shareable artifact, and default-styled forms or unstyled failure states read as AI slop. The embed's zero-script contract and the honest-failure gallery both need a token system that survives theming, dark mode, and 360px rendering.
+
+**Decision.**
+
+1. **Stack (pinned):** shadcn/ui in the **new-york-v4** registry style (copy-in components we own — no runtime UI dependency), built on **Radix UI** primitives, styled with **Tailwind CSS v4** CSS-first config (`@import "tailwindcss"`, `@theme inline`, `@custom-variant dark`, `tw-animate-css`); CVA + `cn()` conventions; shadcn `chart.tsx` over Recharts; Lucide icons; sonner (bottom-center, `toast.promise` on editor mutations); cmdk command palette. `SPEC-FE.md` §1.1.
+2. **Token architecture:** one `styles/tokens.css` — semantic OKLCH CSS vars in `:root`/`.dark` (bg/content/border tiers in the cal/dub scheme, brand quad, subtle+emphasis status pairs, `chart-1..7` series), exposed via `@theme inline`; class dark mode; components contain **zero** `dark:` overrides for semantic colors and zero raw color utilities.
+3. **Design language adopted, per reference:**
+   - **cal.com** (verified MIT as cal.diy): the `@theme inline` tier system, `EmptyScreen`/Skeleton/Command trio, `font-cal text-2xl` + `text-sm text-subtle` section-header unit, 4px-base radii scale, named `shadow-outline-gray-*` state scale, and — load-bearing for ClaimFlow — the **embed theming architecture**: components reading only CSS vars, `tokens.css` shared with the embed scope, `brandColor`/`darkBrandColor` → runtime var injection with WCAG-auto brand text, `CustomClassNames`-style escape hatch (`SPEC-FE.md` §1.5). The claim card IS an embed artifact; this decision makes that literal.
+   - **dub** (AGPL-3.0): the 3-tier `bg/border/content` naming scheme and status-scale *values*, class dark mode with no per-component overrides, the `cubic-bezier(0.16,1,0.3,1)` motion vocabulary with 2px micro-offsets, `fade-in-blur` entrances, Button kbd-chip `shortcut` affordance, modal→drawer duality, the URL-serialized filter system, and the keyboard-shortcut registry. **License exclusion:** dub is AGPL-viral — no TSX/CSS source file is copied, including `themes.css`; token values and patterns are facts, re-expressed in our own `@theme` block.
+   - **Tremor Raw (Apache-2.0) + shadcn/ui (MIT):** KPI card anatomy (metric + delta Badge + baseline), Tracker strips for claim-stage progression and persistence, BarList for rejection/staleness breakdowns, `ChartContainer`/`ChartConfig`/`ChartStyle` per-chart series vars, and the `tabular-nums`/right-aligned-value discipline. Tremor files may be copied in with retained `// Tremor X [v1.0.0]` headers; shadcn registry components are MIT copy-in.
+4. **Design language register:** `SPEC-UIUX.md` §11 now specifies the full system — token vocabulary, Inter + one open display face (Cal Sans excluded — Cal.com brand font), radii/shadows, named motion set with `prefers-reduced-motion` fallbacks everywhere, the 8-state control matrix, designed loading/empty/error per surface, and the signature moment: **the claim card reveal** — a published claim assembling formula, sources, `asOf`, confidence-grade, and counterargument as one inspectable, embeddable artifact.
+5. **Binding anti-slop floor** (review checklist, `SPEC-FE.md` §1.4): every color/font through declared tokens; never `transition: all`; transform/opacity-only animation; `:focus-visible` on every interactive element; one primary button style; capped centered container; no card-inside-card, no purple-blue gradients, no tracked-caps labels; WCAG AA in both themes; status never color-only.
+
+**Alternatives considered.** Hand-rolled Tailwind theme without a component system — rejected: reimplementing Radix-grade a11y (focus management, `aria-*`, reduced motion) across Dialog/Popover/Select under a 14-day clock is where slop actually comes from. Tailwind v3 preset approach (dub's config-file shape) — rejected: target is v4 CSS-first; adopt the token *schema*, not the config file. Mantine/Chakra — rejected: copy-in ownership and Recharts alignment favor shadcn; also their theming engines assume JS, conflicting with the script-free embed. Copying cal.com/dub component files wholesale — rejected for dub (AGPL) and deliberately limited for cal.com (patterns re-implemented in our own shadcn-based components; only token structure adopted verbatim-in-spirit).
+
+**Consequences.** Implementation must stand up `tokens.css` + the shadcn component set before any screen (the design language is a Day-0 artifact, not polish); the embed ships a static-CSS projection of the same tokens, so token additions must keep the inline-CSS payload ≤ ~50 KB (`SPEC-FE.md` §9). License hygiene is enforced at review: copied Tremor headers retained, a LICENSE mention for shadcn/Tremor, and no dub-derived source anywhere.
+
+---
+
 ## 10. Open RECTOR decisions (recommended defaults)
 
 Ratification of these is a precondition to any implementation plan; defaults below are the builder's recommendation, not approvals:

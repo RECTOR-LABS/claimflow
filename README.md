@@ -5,6 +5,7 @@
 ClaimFlow compiles one narrow, hard-to-fake question — *has one tokenized-RWA issuer's cumulative price path disconnected from the leave-one-out median path of its peer issuers?* — into one reproducible claim edition: one claim card, one short weekly note, one counterargument, and one hash-pinned evidence bundle. It is not a tokenization/venue/holder matrix (the Builder Kit recipe, RWAstats), not a peg-premium monitor (Stocklana), and not a launch-survival board (SHED); the formula, cohort freeze, fail-closed gates, and evidence bundle are the product, not the styling.
 
 **Track:** Superteam Earn × CoinGecko "Long Tail" hackathon — Analytics, Data & Media with CoinGecko Data.
+**UI stack (pinned):** shadcn/ui (new-york-v4) + Tailwind CSS v4 (CSS-first `@theme inline`, semantic OKLCH tokens, class dark mode) + Radix UI primitives; Recharts via the shadcn chart kit; Lucide icons; sonner toasts; cmdk command palette. Design language adopted from cal.com (embed/token architecture, MIT), dub (token/motion vocabulary — patterns and values only; dub is AGPL, no source copied), and Tremor Raw (Apache-2.0, copy-in with retained headers) + shadcn/ui (MIT) — see [`docs/DESIGN-ADR.md`](docs/DESIGN-ADR.md) ADR-013.
 **Status:** docs-only baseline. This repository currently contains the complete specification package only. No product code, dependencies, or deployment exist yet; see [Status](#8-status) and [Phased roadmap](#3-phased-roadmap).
 
 ---

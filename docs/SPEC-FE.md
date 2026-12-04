@@ -5,13 +5,81 @@
 
 ---
 
-## 1. Frontend architecture
+## 1. Frontend architecture and UI stack
 
 Server-rendered-first React (Next.js 15 App Router, TypeScript — stack per `SPEC-BE.md` §1.1). Pages are server components fetching through the **internal read API only**. The browser never calls CoinGecko, Jupiter, or Solana RPC: the Analyst key is server-side (ADR-002/ADR-008), and every number the UI shows is a computed field that arrived from the evaluation service — the FE never derives, formats-with-logic, or re-computes a headline value.
 
+### 1.1 UI stack (pinned)
+
+| Layer | Choice | Version/pin |
+|---|---|---|
+| Component system | **shadcn/ui**, new-york-v4 registry style (copy-in source components we own) | `pnpm dlx shadcn@latest add …` at `new-york-v4`; Radix flavor is canonical |
+| Primitives | **Radix UI** (`@radix-ui/react-*`) under every interactive shadcn component | current major |
+| Styling | **Tailwind CSS v4**, CSS-first config: `@import "tailwindcss"`, `@theme inline` mapping, `@custom-variant dark (&:is(.dark *))` (class dark mode), `tw-animate-css` (not `tailwindcss-animate`) | v4.x |
+| Variants/util | CVA (`class-variance-authority`) + `cn()` = `twMerge(clsx(...))` on every component | ^0.7 |
+| Charts | shadcn `chart.tsx` (Recharts, `ChartContainer`/`ChartConfig`/`ChartStyle` series vars) | recharts ^3 |
+| Icons | Lucide (`lucide-react`) — **never emoji as icons** | current |
+| Toasts | sonner, bottom-center, `toast.promise` on every editor mutation | current |
+| Command palette | `cmdk` via shadcn Command (⌘K over claims/watchlist/editor routes) | current |
+
+Fonts: Inter (UI face) + one open-licensed display face on the display role (`SPEC-UIUX.md` §11). Cal Sans is explicitly excluded (Cal.com brand font).
+
+### 1.2 Token architecture (Tailwind v4 `@theme inline`)
+
+One `styles/tokens.css` is the single source of truth — deliberately structured so the embed scope shares it (cal.com embed pattern). It declares semantic CSS variables in `:root` and `.dark` (OKLCH), then exposes them through `@theme inline` so utilities resolve to runtime vars:
+
+```css
+@theme inline {
+  --color-background: var(--background);   /* bg tiers: background / muted / subtle / emphasis / inverted */
+  --color-foreground: var(--foreground);   /* content tiers: foreground / subtle / muted / emphasis */
+  --color-border-*: var(--border-*);       /* subtle / default / emphasis */
+  --color-primary: var(--primary);         /* brand quad: primary / primary-emphasis / primary-subtle / primary-text */
+  --color-info / success / warning / destructive  /* subtle+emphasis pairs each */
+  --color-chart-1 … --color-chart-7;       /* visualization series */
+}
+```
+
+Consequences (binding): components read **only** CSS vars — no raw color utilities (`bg-neutral-800`-style literals are lint-banned); dark mode adds **zero** `dark:` overrides to components because both themes live in the token values (only the brand-inversion button, if any, may use explicit `dark:`). The embed route inlines the same token values as static CSS (§1.4).
+
+### 1.3 Component inventory (shadcn components per surface)
+
+| Surface | shadcn/ui components |
+|---|---|
+| Watchlist `/` | Card (KPI row: metric + delta Badge + baseline), Tracker strip per member (claim-stage progression), Badge (status enum + delta), Empty, Skeleton, Tooltip, Attribution primitives |
+| Workspace `/rwa/{id}` | Tabs, Card, Table, Badge, Alert (budget/gate callouts), Progress, Separator, Select (RWA selector), Skeleton, sonner |
+| Cohort review | Table (pinned columns), Badge (exclusion reasons), Alert (floor warnings), Tooltip |
+| Evaluation detail | ChartContainer + AreaChart (divergence), ChartTooltipContent/ChartLegendContent, Table (peer paths), Tracker (persistence snapshots), Badge |
+| Claim card | Card, Badge (evidence grade, status), Separator, Tracker (verification row), custom formula block (`font-mono tabular-nums`), Attribution |
+| Evidence inspector | Accordion (bundle tree), Table (per-field provenance), Code/copy-button, Alert, Badge |
+| Weekly edition | Typography-prose, Card, Alert (state-of-the-evidence), BarList (rejection/staleness breakdowns), Badge, Attribution |
+| Embed `/embed/{id}` | **None imported** — server-rendered markup consuming the same CSS vars (§1.4); card anatomy mirrored manually |
+| Methodology | Typography-prose, Table, Callout-style Alert |
+| Editor flows | Field/FieldGroup form kit (shadcn composition rule — not raw Label+Input pairs), RadioGroup (rubric 0–2), Dialog (approve/reject + reason), Sheet (dossier review), Switch, sonner (`toast.promise`), Command (⌘K navigation), Kbd (shortcut chips in buttons) |
+
+State trio everywhere lists appear: Skeleton (loading, wrapping real content shape), Empty (dashed-border empty screen per cal.com `EmptyScreen` pattern), status-specific Alert (failure gallery, `SPEC-FE.md` §5).
+
+### 1.4 Interactions, motion, a11y (binding conventions)
+
+- **Motion vocabulary:** named animations only (`fade-in-up`, `scale-in`, `slide-*-fade` with a 2px micro-offset), one shared easing `cubic-bezier(0.16, 1, 0.3, 1)`; never `transition: all`; never animate `width/height/top/left` — transform + opacity only. Every animation has a `prefers-reduced-motion` fallback that renders the end state.
+- **Focus:** `:focus-visible` ring (`ring-2 ring-offset-1`) on **every** interactive element; keyboard operable end to end (`SPEC-FE.md` §8 unchanged and binding).
+- **One primary button style** (brand-inverted); secondary/outline/danger as the only other CVA variants.
+- **Layout:** capped centered container (`max-w-wrapper`); no card-inside-card nesting; no purple-blue gradients; no tracked-caps labels.
+- **States:** 8-state control matrix per `SPEC-UIUX.md` §11.5; designed loading/empty/error per surface (`SPEC-FE.md` §5) — never spinner-forever, never blank.
+- **Contrast:** WCAG AA text and UI components in both themes (§8); status never color-only (enum text + icon + color).
+
+### 1.5 Embed theming implementation contract
+
+The claim card IS an embed artifact (cal.com architecture, adopted per `DESIGN-ADR.md` ADR-013):
+
+1. **Components read only CSS vars** — claim-card and all shared components contain no literal colors; they resolve `var(--primary)`, `var(--background)`, etc., so the same component tree renders themed in-app and in-embed.
+2. **`tokens.css` shared with embed scope** — the embed page inlines the same token declarations (light defaults + `.dark` overrides) as static CSS inside its own document/shadow root; shadow-DOM-compatible by construction (vars on `:host`/root, never `document.documentElement` assumptions).
+3. **Per-issuer/per-edition brand theming** — DB carries `brandColor`/`darkBrandColor` (hex) per issuer/edition; server validates/normalizes the hex, generates a small brand ramp (deterministic lighten/darken map), picks `--primary` (mid), `-emphasis`/`-subtle` (light/dark variants), and **auto-selects `--primary-text` (black or white) by WCAG luminance contrast ≥ 4.5:1**; injects these as runtime CSS vars on the embed scope only. A paste of any brand color can never break contrast.
+4. **Escape hatch** — a `CustomClassNames`-style prop exposes named card regions (`card`, `claimSentence`, `verificationRow`, `counterargument`, `attribution`, …) so embedders restyle without forking; classes merge via `cn()` last.
+5. **Script-free invariant unchanged** — theming is pure CSS-var injection at render; the embed remains zero-script (`SPEC-FE.md` §9).
+
 Two client-side islands exist by design:
 
-1. **Workspace interactivity** — RWA selector, editor forms (small client components; a light chart lib is permitted here only).
+1. **Workspace interactivity** — RWA selector, editor forms, divergence chart (shadcn `chart.tsx` over Recharts — the permitted chart lib).
 2. **Nothing else.** The embed route (`/embed/[claimId]`) is a server-rendered document with **zero scripts, zero cookies, zero third-party requests** — SVG rendered server-side, links for text/JSON versions.
 
 Public pages are read-only, no login, no cookies. Editor actions run behind the authenticated editor session with CSRF.

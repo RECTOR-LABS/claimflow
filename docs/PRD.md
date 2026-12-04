@@ -97,6 +97,7 @@ The judge path sits inside the K = 3 multi-RWA watchlist (§5.2, goal 9): the ju
 7. Reproducible by a stranger: sanitized evidence bundle, formula version, independent recomputation path, ≤ 15-minute clean-clone setup.
 8. **Amended cadence:** hourly snapshots (not the SPEC's original 15-minute default) satisfy the three-snapshot/≥ 5-minute persistence rule with 3× fewer calls; audit events begin as an append-only table, not a hash-chain subsystem.
 9. **Multi-RWA watchlist (promoted from production v1):** K = 3 configurable candidate RWAs (env/config; final set ratified by RECTOR at Day-1 from the selection dossier), each monitored through the identical cohort pipeline; per-RWA fail-closed status rows (`monitoring` / `no-claim` / `claim-detected` / `blocked` + reason); one canonical published edition per cycle by the deterministic selection rule — first qualifying claim by strongest `|z|`, then highest cohort qualified 24h USD volume tiebreak; an all-K-no-claim cycle still yields the honest no-claim edition. Budget: ≤ 25 calls/evaluation per RWA, ≤ 75 per cycle.
+10. **World-class UI bar:** the surface is built on shadcn/ui (new-york-v4) + Tailwind CSS v4 + Radix UI with an adopted design language (cal.com embed architecture, dub token/motion vocabulary, Tremor Raw + shadcn data-viz — `DESIGN-ADR.md` ADR-013): every screen token-driven, every failure a designed moment, the claim-card reveal as the shareable signature moment. The embed's zero-script contract (`SPEC-FE.md` §9) is untouched by theming.
 
 ### 5.3 Day-1 gates (preconditions, external)
 
@@ -153,7 +154,7 @@ Classification legend: **PROMOTE-TO-GOAL** = becomes a production v1 goal · **K
 
 Permanent non-goals (all phases): wallet connection/signing/payments/swaps; investment advice, price targets, convergence expectations, arbitrage instructions; a screener for every RWA; a full corporate-action engine, proof-of-reserves, or NAV calculator; general AI chat or autonomous agents; a CMS or public submission platform; native mobile, browser extension, podcast generation.
 
-Anti-goals (failure even if technically working): pretty-but-empty cards; fabricated confidence (probabilities/p-values/"safe" badges); silent unit collapse; launch-survival drift; premium-table drift; thin-LLM drift; success theater; secret leakage; recipe reskin.
+Anti-goals (failure even if technically working): pretty-but-empty cards; fabricated confidence (probabilities/p-values/"safe" badges); silent unit collapse; launch-survival drift; premium-table drift; thin-LLM drift; success theater; secret leakage; recipe reskin; a "minimal just-works" UI (default-styled forms, raw color utilities, unstyled failure states) — the design bar is the adopted system of goal 10 (`SPEC-UIUX.md` §11), not a bootstrap-gray afterthought.
 
 ## 9. Success metrics
 
@@ -177,6 +178,7 @@ No predictive-accuracy or convergence claims are made or measured at any phase: 
 | CoinGecko revision drift (2-day revision window) | Medium | Revision reconciliation job, versioned evaluations, no silent rewrites |
 | Rate-limit exhaustion mid-run | Medium | Budget ceiling (25 calls/evaluation per RWA, ≤ 75 per cycle across the watchlist), backoff, stop-on-exhaustion, no partial publication |
 | Key exposure | Critical | Single-key policy, server-only secrets, secret scanning, redaction; rotation incident process |
+| Design system slips into AI slop under deadline pressure | Medium | Adopted system is pinned and binding (`DESIGN-ADR.md` ADR-013; `SPEC-FE.md` §1.1/§1.4, `SPEC-UIUX.md` §11): tokens only, named animations with reduced-motion fallbacks, designed states per surface — anti-slop floor is a review checklist, not taste |
 
 ## 11. Editorial policy (all copy)
 

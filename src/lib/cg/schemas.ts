@@ -1,0 +1,126 @@
+import { z } from "zod";
+
+// CoinGecko response schemas for the five load-bearing REST endpoints
+// (SPEC-BE §4.1). Every object is a loose object: unknown extra fields pass
+// through, while a missing or mistyped load-bearing field throws
+// (SCHEMA_DRIFT, SPEC-BE §4.2). Keys keep the API's own snake_case so the
+// inferred types match raw payloads and recorded fixtures one to one.
+
+const AssetTypeSchema = z.enum(["stock", "commodity", "etf"]);
+
+export const RwaListSchema = z.array(
+  z.looseObject({
+    id: z.string(),
+    symbol: z.string(),
+    name: z.string(),
+    asset_type: AssetTypeSchema,
+  }),
+);
+
+const RwaTokenSchema = z.looseObject({
+  id: z.string(),
+  symbol: z.string(),
+  name: z.string(),
+  // Record of network name -> contract address.
+  platforms: z.record(z.string(), z.string()),
+  issuer_details: z.looseObject({ id: z.string(), name: z.string() }),
+  perps_market_data: z
+    .looseObject({
+      volume_24h: z.number().nullable(),
+      open_interest_24h: z.number().nullable(),
+    })
+    .optional(),
+});
+
+export const RwaDetailSchema = z.looseObject({
+  id: z.string(),
+  symbol: z.string(),
+  name: z.string(),
+  asset_type: AssetTypeSchema,
+  image: z.looseObject({
+    thumb: z.string().optional(),
+    small: z.string().optional(),
+    large: z.string().optional(),
+  }),
+  web_slug: z.string(),
+  tokens: z.array(RwaTokenSchema),
+  // Aggregated onchain tokenized market — never the underlying spot market.
+  tokenized_market_data: z
+    .looseObject({
+      current_price: z.number().nullable(),
+      market_cap: z.number().nullable(),
+      total_volume: z.number().nullable(),
+      high_24h: z.number().nullable(),
+      low_24h: z.number().nullable(),
+      price_change_24h: z.number().nullable(),
+      price_change_percentage_24h: z.number().nullable(),
+      market_cap_change_24h: z.number().nullable(),
+      market_cap_change_percentage_24h: z.number().nullable(),
+      last_updated: z.string(),
+    })
+    .optional(),
+  last_updated: z.string(),
+});
+
+const MarketRowSchema = z.looseObject({
+  id: z.string(),
+  symbol: z.string(),
+  name: z.string(),
+  current_price: z.number(),
+  total_volume: z.number(),
+  last_updated: z.string(),
+});
+
+export const CoinsMarketsSchema = z.array(MarketRowSchema);
+
+const PricePointSchema = z.tuple([z.number(), z.number()]);
+
+export const MarketChartSchema = z.looseObject({
+  prices: z.array(PricePointSchema),
+  market_caps: z.array(PricePointSchema),
+  total_volumes: z.array(PricePointSchema),
+});
+
+const TickerSchema = z.looseObject({
+  base: z.string(),
+  target: z.string(),
+  market: z.looseObject({
+    name: z.string(),
+    identifier: z.string(),
+    has_trading_incentive: z.boolean().optional(),
+    logo: z.string().optional(),
+  }),
+  last: z.number(),
+  volume: z.number(),
+  // 2% orderbook depth; present only when depth=true.
+  cost_to_move_up_usd: z.number().optional(),
+  cost_to_move_down_usd: z.number().optional(),
+  converted_last: z.looseObject({ usd: z.number() }),
+  converted_volume: z.looseObject({ usd: z.number() }),
+  // Null when the venue reports no orderbook spread.
+  bid_ask_spread_percentage: z.number().nullable(),
+  timestamp: z.string(),
+  // Null when never traded / never fetched; null fails the venue floors
+  // downstream (≤ 15 min / ≤ 5 min recency) instead of being coerced.
+  last_traded_at: z.string().nullable(),
+  last_fetch_at: z.string().nullable(),
+  is_anomaly: z.boolean(),
+  is_stale: z.boolean(),
+  trade_url: z.string().nullable(),
+  token_info_url: z.string().nullable(),
+  coin_id: z.string(),
+  target_coin_id: z.string().nullable(),
+  coin_mcap_usd: z.number(),
+});
+
+export const RwasTickersSchema = z.looseObject({
+  name: z.string(),
+  tickers: z.array(TickerSchema),
+});
+
+export type RwaList = z.infer<typeof RwaListSchema>;
+export type RwaDetail = z.infer<typeof RwaDetailSchema>;
+export type MarketRow = z.infer<typeof MarketRowSchema>;
+export type MarketChart = z.infer<typeof MarketChartSchema>;
+export type TickerPage = z.infer<typeof RwasTickersSchema>;
+export type Ticker = z.infer<typeof TickerSchema>;

@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "/rwas/1-800-flowers-com/tickers?depth=true&dex_pair_format=symbol",
+    "capturedAt": "2026-12-04T22:01:11.503Z"
+  },
+  "data": {
+    "name": "1-800-Flowers.Com",
+    "tickers": [
+      {
+        "base": "FLWS",
+        "target": "USDC",
+        "market": {
+          "name": "Raydium (CLMM)",
+          "identifier": "raydium-clmm",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/1421/small/raydium.jpeg?1707371905"
+        },
+        "last": 1.4618290801,
+        "volume": 12.826984,
+        "cost_to_move_up_usd": 764.6464161320183,
+        "cost_to_move_down_usd": 762.3489127186291,
+        "converted_last": {
+          "btc": 0.00003038,
+          "eth": 0.00097744,
+          "usd": 1.46
+        },
+        "converted_volume": {
+          "btc": 0.00038974,
+          "eth": 0.01253759,
+          "usd": 18.72
+        },
+        "bid_ask_spread_percentage": 0.607946,
+        "timestamp": "2026-12-04T20:05:03+00:00",
+        "last_traded_at": "2026-12-04T20:05:03+00:00",
+        "last_fetch_at": "2026-12-04T21:58:50+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "1-800-flowers-com-backpack-securities",
+        "target_coin_id": "usd-coin",
+        "coin_mcap_usd": 65054.51580646573
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "/coins/markets?vs_currency=usd&ids=1-800-flowers-com-backpack-securities",
+    "capturedAt": "2026-12-04T22:01:04.984Z"
+  },
+  "data": [
+    {
+      "id": "1-800-flowers-com-backpack-securities",
+      "symbol": "flws",
+      "name": "1-800-FLOWERS.COM (Backpack Securities)",
+      "image": "https://coin-images.coingecko.com/coins/images/102178919/large/FLWS.png?1790689153",
+      "current_price": 1.46,
+      "market_cap": 65055,
+      "market_cap_rank": 6169,
+      "fully_diluted_valuation": 65055,
+      "total_volume": 18.72,
+      "high_24h": 1.6,
+      "low_24h": 1.46,
+      "price_change_24h": -0.11308284062899499,
+      "price_change_percentage_24h": -7.18988,
+      "market_cap_change_24h": -5040.1297110689775,
+      "market_cap_change_percentage_24h": -7.19046,
+      "circulating_supply": 44570.243222,
+      "total_supply": 44570.243222,
+      "max_supply": null,
+      "ath": 3.08,
+      "ath_change_percentage": -52.60967,
+      "ath_date": "2026-10-28T22:37:50.000Z",
+      "atl": 1.46,
+      "atl_change_percentage": 0.00464,
+      "atl_date": "2026-12-04T21:35:10.000Z",
+      "roi": null,
+      "last_updated": "2026-12-04T21:59:52.000Z"
+    }
+  ]
+}

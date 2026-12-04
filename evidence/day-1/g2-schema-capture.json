@@ -1,0 +1,32 @@
+{
+  "/rwas/list": {
+    "ok": true,
+    "fieldCount": 1584,
+    "capturedAt": "2026-12-04T22:00:58.054Z",
+    "responseHash": "85d81e05543c9d4b84500cabefd06cbbba43fa786281cb9bbee621b27fa90053"
+  },
+  "/rwas/{id}": {
+    "ok": true,
+    "fieldCount": 2,
+    "capturedAt": "2026-12-04T22:01:01.504Z",
+    "responseHash": "43fa4e8e89f638336d4fb384bc23c0b27cb5c8d3d51662e63c238fefce7e8d18"
+  },
+  "/coins/markets": {
+    "ok": true,
+    "fieldCount": 1,
+    "capturedAt": "2026-12-04T22:01:04.984Z",
+    "responseHash": "988acfae43fc3c27069e3642b80f12c02b2118fb866b7cbb39d21f28140208be"
+  },
+  "/coins/{id}/market_chart": {
+    "ok": true,
+    "fieldCount": 168,
+    "capturedAt": "2026-12-04T22:01:08.387Z",
+    "responseHash": "5289ae22ff39488390dd786e6480bf0a3b3633f78f107148bc06c97ba593e68a"
+  },
+  "/rwas/{id}/tickers": {
+    "ok": true,
+    "fieldCount": 1,
+    "capturedAt": "2026-12-04T22:01:11.503Z",
+    "responseHash": "9227df049dd88da1edf0c2709e6fd0048d5b231a05e071956ac5f2d66ec4f20b"
+  }
+}

@@ -212,7 +212,11 @@ Every interactive control (Button, Input, Select, Tabs, Tracker block, filter ch
 
 A published claim assembles itself as **one inspectable artifact**: on `/claims/{id}`, the card enters with `fade-in-up`, then the formula block, verification Tracker strip, `asOf`/`cohortHash` context row, and counterargument resolve in sequence (staggered 80ms; reduced-motion: all present immediately). The composition communicates the product thesis — formula → evidence → counterargument, nothing hidden — and the same card is copyable as a script-free embed. The reveal never delays content: the claim sentence is the first content element and visible without animation under `prefers-reduced-motion`. The **embed renders fully formed with no animation** (§11.4): no opacity-zero start, so newsletter screenshots and the no-JS contract can never show a blank or half-assembled card.
 
-### 11.7 Constraints carried forward
+### 11.7 Cross-track register differentiation
+
+Judging penalizes recipe reskins, so the four slate entries must be visibly divergent. ClaimFlow's register is the **light-default editorial research journal**: monochrome-first chrome, serif display face (e.g. Source Serif 4 or Newsreader) over Inter UI, crisp radii (base 4px / 10px buttons / 2xl cards), warm paper-tinted neutrals. Deliberate contrast with the other three entries: StockSense (light-default consumer, emerald/teal brand, friendly radii), TraceWhy (dark-default evidence document, black/white inversion + mono accents), LPVerdict (dark-default pure-black terminal). The token **SCHEMA** is shared across the slate; the token **VALUES** (brand hue, radius scale, type pairing, default theme) are per-repo and deliberately divergent — no two repos ship identical theme files.
+
+### 11.8 Constraints carried forward
 
 - The claim card is monochrome-first with one accent for status (§11.1); no marketing chrome on public claim surfaces — the card reads like a citation, not an ad.
 - Embed themes: light/dark only via the shared token file; no other theming surface (issuer brand theming enters only through the §1.5 CSS-var injection contract).

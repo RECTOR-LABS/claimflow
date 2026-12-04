@@ -172,3 +172,33 @@ Reusable primitives, required on every data surface:
 - **A11y:** automated axe runs on all routes (zero critical/serious); keyboard-only walkthrough test of the writer flow and one editor flow.
 - **Editor guard:** attempt to submit a computed-field edit → rejected server-side; UI assertions on disabled state.
 - **Fixtures:** sanitized recorded payloads only; every fixture visibly labeled synthetic; no real keys anywhere.
+
+## 11. Content Security Policy (per-surface matrix)
+
+Normative. Radix primitives inject runtime inline `style=` attributes (popper `--radix-*` positioning, RemoveScroll body padding) and Next 15 SSR inlines flight-data `<script>` tags — a bare strict CSP fails on the first real render. Policies are therefore split per surface:
+
+### 11.1 Embed surface (`/embed/[claimId]`, `/evidence/[id].json`, widget HTML)
+
+Fully static pre-rendered HTML + extracted external stylesheet; **no Radix components on this surface** — server-rendered markup only, already the contract (§1.5, §9):
+
+```
+default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none';
+connect-src 'none'; frame-ancestors *
+```
+
+(`script-src 'none'` may be omitted entirely — zero script — but stating it is preferred; it documents the invariant.) `frame-ancestors *` is required: the embed exists to be iframed.
+
+**Test assertions (binding, §10):** embed HTML contains zero `<script>` tags, zero `style=` attributes, zero `<style>` elements. The embed's theme comes from the shared external stylesheet (`tokens.css` + brand-var scope), never inline.
+
+### 11.2 App surfaces (editor console, watchlist, dashboards)
+
+Production CSP via Next middleware nonce:
+
+```
+script-src 'self' 'nonce-{generated}' 'strict-dynamic';
+style-src 'self' 'unsafe-inline';
+connect-src 'self';
+frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+```
+
+`style-src 'unsafe-inline'` is **explicitly justified and intended**: Radix primitives write inline `style=` attributes at runtime (popper positioning, scroll lock) and Next injects framework styles; style injection is not script execution. Tailwind's production build extracts to external CSS files, so `style-src 'self'` is clean for stylesheets in prod — the `unsafe-inline` covers runtime style **attributes** only. `connect-src 'self'`: the app calls only its own API routes.

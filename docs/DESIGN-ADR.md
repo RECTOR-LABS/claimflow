@@ -150,3 +150,15 @@ Ratification of these is a precondition to any implementation plan; defaults bel
 | 6 | Publication scope (public vs unlisted editions) | Public immediately | ADR-010 |
 | 7 | Prose policy (deterministic templates only vs reviewed LLM assistance) | Deterministic-only for the hackathon; constrained-LLM narrative deferred to production v1 | ADR-003 |
 | 8 | Final acceptance (originality threshold ≥ 8/10, recomputation evidence, demo narrative) | Approve thresholds; sign off demo storyboard before recording and again before submission | `PRD.md` §9; `SPEC-BE.md` §3.1; `SPEC-UIUX.md` §7 |
+
+---
+
+## ADR-014: Production domain `claimflow.rectorspace.com` on Vercel Pro + brand-asset set as demo-blocking — `Accepted`
+
+**Context.** Decision §10 item 5 resolved hosting (Vercel Pro, LABS-1) but left the public identity unpinned; every canonical link, embed, evidence reference, og-image, and the demo video need one stable origin, and no brand assets existed in the docs baseline.
+
+**Decision.** The canonical production domain is **https://claimflow.rectorspace.com** — a Vercel Pro custom-domain assignment on the LABS-1 account, with DNS (CNAME/apex) managed in Cloudflare under rectorspace.com and wired at deployment time. All canonical links, embed code, evidence-bundle links, `PUBLIC_BASE_URL`, and demo/screenshot surfaces use only this origin (no localhost, no staging URLs). The brand-asset set specified in `SPEC-UIUX.md` §12 (serif wordmark + layered-evidence mark; SVG logo set; favicon set incl. ico/apple-touch/maskable PWA; 1200×630 og-image; README badge) is a **demo-blocking deliverable**: it must be built at implementation phase, before demo recording.
+
+**Alternatives considered.** A `*.vercel.app` preview origin — rejected: placeholder URLs in judge-facing artifacts read as unfinished and break canonical stability if the project moves. A separate marketing domain — rejected: one project, one origin, per the judge-path narrowness principle.
+
+**Consequences.** Deployment includes a Cloudflare DNS step (Day-1 external gate); if the domain is delayed, deployment blocks rather than falling back to a placeholder origin. Assets are monochrome-first and token-only, so light/dark variants follow the shared token file at no extra cost.

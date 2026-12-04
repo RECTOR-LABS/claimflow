@@ -86,6 +86,8 @@ A judge never evaluates another asset, compares multiple claims, watches a longi
 
 The judge path sits inside the K = 3 multi-RWA watchlist (§5.2, goal 9): the judge walks one member of the ratified watchlist through the identical pipeline every other member runs; only one canonical edition publishes per cycle (`SPEC-BE.md` §9.5), so the judge never sees a leaderboard.
 
+The judge-facing app is the production deployment at **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1 — `DESIGN-ADR.md` ADR-014); no localhost or staging URL appears in the demo video, screenshots, or README instructions.
+
 ### 5.2 Hackathon-slice goals
 
 1. One claim family only: cross-issuer RWA return-path dislocation.

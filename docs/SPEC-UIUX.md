@@ -221,3 +221,23 @@ Judging penalizes recipe reskins, so the four slate entries must be visibly dive
 - The claim card is monochrome-first with one accent for status (§11.1); no marketing chrome on public claim surfaces — the card reads like a citation, not an ad.
 - Embed themes: light/dark only via the shared token file; no other theming surface (issuer brand theming enters only through the §1.5 CSS-var injection contract).
 - Charts deliberately minimal (descope #4 unchanged): one divergence chart + peer-path table; Tremor Tracker/BarList appear only as micro-viz (stage progression, rejection breakdowns), never as dashboard furniture.
+
+## 12. Brand assets (normative)
+
+Production domain: **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1 — `docs/DESIGN-ADR.md` ADR-014). All brand assets reference this domain in canonical links, embeds, and og-image metadata.
+
+**Direction.** The logo extends the §11 editorial register — the light-default research journal, monochrome-first. It must read like the product: a citation, not a tech-brand mark.
+
+- **Wordmark:** "ClaimFlow" set in the display serif face (`--font-display`, §11 — the adopted face, e.g. Source Serif 4 or Newsreader), sentence-cased, tight tracking; `foreground` ink on transparent, no gradient, no drop shadow.
+- **Mark:** a **layered-evidence glyph** — three stacked offset document/claim layers, the top layer carrying a single check-rule accent; crisp radii matching the base 4px scale; drawn on a geometric grid so it stays legible at 16px.
+- Both elements are monochrome (single-color `currentColor`-ready SVG); the brand quad may tint the accent layer only.
+
+**Deliverables** (implementation phase, before demo recording):
+
+1. Primary SVG logo: standalone mark, standalone wordmark, and horizontal lockup — light and dark variants of each.
+2. Monogram favicon ("CF" serif monogram in the mark's layer motif) as the fallback glyph.
+3. Favicon set: SVG favicon, `favicon.ico` (16px + 32px), `apple-touch-icon.png` 180×180, maskable PWA icons 192×192 and 512×512.
+4. og-image 1200×630 using the claim-card motif (§11.1): production URL, one claim sentence headline in the display serif, monochrome-first with the status accent.
+5. README badge variant (lockup + edition status, shields-style width) for the repository header.
+
+**Usage rules.** Monochrome-first everywhere; color enters only through the token file (`background`/`foreground`/`border` + brand quad) — never hardcoded hex. Legibility at 16px is a hard requirement for mark, monogram, and favicon. Light and dark variants ship together; the og-image and badges are light-default. No asset mixes in CoinGecko/GeckoTerminal marks (§9 attribution stays separate and unmodified).

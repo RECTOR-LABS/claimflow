@@ -114,7 +114,8 @@ A reviewer can recompute every headline value from a clean clone. Clone the repo
 Mapped to the track page's exact requirements:
 
 - [ ] Public GitHub repository (this one), all work built from 1 Dec 2026 onward, with a README section documenting the build window even for new work.
-- [ ] Working end-to-end build a judge can run from the README in ≤ 15 minutes from a clean clone, reaching a live app or demo.
+- [ ] Working end-to-end build a judge can run from the README in ≤ 15 minutes from a clean clone, reaching a live app or demo at the production URL **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1; DNS via Cloudflare/rectorspace.com wired at deployment — `docs/DESIGN-ADR.md` ADR-014).
+- [ ] Brand assets in place per `docs/SPEC-UIUX.md` §12: logo (SVG wordmark + mark), favicon set (SVG favicon, `favicon.ico` 16/32, apple-touch 180px, maskable PWA 192/512), og-image 1200×630 — built at implementation phase, before demo recording.
 - [ ] One project in one track (Analytics — people read what ClaimFlow produces).
 - [ ] CoinGecko data drives cohort, series, venue checks, and formula — §4 above, detailed in `docs/SPEC-BE.md` §4.
 - [ ] Solana load-bearing via onchain data, quote-only order, and read-only RPC — §5 above.

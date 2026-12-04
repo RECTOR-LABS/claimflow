@@ -103,6 +103,16 @@
 
 **Consequences.** None on the judge path. If FalseFill is ever revived, it is a separate project with its own review; no ClaimFlow artifact may absorb it.
 
+## ADR-012: Bounded multi-RWA watchlist in the slice — `Accepted`
+
+**Context.** The original slice monitored one RWA. The honest-negative design means the modal weekly output is "no claim" for any single cohort (ADR-006's power limitation), and a one-RWA product reads as a demo, not the loop the production v1 watchlist (§6.2 of the original PRD) promised. But an unbounded sweep would explode the call budget and — worse — turn the judge demo into a leaderboard, breaking the one-claim judge path.
+
+**Decision.** Promote a **bounded watchlist, K = 3**, into the hackathon slice. Rationale for K = 3: it is the largest K whose hourly budget stays comfortably inside the < 60,000-call, ≪ 500,000-call envelope (3 × 25 calls = ≤ 75 per cycle → ~25,200 over 14 days, ~37,800 with 50% contingency) while multiplying the chance that at least one cohort produces a claim or a content-bearing no-claim in any given week — the smallest K that meaningfully attacks the episodic-payoff problem without spending judge attention: the judge still walks **one** RWA → one target → one claim edition, and only one canonical edition publishes per cycle, chosen after the fact by the deterministic §9.5 rule (strongest `|z|`, then cohort qualified 24h USD volume, then lowest `claimId`). The set is configuration, never code: members resolved through `/rwas/list` and ratified by RECTOR at Day-1 from the §3.4 dossier; `gold`/`amazon`/`adobe` remain examples. Every member runs the identical cohort pipeline, floors, gates, and fail-closed taxonomy; failure is isolated per row; `COINGECKO_REQUIRED` fails closed across the entire watchlist. An all-K-no-claim cycle still yields the honest no-claim edition.
+
+**Alternatives considered.** K = 1 (original) — rejected: leaves the episodic-payoff problem fully in market luck and the product reading as a demo. K ≥ 5 — rejected: budget contingency thins and the watchlist UI starts competing with the claim card for judge attention. Judge-selected RWA per evaluation — rejected: selection by taste is non-deterministic and invites threshold-gaming; the §9.5 rule is computed and recorded.
+
+**Consequences.** Self-serve claim generation for *any* `/rwas/list` cohort stays production v1 — the slice's watchlist is a ratified, bounded set, not an open selection surface (that would re-open the editor/security surface mid-freeze). Judge path untouched: one canonical edition, one demo narrative; the watchlist is shown as "state of the evidence" breadth in the first demo beat, then the demo walks a single member. Budget dashboard and `selectedFrom[]` make the selection rule auditable rather than hidden.
+
 ---
 
 ## 10. Open RECTOR decisions (recommended defaults)
@@ -113,7 +123,7 @@ Ratification of these is a precondition to any implementation plan; defaults bel
 |---|---|---|---|
 | 1 | Claim-family approval (sole family: cross-issuer return-path dislocation) | Approve | ADR-001; occupied-adjacent families rejected with evidence |
 | 2 | Editorial stance (research-only; prohibited-terms list) | Approve list as written: *mispricing, arbitrage, fair value gap, expected reversion, buy, sell* | `PRD.md` §11 |
-| 3 | Initial cohort (one RWA + one Solana-deployed target) | Ratify from the §3.4 selection dossier — computed from live eligibility, never hardcoded | `SPEC-BE.md` §3.4; Day-1 gate G3 |
+| 3 | Watchlist set (K = 3 canonical RWAs, each with a Solana-deployed target) | Ratify from the §3.4/§3.5 selection dossier — computed from live eligibility, never hardcoded; the judge-path RWA is chosen from the ratified set | `SPEC-BE.md` §3.4–§3.5; Day-1 gate G3; ADR-012 |
 | 4 | Independent reviewers (arithmetic, Solana, editorial; internal vs external) | Name an internal second reviewer for arithmetic/Solana; counterargument review by someone other than the original editor | `SPEC-BE.md` §3.1 (gate G7) |
 | 5 | Deployment & secrets (hosting, RPC provider, Jupiter key, key ownership/rotation) | Vercel + Neon free tier; documented read-only RPC provider; provision a free Jupiter Portal key; RECTOR owns the single Analyst key + rotation | ADR-002/ADR-008; single-key policy |
 | 6 | Publication scope (public vs unlisted editions) | Public immediately | ADR-010 |

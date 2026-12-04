@@ -9,6 +9,8 @@
 
 ClaimFlow is a server-rendered web application with scheduled evaluation jobs. The browser never calls CoinGecko, Jupiter, or Solana RPC directly; every upstream credential stays server-side (ADR-002 owns why a server exists despite the FAQ's "static is fine"). The server has six service boundaries (§2), one scheduler, one relational store, and blob-backed evidence projections.
 
+**Multi-RWA watchlist (in the hackathon slice).** The server monitors **K = 3** candidate RWAs (§3.5), each run through the identical cohort pipeline of §3.4/§7. One canonical published edition exists per cycle, chosen by the deterministic selection rule of §9.5; the judge path (`PRD.md` §5.1) stays a single-RWA walk of that same pipeline and is unchanged.
+
 ### 1.1 Recommended stack (implementation-plan input, not yet committed)
 
 | Concern | Choice | Rationale |
@@ -26,9 +28,9 @@ Dev may use a file-backed database; the README documents migration to the demo d
 
 ## 2. Service boundaries (modules)
 
-Six services, trimmed for the 14-day window (hourly snapshot cadence, one cron worker, Postgres advisory-lock single-flight, revision reconciliation retained):
+Six services, trimmed for the 14-day window (hourly snapshot cadence, one cron worker, Postgres advisory-lock single-flight, revision reconciliation retained). The watchlist (§3.5) is an orchestration concern across these services, not a seventh boundary: the scheduler iterates the K configured RWAs through the same evaluation/publication services, and the usage service enforces the per-RWA and per-cycle budget ceilings (§4.4).
 
-1. **Read API** — canonical RWA, cohort, current evaluation, publication, evidence bundle, weekly edition. Public, no auth, rate-limited.
+1. **Read API** — watchlist, canonical RWA, cohort, current evaluation, publication, evidence bundle, weekly edition. Public, no auth, rate-limited.
 2. **Evaluation service** — validates schemas, builds buckets, computes the formula, applies gates, writes the audit record and candidate status. Single-flight per `(cohortHash, window)`.
 3. **Solana verification service** — quote-only Jupiter `/order` and read-only Solana RPC (`getAccountInfo`, `getTokenSupply`), slot-recorded.
 4. **Publication service** — immutable versioning, rendered HTML/Markdown, canonical edition rendering, audit events. Enforces computed-field immutability server-side.
@@ -43,12 +45,12 @@ Six services, trimmed for the 14-day window (hourly snapshot cadence, one cron w
 |---|---|---|
 | G1 | Analyst access form submitted by 10 Dec (hard close 12 Dec 23:59 UTC); key receipt recorded | Stop; no build without confirmed access |
 | G2 | Live endpoint schema capture on the actual Analyst key (`/rwas/list`, `/rwas/{id}`, `/coins/markets`, `/coins/{id}/market_chart`, `/rwas/{id}/tickers`) | Stop-and-fix; endpoint substitutions are not allowed |
-| G3 | One RWA with ≥ 4 eligible issuers and a Solana-deployed target, per §3.4 procedure, ratified by RECTOR | Re-select the cohort before coding |
+| G3 | K = 3 candidate RWAs ratified by RECTOR as the watchlist set (§3.5), **each** member passing the §3.4 procedure (≥ 4 eligible issuers and a Solana-deployed target); the judge-path RWA is chosen from the ratified set | Re-select the failing member before coding; fewer than 3 passing members ⇒ stop and re-rank from `/rwas/list` |
 | G4 | ≥ 100 complete hourly buckets for the chosen cohort on real data | Re-select or accept a no-claim edition |
 | G5 | Venue/multiplier/corporate-action checks feasible per issuer; unsupported issuers identified | Exclude and record; never guess |
 | G6 | Quote/RPC evidence obtainable (Jupiter order quote, `getAccountInfo`, `getTokenSupply`) | Stop-and-fix on provider access |
 | G7 | Independent reviewer named (arithmetic, Solana, editorial) | No publication without a named reviewer |
-| G8 | Budget projection < 60,000 calls over 14 days | Reduce cadence, not gates |
+| G8 | Budget projection < 60,000 calls over 14 days across the whole watchlist (§4.4: 25 calls/evaluation per RWA, ≤ 75 per cycle) | Reduce cadence or K, not gates |
 
 An honest no-claim outcome is an acceptable result of honest gates; fabricated evidence is never acceptable.
 
@@ -71,6 +73,15 @@ Day-1 algorithm — the RWA/target is **computed from live eligibility**, then r
 5. Rank candidates by aggregate qualified 24h USD volume.
 6. Emit a **cohort dossier** (issuer list, networks, floors passed, bucket counts, projected budget) for RECTOR ratification.
 7. Freeze: the ratified `cohortHash` pins issuer IDs, target token, `baseHour`, and `formulaVersion` before any calculation.
+
+### 3.5 Multi-RWA watchlist configuration (K = 3)
+
+The hackathon slice monitors **three** canonical RWAs, not one. Each is a full, independent instance of the §3.4 selection procedure and the §7 cohort pipeline — same floors, same gates, same fail-closed taxonomy, same publication rules. The watchlist is **configurable, never hardcoded**: members are named in environment/config (`WATCHLIST_1_ID`, `WATCHLIST_2_ID`, `WATCHLIST_3_ID` — or equivalent), resolved through the same `/rwas/list` canonical-ID resolution as any other RWA, and each member cohort is frozen with its own `cohortHash`.
+
+- **Ratification:** the final K = 3 set is ratified by RECTOR at Day-1 (gate G3) from the ranking produced by the §3.4 procedure (steps 1–6 run per candidate). `gold`, `amazon`, `adobe` remain documentation examples only — the procedure computes the set, the config only holds the ratified IDs.
+- **Per-RWA status rows:** every watchlist member always has an exact status — `monitoring` (pipeline running, no gate outcome yet), `no-claim` (evaluated; did not meet the evidence bar, rejection reason recorded), `claim-detected` (gates passed; candidate claim exists), or `blocked` with a machine-readable reason (any §9.2 status, e.g. `INSUFFICIENT_DATA`, `SOLANA_TARGET_REQUIRED`, `CORPORATE_ACTION_PENDING`). There is no blank, unknown, or partially-failed row; a member that cannot be evaluated names why. The status enum is exported as part of the BE↔FE contract (§9.2) and rendered per-RWA in the FE watchlist view (`SPEC-FE.md` §2.1) and the UIUX "state of the evidence" screen (`SPEC-UIUX.md` §4).
+- **Budget coupling:** each member evaluation costs ≤ 25 external calls (§4.4); the cycle ceiling across all K is ≤ 75 calls. Any member that would push the cycle over the ceiling is skipped this cycle with a `blocked`/budget reason — never partially evaluated.
+- **Failure isolation:** a failing member never contaminates the others. `SCHEMA_DRIFT` stops evaluation for that endpoint version across the watchlist (the endpoint contract is shared), but every other failure mode — stale venue, structural break, no route, corporate action — blocks only its own member's row. The CoinGecko-removal test (`COINGECKO_REQUIRED`) fails closed **across the entire watchlist**: no member yields publishable output without the CoinGecko key.
 
 ## 4. CoinGecko provider contract
 
@@ -119,7 +130,7 @@ Every cached response is stored with `fetchedAt`, `asOf`, `cacheStatus` (`LIVE`/
 - Retry **only** transient `429`/`5xx`, exponential backoff with full jitter, ≤ 3 attempts; honor server-provided reset/backoff headers.
 - Never retry `400`/`401`/`403`/`1020` — surface a sanitized configuration/access error with request ID and endpoint.
 - Rate-limit exhaustion **stops the whole evaluation** (`RATE_LIMITED`); 5xx after the retry budget yields `UPSTREAM_UNAVAILABLE`. A partial cohort never publishes.
-- Per-evaluation external-call ceiling: **25** (23 CoinGecko + 2 Jupiter): 1 list + 1 cohort + 1 markets + ≤ 10 charts + ≤ 2 ticker pages + ≤ 2×(pool+info+trades) + 2 Jupiter + 1 insights + 1 `/key`. One evaluation per hour for 14 days (25 × 24 × 14) projects 8,400 calls; planning ceiling with 50% contingency = 12,600 — under 3% of the complimentary Analyst plan's 500,000 calls — leaving headroom for on-demand/event-triggered evaluations within the same ceiling. `/key` is the source of truth; the usage service blocks evaluations above the configured budget.
+- Per-evaluation external-call ceiling: **25 per RWA** (23 CoinGecko + 2 Jupiter): 1 list + 1 cohort + 1 markets + ≤ 10 charts + ≤ 2 ticker pages + ≤ 2×(pool+info+trades) + 2 Jupiter + 1 insights + 1 `/key`. With the K = 3 watchlist (§3.5), the per-cycle ceiling is **≤ 75 calls** (3 × 25; the `/rwas/list` and `/key` results are shared across members, so the true cycle cost is lower). One hourly cycle over 14 days (75 × 24 × 14) projects ~25,200 calls; the planning ceiling with 50% contingency is ~37,800 — well under the same < 60,000 gate (G8) and under 8% of the complimentary Analyst plan's 500,000 calls. A member skipped on budget grounds is never partially evaluated. `/key` is the source of truth; the usage service blocks evaluations above the configured per-RWA and per-cycle budgets.
 
 ### 4.5 Source-call manifest
 
@@ -146,6 +157,7 @@ Every load-bearing call is recorded as a `SourceCall`: `provider`, `endpoint`, s
 | Entity | Required fields |
 |---|---|
 | `CanonicalRwa` | `id`, `symbol`, `name`, `asset_type` |
+| `WatchlistEntry` | `rwaId`, `slot` (1–K), `cohortHash?`, `status` (`monitoring` / `no-claim` / `claim-detected` / `blocked`), `blockedReason?` (§9.2 status value), `lastCycleAt?`, `updatedAt` — one row per ratified watchlist member, fail-closed: a row always names its exact state |
 | `Issuer` | `id`, `name`, `termsUrl`, `termsReviewedAt`, `termsReviewStatus`, `reviewer` |
 | `IssuerToken` | `coinId`, `issuerId`, `networks[{network,address}]`, `decimals`, `priceUnitStatus`, `gtVerified` |
 | `CorporateActionCheck` | `issuerId`, `currentMultiplier?`, `pendingMultiplier?`, `activationDateTime?`, `sourceUrl`, `fetchedAt`, `status`, `notes` |
@@ -157,7 +169,7 @@ Every load-bearing call is recorded as a `SourceCall`: `provider`, `endpoint`, s
 | `MintCheck` | `mint`, `ownerProgram`, `decimals`, `supplyRaw`, `supplyUi`, `rpcSlot`, `rpcUrlLabel`, `fetchedAt`, `status` |
 | `Claim` | `claimId`, `canonicalId`, `issuerId`, `formulaVersion`, `cohortHash`, `baseHour`, `asOf`, `completedAt`, `sign`, `currentDivergence`, `medianDivergence`, `mad`, `robustScore`, `persistenceCount`, `evidenceGrade`, `status`, `counterarguments[]` |
 | `Publication` | `claimId`, `version`, `createdAt`, `createdBy`, `reviewStatus`, `canonicalHtml`, `evidenceBundleHash`, `embedKind` |
-| `Edition` | `weekStart`, `weekEnd`, `claim?`, `rejection?`, `reviewedBy`, `reviewedAt`, `publishedAt`, `bodyMarkdown`, `canonicalUrl` |
+| `Edition` | `weekStart`, `weekEnd`, `claim?`, `rejection?`, `selectedFrom[]` (per-RWA cycle outcomes across the watchlist), `reviewedBy`, `reviewedAt`, `publishedAt`, `bodyMarkdown`, `canonicalUrl` — at most one canonical claim edition per cycle, chosen by the §9.5 rule; an all-K no-claim cycle yields the honest no-claim edition with every member's rejection reason |
 | `ClaimEdition` | `claimId`, `publicationId`, `editionId`, `evidenceBundleHash`, `canonicalUrl` — composes the one `Claim`, its `Publication`, its `Edition`, and the evidence bundle into the single judge-path output |
 | `AuditEvent` | `actor`, `action`, `entityType`, `entityId`, `at`, `beforeHash`, `afterHash` (append-only table for the hackathon) |
 
@@ -207,7 +219,7 @@ Display: fractions as percentages (2 dp); `z` at 1 dp labeled "robust score, not
 
 ### 9.2 Closed status enum (the BE↔FE contract)
 
-Exported once; every value has a user-visible message and publication behavior (`SPEC-FE.md` §5 consumes this; `SPEC-UIUX.md` §5 maps each to its user-facing state):
+Exported once; every value has a user-visible message and publication behavior (`SPEC-FE.md` §5 consumes this; `SPEC-UIUX.md` §5 maps each to its user-facing state). The same enum drives the per-RWA watchlist rows (§3.5): a `blocked` watchlist member names its §9.2 status value as `blockedReason`; `VERIFIED`/candidate rows surface as `claim-detected` or `no-claim`:
 
 | Status | Publication behavior |
 |---|---|
@@ -238,14 +250,24 @@ Exported once; every value has a user-visible message and publication behavior (
 
 CoinGecko may revise history ≤ 2 days. Buckets < 48 h old are marked `REVISION_POSSIBLE`. The revision-reconciliation job (every 6 h) compares original/revised source hashes; a load-bearing change creates a **new evaluation version**, links both, labels the difference, and marks the old claim `REVISION_PENDING` with old/new hashes and changed buckets. A published claim is never silently rewritten.
 
+### 9.5 Canonical edition selection across the watchlist (deterministic)
+
+One canonical published edition exists per cycle — the judge path (`PRD.md` §5.1) is untouched: the judge sees exactly one claim edition, never a leaderboard. When more than one watchlist member produces a `VERIFIED` candidate in the same cycle, the published claim is chosen by a fixed, computed rule — never editorial preference, never "most interesting":
+
+1. **Strongest robust score first:** the candidate with the largest `|z_i(t)|` wins.
+2. **Tiebreak:** if two candidates share the same rounded `|z|` (1 dp, as displayed), the one whose cohort has the higher aggregate qualified 24h USD volume wins.
+3. **Still tied:** lower `claimId` lexicographic order — deterministic, reproducible, recorded in the edition's `selectedFrom[]` with every candidate's `|z|` and cohort volume.
+
+An all-K-no-claim cycle still yields the honest no-claim edition, stating each member's rejection reason. Selection happens **after** all gates; it never lowers a gate or promotes a candidate that failed one. Unpublished candidates remain inspectable per-RWA (§11.1) but only the selected edition is the published output.
+
 ## 10. Jobs (one cron worker)
 
 | Job | Schedule | Idempotency / failure |
 |---|---|---|
 | RWA discovery + cohort refresh | 6 h | Key `(canonicalId, targetIssuerId, window)`; failure leaves the previous cohort untouched |
-| Snapshot evaluation | **hourly** per target (amended from the SPEC's 15-min default; persistence needs only 3 snapshots ≥ 5 min apart) | Key `(cohortHash, window)`; Postgres advisory-lock single-flight; no overlapping run |
-| Persistence evaluation | hourly, following snapshot | Resets on missing/stale/invalid snapshot, sign change, or any cohort-hash change |
-| Weekly draft | Monday 09:00 UTC | One draft per ISO week; editor review required before publication |
+| Snapshot evaluation | **hourly per watchlist member** (amended from the SPEC's 15-min default; persistence needs only 3 snapshots ≥ 5 min apart) | Key `(rwaId, cohortHash, window)`; Postgres advisory-lock single-flight; no overlapping run; per-member ≤ 25 calls, per-cycle ≤ 75 (§4.4) |
+| Persistence evaluation | hourly, following snapshot, per member | Resets on missing/stale/invalid snapshot, sign change, or any cohort-hash change |
+| Weekly draft | Monday 09:00 UTC | One draft per ISO week for the §9.5-selected canonical edition; editor review required before publication |
 | Revision reconciliation | 6 h | Compares original/revised hashes; new version only on load-bearing change (§9.4) |
 | Usage/budget audit | 15 min + after each run | Stores `/key` values; blocks evaluations above budget |
 | Retention cleanup | daily | Deletes only expired non-publication raw bundles; preserves publication evidence + audit hashes |
@@ -257,6 +279,7 @@ CoinGecko may revise history ≤ 2 days. Buckets < 48 h old are marked `REVISION
 
 | Route | Returns |
 |---|---|
+| `GET /api/watchlist` | Per-RWA status rows for the ratified watchlist (§3.5): `rwaId`, status (`monitoring`/`no-claim`/`claim-detected`/`blocked`), `blockedReason` (§9.2 value), `lastCycleAt`, candidate `|z|` when `claim-detected` |
 | `GET /api/rwas` | Selectable canonical RWAs (from `/rwas/list`, cached 24 h) |
 | `GET /api/rwas/{id}/cohort` | Frozen cohort: issuers, networks, floors, exclusions with reasons, `cohortHash` |
 | `GET /api/rwas/{id}/evaluation` | Current evaluation: status enum value, path points, baseline, score, persistence, gate detail |
@@ -270,7 +293,7 @@ Public endpoints are rate-limited; evidence downloads are bounded; there is no o
 
 ### 11.2 Editor API (session + CSRF)
 
-`POST /api/editor/login` · `POST /api/editor/cohort/ratify` · `POST /api/editor/issuer/terms-review` · `POST /api/editor/claims/{id}/approve|reject` (reason code required on reject) · `PATCH /api/editor/editions/{week}/prose` (prose fields only — computed fields rejected server-side **and** disabled in UI) · `POST /api/editor/publications/{id}/pin` · `GET /api/editor/originality/{claimId}` (rubric 5×0–2, publish requires ≥ 8/10 with no zero). Every mutation writes an `AuditEvent` with actor, timestamp, entity, before/after hashes.
+`POST /api/editor/login` · `POST /api/editor/watchlist/ratify` (ratifies the K = 3 set per §3.5; supersedes single-cohort ratification) · `POST /api/editor/cohort/ratify` (per-member cohort freeze) · `POST /api/editor/issuer/terms-review` · `POST /api/editor/claims/{id}/approve|reject` (reason code required on reject) · `PATCH /api/editor/editions/{week}/prose` (prose fields only — computed fields rejected server-side **and** disabled in UI) · `POST /api/editor/publications/{id}/pin` · `GET /api/editor/originality/{claimId}` (rubric 5×0–2, publish requires ≥ 8/10 with no zero). Every mutation writes an `AuditEvent` with actor, timestamp, entity, before/after hashes.
 
 ## 12. Evidence bundle — public recomputation contract
 
@@ -298,11 +321,11 @@ Consumers: the FE embed and evidence inspector, the weekly edition, and external
 
 ### 13.1 Known-answer tests (synthetic fixtures, visibly labeled)
 
-Median of `[0.01, 0.03, 0.02]` = `0.02` · leave-one-out median excludes the target (target cannot change its own peer median) · constant divergence ⇒ robust score 0 via the ε floor, no NaN/Infinity · duplicate issuer token IDs rejected pre-cohort · no Solana deployment ⇒ `SOLANA_TARGET_REQUIRED` · different raw units, same normalized path ⇒ path test unaffected · one missing bucket ⇒ bucket excluded from baseline · < 100 buckets ⇒ `INSUFFICIENT_DATA` · stale `last_updated` > 15 min ⇒ STALE + persistence pause + new `cohortHash` on re-entry · `is_stale`/`is_anomaly` tickers excluded from venue evidence · volume/spread floors block eligibility · multiplier change in window ⇒ `STRUCTURAL_BREAK` · activation ≤ 24 h suppresses; > 24 h warns · unit mapping unverified ⇒ `UNIT_UNVERIFIED` · no route ⇒ `NO_ROUTE` · quote beyond τ ⇒ `CROSS_CHECK_FAILED` · RPC decimals mismatch ⇒ mint check fails · `400/401/403/1020` ⇒ config error, no retry storm · `429` ⇒ backoff + `RATE_LIMITED` · 5xx after budget ⇒ `UPSTREAM_UNAVAILABLE` · missing field ⇒ `SCHEMA_DRIFT` · within-window cache ⇒ `CACHED` usable if all gates pass · beyond-window ⇒ `STALE_CACHE` barred from new claims · revised input ⇒ new version, original unchanged · sign change ⇒ persistence reset · cohort/baseHour/formulaVersion change ⇒ persistence reset · editor edits computed field ⇒ rejected + audited · zero-claim week ⇒ honest no-claim edition.
+Median of `[0.01, 0.03, 0.02]` = `0.02` · leave-one-out median excludes the target (target cannot change its own peer median) · constant divergence ⇒ robust score 0 via the ε floor, no NaN/Infinity · duplicate issuer token IDs rejected pre-cohort · no Solana deployment ⇒ `SOLANA_TARGET_REQUIRED` · different raw units, same normalized path ⇒ path test unaffected · one missing bucket ⇒ bucket excluded from baseline · < 100 buckets ⇒ `INSUFFICIENT_DATA` · stale `last_updated` > 15 min ⇒ STALE + persistence pause + new `cohortHash` on re-entry · `is_stale`/`is_anomaly` tickers excluded from venue evidence · volume/spread floors block eligibility · multiplier change in window ⇒ `STRUCTURAL_BREAK` · activation ≤ 24 h suppresses; > 24 h warns · unit mapping unverified ⇒ `UNIT_UNVERIFIED` · no route ⇒ `NO_ROUTE` · quote beyond τ ⇒ `CROSS_CHECK_FAILED` · RPC decimals mismatch ⇒ mint check fails · `400/401/403/1020` ⇒ config error, no retry storm · `429` ⇒ backoff + `RATE_LIMITED` · 5xx after budget ⇒ `UPSTREAM_UNAVAILABLE` · missing field ⇒ `SCHEMA_DRIFT` · within-window cache ⇒ `CACHED` usable if all gates pass · beyond-window ⇒ `STALE_CACHE` barred from new claims · revised input ⇒ new version, original unchanged · sign change ⇒ persistence reset · cohort/baseHour/formulaVersion change ⇒ persistence reset · editor edits computed field ⇒ rejected + audited · zero-claim week ⇒ honest no-claim edition · selection rule: two `VERIFIED` candidates ⇒ larger `|z|` published, other recorded in `selectedFrom[]` · rounded-`|z|` tie ⇒ higher cohort qualified 24h volume wins; full tie ⇒ lowest `claimId` · all-K no-claim ⇒ no-claim edition listing every member's rejection reason · one member blocked ⇒ other members unaffected (failure isolation) · budget ceiling reached mid-cycle ⇒ remaining members skipped with `blocked`/budget reason, none partially evaluated · `COINGECKO_REQUIRED` ⇒ every watchlist row fails closed.
 
 ### 13.2 Property tests (fast-check)
 
-Median order-independence · duplicate handling deterministic · timestamps never move backward within a run · no NaN/Infinity reaches serialization · every rejected candidate carries a machine-readable reason.
+Median order-independence · duplicate handling deterministic · timestamps never move backward within a run · no NaN/Infinity reaches serialization · every rejected candidate carries a machine-readable reason · §9.5 selection is deterministic under arbitrary candidate orderings.
 
 ### 13.3 Contract fixtures
 

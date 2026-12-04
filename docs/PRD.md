@@ -84,6 +84,8 @@ The claim is **cross-issuer RWA return-path dislocation** — explicitly not a l
 
 A judge never evaluates another asset, compares multiple claims, watches a longitudinal study, or uses another publication channel. The judge-path invariants: one claim family only; 100 complete hourly buckets or no claim; frozen `cohortHash`; known-answer/property tests; independent Solana quote/RPC check; independent recomputation from the pinned bundle; CoinGecko removal = no publishable output; ≤ 3-minute demo. Every production item in §6 is **additive around this path — none replaces or widens it**.
 
+The judge path sits inside the K = 3 multi-RWA watchlist (§5.2, goal 9): the judge walks one member of the ratified watchlist through the identical pipeline every other member runs; only one canonical edition publishes per cycle (`SPEC-BE.md` §9.5), so the judge never sees a leaderboard.
+
 ### 5.2 Hackathon-slice goals
 
 1. One claim family only: cross-issuer RWA return-path dislocation.
@@ -94,12 +96,13 @@ A judge never evaluates another asset, compares multiple claims, watches a longi
 6. A real weekly workflow: one scheduled edition — verified claim or no-claim outcome with rejection reason.
 7. Reproducible by a stranger: sanitized evidence bundle, formula version, independent recomputation path, ≤ 15-minute clean-clone setup.
 8. **Amended cadence:** hourly snapshots (not the SPEC's original 15-minute default) satisfy the three-snapshot/≥ 5-minute persistence rule with 3× fewer calls; audit events begin as an append-only table, not a hash-chain subsystem.
+9. **Multi-RWA watchlist (promoted from production v1):** K = 3 configurable candidate RWAs (env/config; final set ratified by RECTOR at Day-1 from the selection dossier), each monitored through the identical cohort pipeline; per-RWA fail-closed status rows (`monitoring` / `no-claim` / `claim-detected` / `blocked` + reason); one canonical published edition per cycle by the deterministic selection rule — first qualifying claim by strongest `|z|`, then highest cohort qualified 24h USD volume tiebreak; an all-K-no-claim cycle still yields the honest no-claim edition. Budget: ≤ 25 calls/evaluation per RWA, ≤ 75 per cycle.
 
 ### 5.3 Day-1 gates (preconditions, external)
 
 - Analyst access form submitted by 10 Dec (hard close 12 Dec 23:59 UTC); key receipt recorded.
 - Actual Analyst schema/quota verified against live endpoints.
-- Exactly one RWA with ≥ 4 eligible issuers **and** a Solana-deployed target, selected by the documented procedure (no hardcoded pick — `docs/SPEC-BE.md` §3.4), ratified by RECTOR.
+- The K = 3 watchlist set ratified by RECTOR — each member with ≥ 4 eligible issuers **and** a Solana-deployed target, selected by the documented procedure (no hardcoded pick — `docs/SPEC-BE.md` §3.4/§3.5); the judge-path RWA is chosen from the ratified set.
 - 100 complete hourly buckets available on the real key; venue/multiplier/corporate-action checks feasible; quote/RPC evidence obtainable; independent reviewer named.
 - If any gate fails: re-select the cohort before coding, or publish an honest no-claim outcome — never fabricate evidence.
 
@@ -107,14 +110,14 @@ A judge never evaluates another asset, compares multiple claims, watches a longi
 
 Goals, additive to the judge path:
 
-1. **Self-serve claim generation** (the headline item — what turns MODERATE into STRONG): any writer generates a claim for any `/rwas/list` cohort without builder review. `latest-verified` publishes automatically when deterministic gates pass; human review gates only `pinned` publications and cohort changes; automated independent recomputation (second implementation path) runs on 100% of claims; counterargument review becomes sampled.
-2. **Multi-RWA watchlist:** 3–5 canonical RWAs with per-RWA frozen cohorts; the single-target claim stays the atomic unit; the product is the loop over that unit.
+1. **Self-serve claim generation** (the headline item — what turns MODERATE into STRONG): any writer generates a claim for any `/rwas/list` cohort without builder review. `latest-verified` publishes automatically when deterministic gates pass; human review gates only `pinned` publications and cohort changes; automated independent recomputation (second implementation path) runs on 100% of claims; counterargument review becomes sampled. Self-serve generalizes the hackathon's bounded K = 3 watchlist (§5.2, goal 9) into an open selection surface.
+2. **Watchlist growth beyond the slice:** raise K above 3 once the budget dashboard proves headroom (plan-aware), keeping per-RWA fail-closed status rows and the deterministic edition selection rule.
 3. **Automated corporate-action/unit feeds** for documented issuers (xStocks multiplier API first); unsupported issuers classify strictly as "cannot support publication" — never a guess. Replaces per-issuer manual review, which cannot scale and silently biases cohorts toward xStocks.
 4. **Trimmed durable stack:** one managed Postgres, one cron worker, one blob store; hourly snapshots plus event-triggered evaluation on demand; revision-reconciliation retained (it is a data-accuracy requirement, not machinery).
 5. **Verified-LLM narrative pass:** the deterministic skeleton remains the source of truth (every number string-matches computed JSON, enforced by a diff test); a constrained LLM may rephrase *only* the narrative paragraph around pre-computed facts, with a CI check that no number, timestamp, or issuer name changed. The claim sentence itself is never LLM-generated, at any phase.
 6. **Delivery:** email/RSS for the weekly edition plus an on-verification alert — without delivery, usage depends on the user's memory.
 7. **Embed ergonomics:** one canonical *claim* embed (never a price chart) with dark/light variants, oEmbed endpoint, copy-paste iframe/Markdown snippet.
-8. **No-claim-week content:** a weekly "state of the evidence bar" aggregate summary (structural breaks, stale venues, spread percentiles across the cohort) — deterministic facts, no invented claims.
+8. **No-claim-week content:** a weekly "state of the evidence" aggregate summary (structural breaks, stale venues, spread percentiles across the cohort) — deterministic facts, no invented claims.
 9. **Plan-aware budget:** the budget dashboard reads plan tier; after 31 Dec the Lite tier lacks Analyst-only endpoints (`/trades`-class), and behavior degrades explicitly, not silently.
 10. **Thresholds validated, not asserted:** a published methodology version with a power analysis against observed cohort data (how often would the rule have fired historically?); config-versioned thresholds; the false-negative reality stated in docs.
 
@@ -131,7 +134,7 @@ Classification legend: **PROMOTE-TO-GOAL** = becomes a production v1 goal · **K
 
 | Item | Class | Disposition |
 |---|---|---|
-| One RWA / one target as *judge-path narrowness* | HACKATHON-ONLY → PROMOTE-TO-GOAL | Production v1 multi-RWA watchlist (§6.2); judge demo unchanged |
+| One RWA / one target as *judge-path narrowness* | RESOLVED IN SLICE | Multi-RWA watchlist (K = 3) promoted into the hackathon slice (§5.2, goal 9; ADR-012); judge demo unchanged; open self-serve selection remains production v1 (§6.1) |
 | One claim family *forever* | KEEP-OUT (for v1) | Second family only in growth, separately versioned (§7) |
 | Full 7-job server machinery on a 14-day clock | HACKATHON-ONLY | Server boundary kept (ADR-002); trimmed per §6.4 |
 | Builder-as-editor for every claim | PROMOTE-TO-GOAL (partial) | Auto-publish `latest-verified`; human gates on `pinned`/cohorts (§6.1) |
@@ -154,9 +157,9 @@ Anti-goals (failure even if technically working): pretty-but-empty cards; fabric
 
 ## 9. Success metrics
 
-**Hackathon (definition of done, artifact-demonstrated):** judge path end-to-end; ≥ 100 complete buckets or honest `INSUFFICIENT_DATA`; independent recomputation reproduces 100% of published headline values; all `SPEC-BE.md` §9.2 failure paths tested and visible; zero leaked secrets; ≥ 8/10 originality rubric on any published claim; attribution on 100% of data surfaces; a second person reproduces from a clean clone in ≤ 15 minutes; 14-day projected usage < 60,000 calls with per-endpoint breakdown and `/key` evidence; ≥ 3 consecutive scheduled evaluations on one `cohortHash` with no partial publication; at least one honest edition (verified claim **or** documented no-claim).
+**Hackathon (definition of done, artifact-demonstrated):** judge path end-to-end; ≥ 100 complete buckets or honest `INSUFFICIENT_DATA`; independent recomputation reproduces 100% of published headline values; all `SPEC-BE.md` §9.2 failure paths tested and visible; zero leaked secrets; ≥ 8/10 originality rubric on any published claim; attribution on 100% of data surfaces; a second person reproduces from a clean clone in ≤ 15 minutes; 14-day projected usage < 60,000 calls across the whole watchlist (≤ 75 per hourly cycle) with per-endpoint breakdown and `/key` evidence; ≥ 3 consecutive scheduled evaluation cycles across the watchlist with no partial publication; the K = 3 watchlist rendered with per-RWA status rows (no blank row); at least one honest edition (verified claim **or** documented no-claim).
 
-**Production v1:** one claim cited by an external writer (the headline metric); embed views; writer return rate; no-claim-week engagement with the "state of the evidence bar" summary; share of publications auto-published without human gate; false-negative/positive behavior of thresholds versus the published power analysis.
+**Production v1:** one claim cited by an external writer (the headline metric); embed views; writer return rate; no-claim-week engagement with the "state of the evidence" summary; share of publications auto-published without human gate; false-negative/positive behavior of thresholds versus the published power analysis.
 
 No predictive-accuracy or convergence claims are made or measured at any phase: ClaimFlow measures dislocation and evidence quality, never whether a gap closes.
 
@@ -165,14 +168,14 @@ No predictive-accuracy or convergence claims are made or measured at any phase: 
 | Risk | Severity | Mitigation |
 |---|---|---|
 | Field density (68 submissions and growing) | High | Differentiation in first screen of demo and first paragraph of README; the claim-evidence artifact is visually unlike matrix/peg products |
-| No-claim-heavy usage pattern | High | Honest-negative framing as rigor; production "state of the evidence bar" weekly summary; on-verification alerts |
+| No-claim-heavy usage pattern | High | Honest-negative framing as rigor; in-slice K = 3 watchlist multiplies the chance of a claim-bearing week (ADR-012); production "state of the evidence" weekly summary; on-verification alerts |
 | Builder-in-the-loop blocks self-serve | High | Phased v1 auto-publish design (§6.1) sequenced *after* the hackathon freeze |
 | Day-1 gates fail (no eligible cohort on the real key) | High | Gate-driven re-selection procedure (`SPEC-BE.md` §3.4); honest no-claim edition is an acceptable, prize-eligible-shaped outcome |
 | Analyst form missed (12 Dec close) | Medium | Submit by 10 Dec; recorded as a Day-0 gate |
 | Over-built server on a 14-day clock | Medium | ADR-002 owns the tradeoff; hourly cadence, append-only audit, trimmed jobs |
 | Recipe-reskin pattern-match by judges | Medium | Peer-relative formula + gates + counterargument stated up front; §3.3 language reused on every surface |
 | CoinGecko revision drift (2-day revision window) | Medium | Revision reconciliation job, versioned evaluations, no silent rewrites |
-| Rate-limit exhaustion mid-run | Medium | Budget ceiling (25 calls/evaluation), backoff, stop-on-exhaustion, no partial publication |
+| Rate-limit exhaustion mid-run | Medium | Budget ceiling (25 calls/evaluation per RWA, ≤ 75 per cycle across the watchlist), backoff, stop-on-exhaustion, no partial publication |
 | Key exposure | Critical | Single-key policy, server-only secrets, secret scanning, redaction; rotation incident process |
 
 ## 11. Editorial policy (all copy)

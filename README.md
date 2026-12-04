@@ -11,12 +11,14 @@ ClaimFlow compiles one narrow, hard-to-fake question — *has one tokenized-RWA 
 
 ## 1. What ClaimFlow does
 
-A Solana newsletter writer or protocol researcher selects **one canonical RWA** (for example `gold`, `amazon`, or `adobe` — documentation examples, not guaranteed-eligible cohorts) and **one target issuer with a Solana deployment**. ClaimFlow:
+ClaimFlow maintains a **multi-RWA watchlist of K = 3 candidate RWAs** (configurable; the final set is ratified by RECTOR at Day-1 from the live selection procedure — for example `gold`, `amazon`, or `adobe` are documentation examples, not guaranteed-eligible cohorts). Each watchlist member is monitored through the identical pipeline: select **one canonical RWA** and **one target issuer with a Solana deployment**. ClaimFlow:
 
-1. Freezes a cohort of at least four eligible issuers (one token per issuer, highest fresh 24-hour USD volume, ties by `coinId` ascending).
+1. Freezes a cohort of at least four eligible issuers (one token per issuer, highest fresh 24-hour USD volume, ties by `coinId` ascending) for each watchlist member.
 2. Compares the target's cumulative hourly return path since a shared base hour with the leave-one-out median path of the peer issuers.
 3. Publishes a claim only when the divergence is large (≥ 25 bp excess), unusual (robust score |z| ≥ 3 against the target's own trailing median/MAD distribution), persistent (three consecutive same-sign snapshots on one `cohortHash`), and independently verified (fresh venues, verified units, no pending corporate action, a quote-only $100 Jupiter check, and Solana RPC mint/supply/slot evidence).
-4. Otherwise it publishes — or records — an honest no-claim outcome with the exact rejection reason. It never substitutes a plausible-looking claim.
+4. Otherwise it records an honest no-claim outcome with the exact rejection reason. It never substitutes a plausible-looking claim.
+
+Every watchlist member always shows an exact fail-closed status row (`monitoring` / `no-claim` / `claim-detected` / `blocked` with reason) — never a blank. When more than one member produces a verified candidate in the same cycle, exactly **one canonical edition** publishes, chosen deterministically: strongest `|z|` first, then highest cohort qualified 24h USD volume. The judge demo walks one RWA through this same pipeline; the watchlist is breadth of evidence, not a leaderboard.
 
 The claim says **dislocation**, never *mispricing*, *arbitrage*, *fair value gap*, *expected reversion*, *buy*, or *sell*. Every number shown string-matches computed JSON; prose templates carry the numbers, they never generate them.
 
@@ -28,13 +30,13 @@ A **Solana newsletter writer or protocol researcher** who publishes weekly about
 
 | Phase | Scope | Detail |
 |---|---|---|
-| **Hackathon slice (Dec 2026)** | One RWA → one Solana-deployed target issuer → one computed claim or honest no-claim → one canonical `ClaimEdition` | Full specification in `docs/PRD.md` §5; hourly snapshot cadence, fail-closed everywhere, deterministic prose templates |
-| **Production v1** | Self-serve claim generation, multi-RWA watchlist, automated corporate-action feeds, auto-published `latest-verified`, email/RSS delivery, verified-LLM narrative pass | Turns the single-editor publication factory into a product; `docs/PRD.md` §6 |
+| **Hackathon slice (Dec 2026)** | K = 3 multi-RWA watchlist → per-member Solana-deployed target issuer → one canonical computed claim or honest no-claim edition per cycle | Full specification in `docs/PRD.md` §5; hourly snapshot cadence per member (≤ 25 calls/evaluation, ≤ 75/cycle), fail-closed everywhere, deterministic prose templates, deterministic edition selection (ADR-012) |
+| **Production v1** | Self-serve claim generation, watchlist growth beyond K = 3, automated corporate-action feeds, auto-published `latest-verified`, email/RSS delivery, verified-LLM narrative pass | Turns the single-editor publication factory into a product; `docs/PRD.md` §6 |
 | **Growth** | Second claim family (corporate-action-adjusted total return), labeled longitudinal research, API/feeds for other newsletters, i18n embeds | Never widens the judge path; `docs/PRD.md` §7 |
 
 ## 4. How CoinGecko API is used
 
-CoinGecko is the load-bearing data core, not an attribution footer. Removing CoinGecko inputs returns `COINGECKO_REQUIRED` and no publishable output — no Jupiter, Solana RPC, or cached substitute can construct the peer-relative claim.
+CoinGecko is the load-bearing data core, not an attribution footer. Removing CoinGecko inputs returns `COINGECKO_REQUIRED` and no publishable output across the entire watchlist — every member fails closed — no Jupiter, Solana RPC, or cached substitute can construct the peer-relative claim.
 
 | Feature | Endpoint | Use |
 |---|---|---|
@@ -49,7 +51,7 @@ CoinGecko is the load-bearing data core, not an attribution footer. Removing Coi
 | Optional context (v1.1) | `GET /insights?coin_id=...` | Related context only, never a formula input |
 | Budget monitoring | `GET /key` | Runtime call-budget dashboard and 14-day projection |
 
-**Budget:** a conservative full evaluation uses at most 25 external calls (23 CoinGecko + 2 Jupiter). One evaluation per hour for 14 days (25 × 24 × 14) projects 8,400 calls; the planning ceiling with 50% contingency is 12,600 — under 3% of the complimentary Analyst plan's 500,000 calls — leaving headroom for on-demand/event-triggered evaluations within the same ceiling. `/key` responses are the source of truth, polled hourly and after every run.
+**Budget:** a conservative full evaluation uses at most 25 external calls (23 CoinGecko + 2 Jupiter) **per watchlist member**. With the K = 3 watchlist, the per-cycle ceiling is ≤ 75 calls. One hourly cycle over 14 days (75 × 24 × 14) projects ~25,200 calls; the planning ceiling with 50% contingency is ~37,800 — under the < 60,000 planning gate and under 8% of the complimentary Analyst plan's 500,000 calls, leaving headroom for on-demand/event-triggered evaluations within the same ceiling. A member that would exceed the cycle budget is skipped whole (never partially evaluated), with a named `blocked` reason. `/key` responses are the source of truth, polled hourly and after every run.
 
 ## 5. How Solana is used
 
@@ -70,7 +72,7 @@ Webhooks are not part of hackathon access; all scheduling uses REST polling jobs
 
 ## 7. Honest-outcome guarantee
 
-The hackathon submission ships **at least one canonical edition**: either the target's verified claim or a documented no-claim edition with its rejection reason. All test fixtures are synthetic and visibly labeled as such; no synthetic result is ever presented as observed market data. Failure paths (stale venues, no route, unit-unverified, schema drift, rate limits) render as designed, named states — never as blank zeros or silent fallbacks.
+The hackathon submission ships **at least one canonical edition**: either the selected member's verified claim or a documented no-claim edition stating every watchlist member's rejection reason (an all-K-no-claim cycle is an acceptable, honest outcome). All test fixtures are synthetic and visibly labeled as such; no synthetic result is ever presented as observed market data. Failure paths (stale venues, no route, unit-unverified, schema drift, rate limits) render as designed, named states — never as blank zeros or silent fallbacks.
 
 ## 8. Status
 
@@ -121,6 +123,7 @@ Mapped to the track page's exact requirements:
 - [ ] CoinGecko/GeckoTerminal attribution wherever data is shown (workspace, card, edition, embed, evidence JSON, video frames).
 - [ ] Exactly one complimentary Analyst key; no webhooks; no rate-limit workarounds; no leaked keys; no fabricated results; no recipe reskin.
 - [ ] At least one canonical edition: verified claim or honest no-claim with rejection reason, plus the pinned evidence bundle and independent-review record.
+- [ ] Watchlist (`/`) renders the K = 3 members as fail-closed per-RWA status rows (no blank row), and the deterministic edition selection rule is shown, not hidden.
 
 ## 13. Attribution
 

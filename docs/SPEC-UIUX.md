@@ -7,7 +7,7 @@
 
 ## 1. Design principles
 
-1. **The claim is the unit of publication.** Every screen serves the one canonical `ClaimEdition`; the embed is distribution of that edition, not a second product.
+1. **The claim is the unit of publication.** Every screen serves the one canonical `ClaimEdition`; the embed is distribution of that edition, not a second product. The watchlist (K = 3, `SPEC-BE.md` §3.5) is the *state of the evidence* across candidates — it is never a second publication surface; only the §9.5-selected edition publishes.
 2. **Honest failure is the differentiator.** Judges reward visible rigor: a designed state per failure mode, no success theater, never cutting from a failed quote to polished success.
 3. **Numbers are computed, prose is approved.** Computed values render immutable; the editor approves prose; the tool generates the edition.
 4. **Citable at a glance.** The claim card is the marketing asset: it must look at home embedded in a newsletter — claim sentence first, numbers labeled, counterargument present, evidence one click away.
@@ -17,11 +17,15 @@
 
 ```
 Public                          Editor (auth + CSRF)
-├─ /rwa/{id}  workspace         ├─ /editor/login
-│   ├─ methodology summary      ├─ /editor/cohort        (ratify dossier)
-│   ├─ RWA selector             ├─ /editor/issuers       (terms review)
-│   ├─ cohort review            ├─ /editor/claims/{id}   (approve/reject + rubric)
-│   ├─ evaluation status        └─ /editor/editions/{w}  (prose-only approval)
+├─ /  watchlist                 ├─ /editor/login
+│   ├─ per-RWA evidence rows    ├─ /editor/watchlist    (ratify K = 3 dossier)
+│   ├─ status + blockedReason   ├─ /editor/cohort        (ratify dossier per member)
+│   └─ budget widget            ├─ /editor/issuers       (terms review)
+├─ /rwa/{id}  workspace         ├─ /editor/claims/{id}   (approve/reject + rubric)
+│   ├─ methodology summary      └─ /editor/editions/{w}  (prose-only approval)
+│   ├─ RWA selector
+│   ├─ cohort review
+│   ├─ evaluation status
 │   └─ API budget widget
 ├─ /claims/{id}  claim card
 ├─ /evidence/{id}  inspector (+ .json)
@@ -30,14 +34,14 @@ Public                          Editor (auth + CSRF)
 └─ /methodology  static reference
 ```
 
-All public routes are views of the same one-target evaluation/publication. Navigation is flat: workspace ↔ claim card ↔ evidence ↔ edition, plus a persistent methodology link. The embed links out; it contains no site chrome.
+All public routes are views of the same one-target evaluation/publication; the watchlist is the aggregated front door over the K = 3 members (one "state of the evidence" row each), linking into the per-RWA workspaces. Navigation is flat: watchlist ↔ workspace ↔ claim card ↔ evidence ↔ edition, plus a persistent methodology link. The embed links out; it contains no site chrome.
 
 ## 3. Canonical user flow — the writer's five minutes (UX script)
 
 This section (§3) is the canonical walkthrough script; the demo storyboard (§7) follows it:
 
-1. **Open workspace** — methodology, formula version, current API budget, single RWA selector.
-2. **Select canonical RWA** — `/rwas/list` powers the selector; selection reveals canonical ID, asset type, token count, issuer count, networks.
+1. **Open watchlist** — the `/` front door: the K = 3 members' "state of the evidence" rows (status, blocked reasons, candidate `|z|`), methodology link, current API budget across the watchlist.
+2. **Select canonical RWA** — from a watchlist row into the per-RWA workspace; `/rwas/list` powers the selector; selection reveals canonical ID, asset type, token count, issuer count, networks.
 3. **Build candidate cohort** — one token per issuer by highest fresh 24h USD volume; ≥ 4 issuers required; target must be Solana-deployed.
 4. **Review eligibility** — issuer names, networks, current/pending multiplier status, unit-consistency status, exclusions **with reasons**.
 5. **Fetch current snapshot** — markets, tickers, per-issuer history; freshness visible per coin.
@@ -47,7 +51,7 @@ This section (§3) is the canonical walkthrough script; the demo storyboard (§7
 9. **Publication gates** — three agreeing snapshots, fresh venues, verified units, no pending corporate action.
 10. **Review claim** — exact sentence, peer-path chart, source calls, quote difference, counterarguments, rejection reason if failed.
 11. **Publish** — pinned (immutable) or latest-verified (versioned, own `asOf`).
-12. **Weekly edition** — Monday 09:00 UTC draft: the claim or the no-claim outcome, methodology, editor checklist; editor approves without touching numbers.
+12. **Weekly edition** — Monday 09:00 UTC draft: the §9.5-selected canonical claim, or the no-claim outcome covering all watchlist members, methodology, editor checklist; editor approves without touching numbers.
 13. **Embed & reproduce** — reader opens embed → evidence link → recompute from the pinned projection.
 
 **Time budget:** a new writer reaches a publishable-or-honestly-negative edition in ≤ 5 minutes of interaction; the evidence bundle reproduces headlessly.
@@ -56,7 +60,8 @@ This section (§3) is the canonical walkthrough script; the demo storyboard (§7
 
 | Screen | Must show | Failure/empty design |
 |---|---|---|
-| Workspace | Methodology summary, formula version, budget (calls by endpoint, remaining, 14-day projection), RWA selector, cohort table, evaluation status | Pre-ratification gate checklist; `COINGECKO_REQUIRED` hard-stop explainer; insufficient-cohort message with N-found/4-required and per-issuer exclusion reasons |
+| Watchlist (`/`) | Per-RWA "state of the evidence" rows — the K = 3 members, one row each: RWA, status (`monitoring` / `no-claim` / `claim-detected` / `blocked`), `blockedReason` with the exact datum, last cycle time, candidate `|z|` when detected, cycle budget (≤ 75 calls/cycle) | Every row renders a designed state (`SPEC-FE.md` §5); a blocked row names its §9.2 reason; no blank or generic row; all-members-blocked (e.g. `COINGECKO_REQUIRED`) renders the hard stop on every row |
+| Workspace | Methodology summary, formula version, budget (calls by endpoint, remaining, 14-day projection across the whole watchlist), RWA selector, cohort table, evaluation status | Pre-ratification gate checklist; `COINGECKO_REQUIRED` hard-stop explainer; insufficient-cohort message with N-found/4-required and per-issuer exclusion reasons |
 | Cohort review | Issuers, tokens, networks, Solana deployment marker, volume/spread vs floors, multiplier status, unit status | Excluded issuers named with reason codes; floors displayed inline |
 | Evaluation detail | Peer-path table, divergence chart, baseline (m, MAD), robust score, persistence snapshots, source-call manifest | Per-status state (§5); stale coins aged visibly; no mixed-cohort series ever rendered |
 | Claim card | Anatomy per `SPEC-FE.md` §4 | Any non-`VERIFIED` status renders its gallery state instead of a card |
@@ -69,7 +74,7 @@ Charts are deliberately minimal (descope #4): **one** divergence chart — serve
 
 ## 5. Failure gallery (one designed state per `SPEC-BE.md` §9.2 row)
 
-The product's differentiator made visible. Each state: **name** (status enum text), **explanation** (what failed, with the exact datum), **consequence** (publication blocked / paused / superseded), **next action**. Copy is plain, specific, and threshold-honest:
+The product's differentiator made visible. Each state: **name** (status enum text), **explanation** (what failed, with the exact datum), **consequence** (publication blocked / paused / superseded), **next action**. Copy is plain, specific, and threshold-honest. The gallery applies per-RWA: a watchlist row blocked at any step renders its gallery state inline on the `/` front door, and the other members' rows are unaffected (failure isolation).
 
 | Trigger | State copy pattern |
 |---|---|
@@ -93,13 +98,17 @@ The product's differentiator made visible. Each state: **name** (status enum tex
 | Revision pending | Old/new hashes + changed buckets, both versions linked |
 | Editor numeric edit | Rejected + audited, shown inline |
 | No-claim week | §6 below — first-class content |
+| Watchlist row blocked | Same gallery state as the blocking §9.2 status, rendered inline on the member's row with the exact datum — never "member unavailable" |
+| Cycle budget reached | "Cycle budget (≤ 75 calls) reached: {RWA} skipped this cycle" — the member is skipped whole, never partially evaluated |
+| Two members detected | Watchlist shows both candidates' `|z|`; the §9.5 selection (strongest `|z|`, then cohort 24h volume) names the published edition — the rule is shown, not hidden |
 
 ## 6. No-claim is first-class
 
 The modal honest output must read as **rigor, not absence**:
 
 - The edition opens with the evidence-bar statement: "The target did not meet the evidence bar this week," followed by the rejection reason(s) in the gallery's voice.
-- The **"state of the evidence bar"** block carries the week's aggregate, deterministic facts — structural breaks, stale venues, spread percentiles across the cohort, bucket counts — so a no-claim week still delivers shareable insight (deterministic, no invented claims).
+- On an all-K-no-claim cycle, the no-claim edition covers every watchlist member with its own rejection reason; the watchlist view shows the same per-row state — the honest negative is consistent across surfaces.
+- The **"state of the evidence"** block carries the week's aggregate, deterministic facts — structural breaks, stale venues, spread percentiles across each cohort, bucket counts — so a no-claim week still delivers shareable insight (deterministic, no invented claims).
 - No padding with other issuers or marginal claims; no convergence hints; attribution and methodology sections render identically to a claim week.
 
 ## 7. Demo-storyboard alignment (≤ 180 s)
@@ -108,8 +117,8 @@ UI must make each storyboard beat **one screen deep** — no navigation hunting 
 
 | Beat | Screen | UI requirement |
 |---|---|---|
-| 0:00–0:20 problem/user | Workspace + differentiation line | One-sentence differentiation visible above the fold (68-submission field ⇒ stated in first screen) |
-| 0:20–0:45 select RWA | Workspace selector | Canonical ID, cohort, Solana markers, exclusions in one viewport |
+| 0:00–0:20 problem/user | Watchlist + differentiation line | One-sentence differentiation visible above the fold; the K = 3 "state of the evidence" rows show breadth in one viewport (68-submission field ⇒ stated in first screen) |
+| 0:20–0:45 select RWA | Watchlist row → workspace selector | Canonical ID, cohort, Solana markers, exclusions in one viewport |
 | 0:45–1:10 eligibility gates | Cohort review | Unit/corporate-action statuses, base hour, bucket count visible without scrolling |
 | 1:10–1:35 compute | Evaluation detail | Paths, median, divergence, robust score, three-snapshot persistence |
 | 1:35–2:00 Solana proof | Verification panel | Quote route, `outUsdValue`, price impact, RPC slot, decimals/supply, actual difference — visually central (meaningful-use scoring) |

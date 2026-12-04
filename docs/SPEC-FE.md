@@ -20,21 +20,22 @@ Public pages are read-only, no login, no cookies. Editor actions run behind the 
 
 | Route | Auth | Purpose |
 |---|---|---|
-| `/` → `/rwa/{id}` (workspace) | public | Methodology summary, formula version, API budget, single RWA selector, cohort review, evaluation status |
+| `/` (watchlist) | public | Per-RWA "state of the evidence" rows for the K = 3 watchlist (`SPEC-BE.md` §3.5): status, `blockedReason`, last cycle time, candidate `|z|` — one row per member, same closed status enum and publication behavior as every other surface |
+| `/rwa/{id}` (workspace) | public | Methodology summary, formula version, API budget, RWA selector, cohort review, evaluation status |
 | `/claims/{claimId}` (claim card) | public | The canonical claim card (§4) |
 | `/evidence/{claimId}` + `/evidence/{claimId}.json` | public | Evidence inspector + pinned bundle download |
 | `/editions/{week}` | public | Weekly written edition |
 | `/embed/{claimId}` | public | Script-free responsive embed |
 | `/methodology` | public | Formula, units, cohort rules, gates, thresholds — static |
-| `/editor/*` (login, cohort ratification, terms review, claim review, edition prose) | editor | Single-editor workflow |
+| `/editor/*` (login, watchlist + cohort ratification, terms review, claim review, edition prose) | editor | Single-editor workflow |
 
-All public routes are canonical views of the **same one-target evaluation/publication** — never separate products. Each public page carries the canonical social-sharing URL of the one publication.
+All public routes are canonical views of the **same one-target evaluation/publication** — never separate products. The watchlist view (`/`) is the aggregated front door: it shows the K = 3 members' states and links into each per-RWA workspace; it never renders a second claim card. Only the §9.5-selected edition is a published claim surface. Each public page carries the canonical social-sharing URL of the one publication.
 
 ## 3. Data-fetch contracts
 
 The FE consumes the read API of `SPEC-BE.md` §11. Contract rules:
 
-1. **Status enum is the contract.** Every evaluation/publication response carries the closed status enum (`SPEC-BE.md` §9.2). The FE renders a designed state per value — no generic error page, no blank zero.
+1. **Status enum is the contract.** Every evaluation/publication response carries the closed status enum (`SPEC-BE.md` §9.2). The FE renders a designed state per value — no generic error page, no blank zero. The watchlist response (`GET /api/watchlist`) carries the same enum vocabulary: each row maps its `monitoring`/`no-claim`/`claim-detected`/`blocked` state, plus `blockedReason` (a §9.2 value), to a designed row state — a blocked member renders its specific reason, never an empty or generic row.
 2. **Computed fields arrive final.** Percentages (2 dp), robust score (1 dp + "not a probability" label), volumes (24h USD) are formatted server-side in the payload or by a single shared formatter; FE components never re-derive a number from raw inputs.
 3. **`asOf` and ages render everywhere.** Any surface showing a claim shows `asOf`; stale/last-good snapshots show visible age; the embed shows a stale banner when the newest evaluation is stale/missing while displaying the last publication.
 4. **Evidence link is mandatory** on the card, edition, and embed — deep link to `/evidence/{claimId}`.
@@ -63,13 +64,14 @@ Every value of the status taxonomy (`SPEC-BE.md` §9.2) has a designed, named, u
 - `STALE` / `STALE_CACHE` / `REVISION_PENDING` states show ages, old/new version links, and the changed-bucket summary — drift is displayed, never hidden.
 - `COINGECKO_REQUIRED` renders as a hard stop explaining indispensability.
 - Empty workspace (no ratified cohort yet) explains the Day-1 gate status rather than looking broken.
+- Watchlist rows (`/`) render every §9.2-derived state as its gallery state (`SPEC-BE.md` §3.5): `monitoring` shows pipeline progress, `no-claim` shows the rejection reason, `claim-detected` shows the candidate `|z|`, `blocked` names the exact `blockedReason` — no row is ever blank, and a member blocked by `COINGECKO_REQUIRED` renders the same hard stop on every row.
 
 ## 6. Editor UI
 
 - **Computed fields are immutable twice over:** disabled in the UI **and** rejected server-side; any attempt is audited (`AuditEvent`).
 - Prose-only editing for the weekly edition; explicit Approve / Reject (reason code required) for claims and editions.
 - Originality rubric form: five questions × 0–2, live total; publish control disabled under 8/10 or any zero.
-- Cohort ratification screen shows the selection dossier (issuers, floors, exclusions, Solana deployments) before freeze; terms review per issuer with reviewer + timestamp; corporate-action warnings (activation ≤ 24 h blocks; > 24 h warns).
+- Cohort ratification screen shows the selection dossier (issuers, floors, exclusions, Solana deployments) before freeze; terms review per issuer with reviewer + timestamp; corporate-action warnings (activation ≤ 24 h blocks; > 24 h warns). The editor first ratifies the K = 3 watchlist set (`POST /api/editor/watchlist/ratify`, dossier ranked per `SPEC-BE.md` §3.4), then freezes each member's cohort.
 - The editor **approves**, never authors numbers: the edition draft is generated by the Monday job; the demo must show the tool generating it.
 
 ## 7. Attribution components
@@ -97,7 +99,7 @@ Reusable primitives, required on every data surface:
 
 ## 10. FE test strategy
 
-- **Component:** status-enum → designed-state mapping table (each of the §9.2 statuses renders its gallery state); claim card renders exact claim JSON strings (number-preservation test mirrors the BE prose diff test); attribution primitives present on every data surface.
+- **Component:** status-enum → designed-state mapping table (each of the §9.2 statuses renders its gallery state); claim card renders exact claim JSON strings (number-preservation test mirrors the BE prose diff test); attribution primitives present on every data surface; watchlist rows render each `monitoring`/`no-claim`/`claim-detected`/`blocked` state with its reason, and a `blocked` row never renders blank.
 - **Snapshot/contract:** embed HTML contains zero `<script>` tags, zero cookie writes, includes attribution + evidence link + stale-banner logic; 360px layout snapshot.
 - **A11y:** automated axe runs on all routes (zero critical/serious); keyboard-only walkthrough test of the writer flow and one editor flow.
 - **Editor guard:** attempt to submit a computed-field edit → rejected server-side; UI assertions on disabled state.

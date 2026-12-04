@@ -84,3 +84,10 @@ it("tickers fixture parses with venue floor fields", () => {
     expect(ticker).toHaveProperty("is_stale");
   }
 });
+
+it("ticker without target_coin_id parses (CEX shape)", () => {
+  const page = RwasTickersSchema.parse(loadFixture("rwas-tickers.json"));
+  const cexTicker = structuredClone(page.tickers[0]);
+  delete cexTicker.target_coin_id;
+  expect(RwasTickersSchema.parse({ ...page, tickers: [cexTicker] }).tickers).toHaveLength(1);
+});

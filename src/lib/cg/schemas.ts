@@ -109,7 +109,8 @@ const TickerSchema = z.looseObject({
   trade_url: z.string().nullable(),
   token_info_url: z.string().nullable(),
   coin_id: z.string(),
-  target_coin_id: z.string().nullable(),
+  // Absent on CEX tickers (OpenAPI: not required); not a §4.1 load-bearing field.
+  target_coin_id: z.string().nullable().optional(),
   coin_mcap_usd: z.number(),
 });
 

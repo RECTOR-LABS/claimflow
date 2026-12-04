@@ -1,0 +1,56 @@
+{
+  "name": "claimflow",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": "~26"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@solana/web3.js": "3.2.1",
+    "drizzle-orm": "0.45.4",
+    "iron-session": "9.1.1",
+    "next": "15.5.29",
+    "postgres": "4.2.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "4.14.1",
+    "dompurify": "3.5.1",
+    "drizzle-kit": "0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "fast-check": "4.11.0",
+    "jsdom": "31.0.1",
+    "marked": "18.4.0",
+    "prettier": "3.10.2",
+    "sharp": "0.35.6",
+    "sharp-ico": "0.1.5",
+    "tailwindcss": "^4",
+    "tsx": "4.23.15",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

@@ -7,3 +7,6 @@ coverage/
 .vercel
 .env*
 .worktrees/
+next-env.d.ts
+*.tsbuildinfo
+

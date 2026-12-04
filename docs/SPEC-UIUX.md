@@ -210,7 +210,7 @@ Every interactive control (Button, Input, Select, Tabs, Tracker block, filter ch
 
 ### 11.6 Signature moment — the claim card reveal
 
-A published claim assembles itself as **one inspectable artifact**: on `/claims/{id}` (and on the embed's first paint, via static CSS opacity only), the card enters with `fade-in-up`, then the formula block, verification Tracker strip, `asOf`/`cohortHash` context row, and counterargument resolve in sequence (staggered 80ms; reduced-motion: all present immediately). The composition communicates the product thesis — formula → evidence → counterargument, nothing hidden — and the same card is copyable as a script-free embed. The reveal never delays content: the claim sentence is the first content element and visible without animation under `prefers-reduced-motion`, and the embed renders fully formed (no-JS contract).
+A published claim assembles itself as **one inspectable artifact**: on `/claims/{id}`, the card enters with `fade-in-up`, then the formula block, verification Tracker strip, `asOf`/`cohortHash` context row, and counterargument resolve in sequence (staggered 80ms; reduced-motion: all present immediately). The composition communicates the product thesis — formula → evidence → counterargument, nothing hidden — and the same card is copyable as a script-free embed. The reveal never delays content: the claim sentence is the first content element and visible without animation under `prefers-reduced-motion`. The **embed renders fully formed with no animation** (§11.4): no opacity-zero start, so newsletter screenshots and the no-JS contract can never show a blank or half-assembled card.
 
 ### 11.7 Constraints carried forward
 

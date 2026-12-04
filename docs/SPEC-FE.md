@@ -39,7 +39,7 @@ One `styles/tokens.css` is the single source of truth — deliberately structure
 }
 ```
 
-Consequences (binding): components read **only** CSS vars — no raw color utilities (`bg-neutral-800`-style literals are lint-banned); dark mode adds **zero** `dark:` overrides to components because both themes live in the token values (only the brand-inversion button, if any, may use explicit `dark:`). The embed route inlines the same token values as static CSS (§1.4).
+Consequences (binding): components read **only** CSS vars — no raw color utilities (`bg-neutral-800`-style literals are lint-banned); dark mode adds **zero** `dark:` overrides to components because both themes live in the token values (only the brand-inversion button, if any, may use explicit `dark:`). The embed route links the same token values as **same-origin external CSS** (shared `tokens.css` stylesheet — §1.4, §11.1; never inline: `style-src 'self'` blocks `<style>` blocks).
 
 ### 1.3 Component inventory (shadcn components per surface)
 
@@ -72,8 +72,8 @@ State trio everywhere lists appear: Skeleton (loading, wrapping real content sha
 The claim card IS an embed artifact (cal.com architecture, adopted per `DESIGN-ADR.md` ADR-013):
 
 1. **Components read only CSS vars** — claim-card and all shared components contain no literal colors; they resolve `var(--primary)`, `var(--background)`, etc., so the same component tree renders themed in-app and in-embed.
-2. **`tokens.css` shared with embed scope** — the embed page inlines the same token declarations (light defaults + `.dark` overrides) as static CSS inside its own document/shadow root; shadow-DOM-compatible by construction (vars on `:host`/root, never `document.documentElement` assumptions).
-3. **Per-issuer/per-edition brand theming** — DB carries `brandColor`/`darkBrandColor` (hex) per issuer/edition; server validates/normalizes the hex, generates a small brand ramp (deterministic lighten/darken map), picks `--primary` (mid), `-emphasis`/`-subtle` (light/dark variants), and **auto-selects `--primary-text` (black or white) by WCAG luminance contrast ≥ 4.5:1**; injects these as runtime CSS vars on the embed scope only. A paste of any brand color can never break contrast.
+2. **`tokens.css` shared with embed scope** — the embed page links the same token declarations (light defaults + `.dark` overrides) as **same-origin external CSS** (`/embed/tokens.css`, generated at publish; required by the embed CSP `style-src 'self'`, §11.1 — no inline `<style>` blocks); shadow-DOM-compatible by construction (vars on `:host`/root, never `document.documentElement` assumptions).
+3. **Per-issuer/per-edition brand theming** — DB carries `brandColor`/`darkBrandColor` (hex) per issuer/edition; server validates/normalizes the hex, generates a small brand ramp (deterministic lighten/darken map), picks `--primary` (mid), `-emphasis`/`-subtle` (light/dark variants), and **auto-selects `--primary-text` (black or white) by WCAG luminance contrast ≥ 4.5:1**; injects these as CSS vars **on the embed scope only, via a per-edition external stylesheet** (`/embed/t/[claimId].css`, generated at publish — `style=` attributes are unwhitelistable under CSP, §11.1). A paste of any brand color can never break contrast.
 4. **Escape hatch** — a `CustomClassNames`-style prop exposes named card regions (`card`, `claimSentence`, `verificationRow`, `counterargument`, `attribution`, …) so embedders restyle without forking; classes merge via `cn()` last.
 5. **Script-free invariant unchanged** — theming is pure CSS-var injection at render; the embed remains zero-script (`SPEC-FE.md` §9).
 
@@ -161,7 +161,7 @@ Reusable primitives, required on every data surface:
 
 ## 9. Performance & embed constraints
 
-- Embed payload target ≤ ~50 KB HTML + inline CSS; SVG chart rendered server-side (polyline of divergence path); no web fonts in the embed unless subset + `font-display: swap`.
+- Embed payload target ≤ ~50 KB HTML (CSS delivered as same-origin external stylesheets per the embed CSP, §11.1); SVG chart rendered server-side (polyline of divergence path); no web fonts in the embed unless subset + `font-display: swap`.
 - Public pages are static-friendly: ISR/streaming acceptable, but the embed must remain script-free.
 - Budget widget and cohort tables degrade gracefully under fetch failure (labeled state, not spinner-forever).
 

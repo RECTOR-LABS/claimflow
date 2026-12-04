@@ -90,6 +90,7 @@ The hackathon submission ships **at least one canonical edition**: either the se
 | [`docs/SPEC-UIUX.md`](docs/SPEC-UIUX.md) | Information architecture, user flows, screen inventory, failure gallery, honest-failure copy, attribution placement, demo-storyboard alignment |
 | [`docs/DESIGN-ADR.md`](docs/DESIGN-ADR.md) | Numbered architecture decisions, alternatives, open RECTOR decisions with recommended defaults |
 | [`.env.example`](.env.example) | Environment variable names only (no values, no real keys — ever) |
+| [`docs/plans/2026-12-04-claimflow-implementation-plan.md`](docs/plans/2026-12-04-claimflow-implementation-plan.md) | Task-by-task build plan: Day-1 gates, phases, decisions, RECTOR-gated steps |
 
 ## 10. Hackathon context and key dates
 

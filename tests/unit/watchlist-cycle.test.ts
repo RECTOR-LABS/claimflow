@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { UsageRecorder } from "@/lib/budget/usage";
 import { runCycle } from "@/lib/pipeline/watchlist";
 import { buildCycleFixture, type CycleFixture } from "../helpers/cycle-fixtures";
-import { windowBaseHour } from "../helpers/fixtures";
+import { NOW_MS, windowBaseHour } from "../helpers/fixtures";
 
 // Watchlist cycle orchestration (plan Task 14): slot-order member
 // iteration, the per-member cycle-budget reserve, watchlist-wide hard
@@ -230,6 +230,17 @@ describe("watchlist cycle", () => {
     // which must be caught, logged, and never fail the completed cycle.
     const recorder = new UsageRecorder(fixture.repos.usage, { perMember: 11, perCycle: 11 });
     fixture.deps.usage = recorder;
+    // A prior /key snapshot is stored: the failed after-run poll must not
+    // wipe the breaker's and dashboard's last known /key values.
+    const prior = {
+      key: "cg:key",
+      payload: { current_remaining_monthly_calls: 412_000 },
+      fetchedAt: new Date(NOW_MS - 16 * 60_000).toISOString(),
+      asOf: new Date(NOW_MS - 16 * 60_000).toISOString(),
+      cacheStatus: "LIVE" as const,
+      responseHash: "b".repeat(64),
+    };
+    await fixture.repos.cache.put(prior);
     const result = await runOver(fixture, "cycle-key-crossing");
 
     expect(result.rows[0]?.status).toBe("claim-detected");
@@ -237,9 +248,9 @@ describe("watchlist cycle", () => {
     expect(firstCallIndex(fixture, "/api/v3/key")).toBeGreaterThan(-1);
     // The over-ceiling poll was caught and logged, not propagated.
     expect(audits(fixture, "cycle.key_poll_failed").length).toBeGreaterThan(0);
-    // The crossing call was never billed and never cached: the cycle
-    // closed at its ceiling with the completed member's verdict intact.
+    // The crossing call was never billed and never overwrote the store:
+    // the cycle closed at its ceiling with the prior snapshot intact.
     expect(recorder.cycleCount()).toBe(11);
-    expect(await fixture.repos.cache.get("cg:key")).toBeNull();
+    expect(await fixture.repos.cache.get("cg:key")).toEqual(prior);
   });
 });

@@ -173,14 +173,19 @@ export async function runCycle(opts: { cycleId: string; deps: EvalDeps }): Promi
   }
 
   // §4.3/§4.4: `/key` is polled after each run — drop the 15-min cache
-  // entry first so the read is fresh. Catch-and-log: the shared in-cycle
-  // call bills after the members, so a scope:cycle crossing here must
-  // never abort an otherwise-complete cycle.
+  // entry first so the read is fresh. The prior snapshot is restored when
+  // the poll fails, so it stays the breaker's and key-usage dashboard's
+  // stored `/key` value until the next successful poll (and a later poll
+  // keeps the client's beyond-TTL stale-serve fallback). Catch-and-log:
+  // the shared in-cycle call bills after the members, so a scope:cycle
+  // crossing here must never abort an otherwise-complete cycle.
   recorder.endMember();
+  const priorKey = await repos.cache.get(KEY_CACHE_KEY);
   await repos.cache.delete(KEY_CACHE_KEY);
   try {
     await deps.client.key();
   } catch {
+    if (priorKey !== null) await repos.cache.put(priorKey);
     await repos.audits.append({
       actor: PIPELINE_ACTOR,
       action: "cycle.key_poll_failed",

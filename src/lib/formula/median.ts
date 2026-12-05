@@ -30,18 +30,31 @@ export function median(xs: number[]): number {
 
 /**
  * Cumulative return path per issuer since the base hour:
- * R_i(b) = P_i(b) / P_i(b0) − 1. The base bucket is the first complete
- * bucket — the same anchor selectBaseHour derives, which reads the buckets
- * themselves and ignores the window-derived `series.baseHour` field (the
- * frozen cohortHash pins the base, and the complete buckets carry it).
- * Full precision; the base bucket's own return is exactly 0.
+ * R_i(b) = P_i(b) / P_i(b0) − 1. A frozen cohortHash pins `baseHour`
+ * before any calculation (SPEC-BE §7.1): when `series.baseHour` carries
+ * that pin, the anchor is the complete bucket at exactly that `bucketMs`.
+ * A missing pin bucket throws — the pinned base has expired from the
+ * window, and re-basing silently would shift every path, baseline, and
+ * sign under one cohortHash; cohort expiry is the caller's decision. A
+ * series with a null `baseHour` anchors at the first complete bucket
+ * (`selectBaseHour`'s anchor; a raw `buildBuckets` series pins its own
+ * first complete bucket, so pinned and unpinned agree there). Full
+ * precision; the base bucket's own return is exactly 0.
  */
 export function cumulativeReturns(
   series: BucketSeries,
 ): Map<string, ReturnPoint[]> {
   const returns = new Map<string, ReturnPoint[]>();
-  const base = series.complete[0];
-  if (base === undefined) return returns;
+  const base =
+    series.baseHour === null
+      ? series.complete[0]
+      : series.complete.find((bucket) => bucket.bucketMs === series.baseHour);
+  if (base === undefined) {
+    if (series.baseHour === null) return returns;
+    throw new RangeError(
+      `no complete bucket at the pinned baseHour ${series.baseHour}`,
+    );
+  }
 
   for (const [coinId, basePrice] of base.prices) {
     const points: ReturnPoint[] = [];

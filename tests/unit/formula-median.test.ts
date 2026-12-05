@@ -65,19 +65,48 @@ it("cumulative return is price relative to the base bucket", () => {
   expect(pathA?.[2]?.r).toBeCloseTo(-0.1, 12);
 });
 
-it("cumulative returns anchor to the first complete bucket, not series.baseHour", () => {
+it("cumulative returns anchor at the first complete bucket when baseHour is unpinned", () => {
   const h1 = 1_699_999_200_000;
   const series = seriesOf([
     ["a", [[h1, 10], [h1 + HOUR_MS, 11]]],
     ["b", [[h1, 100], [h1 + HOUR_MS, 110]]],
   ]);
-  // The window-derived field may disagree with the frozen cohort pin; the
-  // return path must still be anchored to the first complete bucket.
-  series.baseHour = h1 + HOUR_MS;
+  series.baseHour = null;
 
   const returns = cumulativeReturns(series);
   expect(returns.get("a")?.[0]).toEqual({ bucketMs: h1, r: 0 });
   expect(returns.get("b")?.[1]?.r).toBeCloseTo(0.1, 12);
+});
+
+it("cumulative returns anchor at the pinned baseHour, not the first bucket", () => {
+  const h1 = 1_699_999_200_000;
+  const h2 = h1 + HOUR_MS;
+  const h3 = h1 + 2 * HOUR_MS;
+  // A frozen cohortHash pins baseHour before any calculation (SPEC-BE
+  // §7.1); the anchor is the complete bucket at exactly that bucketMs even
+  // when the sliding window's first complete bucket has moved past it.
+  const series = seriesOf([
+    ["a", [[h1, 10], [h2, 11], [h3, 12]]],
+    ["b", [[h1, 100], [h2, 110], [h3, 120]]],
+  ]);
+  series.baseHour = h2;
+
+  const returns = cumulativeReturns(series);
+  const pathA = returns.get("a");
+  expect(pathA?.map((p) => p.bucketMs)).toEqual([h1, h2, h3]);
+  expect(pathA?.[0]?.r).toBeCloseTo(10 / 11 - 1, 12);
+  expect(pathA?.[1]?.r).toBe(0);
+  expect(pathA?.[2]?.r).toBeCloseTo(12 / 11 - 1, 12);
+  // Re-basing to complete[0] would give +0.1 at h2 — the pin must win.
+  expect(pathA?.[2]?.r).not.toBeCloseTo(12 / 10 - 1, 6);
+});
+
+it("cumulative returns throw when the pinned baseHour has no complete bucket", () => {
+  const h1 = 1_699_999_200_000;
+  const series = seriesOf([["a", [[h1, 10], [h1 + HOUR_MS, 11]]]]);
+  series.baseHour = h1 + 5 * HOUR_MS;
+
+  expect(() => cumulativeReturns(series)).toThrow(RangeError);
 });
 
 it("leave-one-out median excludes the target", () => {

@@ -159,21 +159,18 @@ async function capture(): Promise<void> {
     }
 
     const issuerIds = new Set<string>();
-    let solanaIssuers = 0;
+    const solanaIssuerIds = new Set<string>();
     for (const token of detail.tokens) {
       // §7.1 step 2: a token needs at least one network address.
       if (Object.keys(token.platforms).length === 0) continue;
-      const before = issuerIds.size;
       issuerIds.add(token.issuer_details.id);
-      if (issuerIds.size > before && token.platforms.solana) {
-        solanaIssuers += 1;
-      }
+      if (token.platforms.solana) solanaIssuerIds.add(token.issuer_details.id);
     }
     prefilter.set(candidate.id, {
       issuerCount: issuerIds.size,
-      solanaIssuerCount: solanaIssuers,
+      solanaIssuerCount: solanaIssuerIds.size,
     });
-    if (issuerIds.size >= 4 && solanaIssuers >= 1) shortlist.push(candidate);
+    if (issuerIds.size >= 4 && solanaIssuerIds.size >= 1) shortlist.push(candidate);
     if ((index + 1) % 20 === 0 || index + 1 === candidates.length) {
       console.log(`detail ${index + 1}/${candidates.length} fetched`);
     }

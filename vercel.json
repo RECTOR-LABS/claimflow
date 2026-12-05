@@ -1,0 +1,10 @@
+{
+  "schedules": {
+    "snapshot": { "schedule": "5 * * * *", "path": "/api/cron/snapshot", "requestMethod": "GET" },
+    "discovery": { "schedule": "17 */6 * * *", "path": "/api/cron/discovery", "requestMethod": "GET" },
+    "revisions": { "schedule": "35 */6 * * *", "path": "/api/cron/revisions", "requestMethod": "GET" },
+    "usage": { "schedule": "*/15 * * * *", "path": "/api/cron/usage", "requestMethod": "GET" },
+    "retention": { "schedule": "30 3 * * *", "path": "/api/cron/retention", "requestMethod": "GET" },
+    "weekly": { "schedule": "0 9 * * 1", "path": "/api/cron/weekly", "requestMethod": "GET" }
+  }
+}

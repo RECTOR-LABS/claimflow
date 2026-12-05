@@ -113,6 +113,11 @@ export type CohortRepo = {
 export type ClaimRepo = {
   insert(candidate: ClaimInsert): Promise<void>;
   byId(claimId: string): Promise<Claim | null>;
+  /**
+   * Claims completed at or after the cutoff instant (ISO-8601 UTC), oldest
+   * first — the §9.4 revision scan's REVISION_POSSIBLE candidate set.
+   */
+  recent(completedAfter: string): Promise<Claim[]>;
 };
 
 export type PublicationRepo = {
@@ -149,6 +154,12 @@ export type SourceCallRepo = {
   append(call: SourceCallInsert): Promise<void>;
   /** Calls older than `days` not linked to a publication (retention). */
   nonPublicationOlderThan(days: number): Promise<SourceCall[]>;
+  /**
+   * Delete the calls {@link nonPublicationOlderThan} would return — the
+   * retention job's only deletion path; publication-linked calls and audit
+   * rows are never touched. Returns the number of rows deleted.
+   */
+  deleteNonPublicationOlderThan(days: number): Promise<number>;
   /** The §4.5 manifest of one run's claim (evidence bundles). */
   byClaimId(claimId: string): Promise<SourceCall[]>;
 };

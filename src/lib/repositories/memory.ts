@@ -142,6 +142,16 @@ export function createMemoryRepos(): Repos {
       const row = claimsById.get(claimId);
       return row === undefined ? null : clone(row);
     },
+    async recent(completedAfter: string) {
+      return [...claimsById.values()]
+        .filter((row) => row.completedAt >= completedAfter)
+        .sort(
+          (a, b) =>
+            a.completedAt.localeCompare(b.completedAt) ||
+            a.claimId.localeCompare(b.claimId),
+        )
+        .map(clone);
+    },
   } satisfies Repos["claims"];
 
   const publicationsRepo = {
@@ -238,6 +248,17 @@ export function createMemoryRepos(): Repos {
       return sourceCallRows
         .filter((row) => row.claimId === null && row.fetchedAt < cutoff)
         .map(clone);
+    },
+    async deleteNonPublicationOlderThan(days: number) {
+      const cutoff = new Date(Date.now() - days * DAY_MS).toISOString();
+      let deleted = 0;
+      for (let index = sourceCallRows.length - 1; index >= 0; index--) {
+        const row = sourceCallRows[index]!;
+        if (row.claimId !== null || row.fetchedAt >= cutoff) continue;
+        sourceCallRows.splice(index, 1);
+        deleted += 1;
+      }
+      return deleted;
     },
     async byClaimId(claimId: string) {
       return sourceCallRows.filter((row) => row.claimId === claimId).map(clone);

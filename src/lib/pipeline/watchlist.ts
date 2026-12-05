@@ -4,6 +4,7 @@ import { KEY_CACHE_KEY } from "@/lib/cg/client";
 import {
   selectCanonicalEdition,
   z1dpOf,
+  type SelectedFromEntry,
   type SelectionMeta,
 } from "@/lib/pipeline/edition-select";
 import type { ClaimCandidate, EvalDeps } from "@/lib/pipeline/evaluate";
@@ -31,6 +32,8 @@ export type EditionDraft = {
   kind: "claim" | "no-claim";
   claim?: ClaimCandidate;
   rejections: { rwaId: string; reason: Status | "CYCLE_BUDGET_REACHED" }[];
+  /** The §9.5 selection rows, winner first (the edition's `selectedFrom[]`). */
+  selectedFrom?: SelectedFromEntry[];
 };
 
 /** Everything one cycle produced, in slot order. */
@@ -221,8 +224,15 @@ export async function runCycle(opts: { cycleId: string; deps: EvalDeps }): Promi
           cohortQualifiedVolumeUsd: volumes.get(claim.claimId) ?? 0,
         });
       }
-      const { selected } = selectCanonicalEdition(candidates, meta);
-      editionDraft = { cycleId, weekStart, kind: "claim", claim: selected, rejections };
+      const { selected, selectedFrom } = selectCanonicalEdition(candidates, meta);
+      editionDraft = {
+        cycleId,
+        weekStart,
+        kind: "claim",
+        claim: selected,
+        rejections,
+        selectedFrom,
+      };
     } else {
       editionDraft = { cycleId, weekStart, kind: "no-claim", rejections };
     }

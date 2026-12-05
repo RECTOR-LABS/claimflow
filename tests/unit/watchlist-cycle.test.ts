@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { UsageRecorder } from "@/lib/budget/usage";
+import { z1dpOf } from "@/lib/pipeline/edition-select";
 import { runCycle } from "@/lib/pipeline/watchlist";
 import { buildCycleFixture, type CycleFixture } from "../helpers/cycle-fixtures";
 import { NOW_MS, windowBaseHour } from "../helpers/fixtures";
@@ -261,6 +262,14 @@ describe("watchlist cycle", () => {
       kind: "claim",
       claim: result.candidates[0],
       rejections: [],
+      // §9.5: the selection records every candidate (winner first).
+      selectedFrom: [
+        {
+          claimId: result.candidates[0]!.claimId,
+          z1dp: z1dpOf(result.candidates[0]!.robustScore),
+          cohortQualifiedVolumeUsd: 60_000,
+        },
+      ],
     });
   });
 

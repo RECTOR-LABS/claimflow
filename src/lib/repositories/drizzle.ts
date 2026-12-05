@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, isNull, lt, sql } from "drizzle-orm";
 import { withColdStartRetry } from "../db";
 import * as schema from "../db/schema";
 import {
@@ -164,6 +164,13 @@ export function createDrizzleRepos(db: NeonDB): Repos {
         .limit(1);
       return row ?? null;
     },
+    async recent(completedAfter) {
+      return db
+        .select()
+        .from(schema.claims)
+        .where(gte(schema.claims.completedAt, completedAfter))
+        .orderBy(asc(schema.claims.completedAt), asc(schema.claims.claimId));
+    },
   };
 
   const publications: PublicationRepo = {
@@ -283,6 +290,19 @@ export function createDrizzleRepos(db: NeonDB): Repos {
           ),
         )
         .orderBy(asc(schema.sourceCalls.fetchedAt));
+    },
+    async deleteNonPublicationOlderThan(days) {
+      const cutoff = new Date(Date.now() - days * DAY_MS).toISOString();
+      const removed = await db
+        .delete(schema.sourceCalls)
+        .where(
+          and(
+            isNull(schema.sourceCalls.claimId),
+            lt(schema.sourceCalls.fetchedAt, cutoff),
+          ),
+        )
+        .returning({ id: schema.sourceCalls.id });
+      return removed.length;
     },
     async byClaimId(claimId) {
       return db

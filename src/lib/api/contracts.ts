@@ -78,6 +78,21 @@ export const CohortResponseSchema = z.object({
   completeBucketCount: z.number().int(),
   /** The frozen membership: the pinned issuer token ids (sorted). */
   issuers: z.array(z.string()),
+  /** Per-token networks (§7 `issuer_tokens`); a token with no stored row,
+   * or one that genuinely carries no network, omits its `networks`. The
+   * member is absent entirely when no token rows are stored. */
+  networks: z
+    .array(
+      z.object({
+        coinId: z.string(),
+        networks: z
+          .array(
+            z.object({ network: z.string(), address: z.string() }),
+          )
+          .optional(),
+      }),
+    )
+    .optional(),
   /** The data-quality floors the cohort is evaluated against. */
   floors: z.array(CohortFloorSchema),
   /** Exclusions recorded on the frozen cohort (per-claim exclusions live

@@ -55,9 +55,12 @@ export function rateLimit(req: Request, opts: { perMin: number }): Response | nu
     return null;
   }
 
-  // Continuous refill: tokens accrue at perMin per minute, capped.
+  // Continuous refill: tokens accrue at perMin per minute, capped. The
+  // accrued fraction is stored even on a reject, so a client that ignores
+  // Retry-After still converges to its entitled per-minute rate.
   const refilled = Math.min(capacity, bucket.tokens + (now - bucket.updatedAt) * refillPerMs);
   if (refilled < 1) {
+    bucket.tokens = refilled;
     bucket.updatedAt = now;
     const retryAfterSeconds = Math.max(1, Math.ceil((1 - refilled) / refillPerMs / 1000));
     return Response.json(

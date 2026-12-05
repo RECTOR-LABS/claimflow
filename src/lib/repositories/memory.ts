@@ -22,6 +22,8 @@ import {
   type EvidenceBundleInsert,
   type Issuer,
   type IssuerInsert,
+  type IssuerToken,
+  type IssuerTokenInsert,
   type PersistenceSnapshot,
   type Publication,
   type PublicationInsert,
@@ -81,6 +83,7 @@ export function createMemoryRepos(): Repos {
   const bundles: EvidenceBundle[] = [];
   const pathsByCohort = new Map<string, PersistenceSnapshot[]>();
   const issuersById = new Map<string, IssuerInsert>();
+  const issuerTokensByCoinId = new Map<string, IssuerTokenInsert>();
   const actionChecksByIssuer = new Map<string, CorporateActionCheck[]>();
 
   const watchlistRepo: WatchlistRepo = {
@@ -311,6 +314,17 @@ export function createMemoryRepos(): Repos {
     async byId(id: string) {
       const row = issuersById.get(id);
       return row === undefined ? null : (clone(row) as Issuer);
+    },
+    async putToken(token: IssuerTokenInsert) {
+      issuerTokensByCoinId.set(token.coinId, clone(token));
+    },
+    async tokensByCoinIds(coinIds: readonly string[]) {
+      const rows: IssuerToken[] = [];
+      for (const coinId of coinIds) {
+        const row = issuerTokensByCoinId.get(coinId);
+        if (row !== undefined) rows.push(clone(row) as IssuerToken);
+      }
+      return rows;
     },
   } satisfies Repos["issuers"];
 

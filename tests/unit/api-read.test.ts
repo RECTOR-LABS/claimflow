@@ -9,7 +9,7 @@ import {
   RwasResponseSchema,
   WatchlistResponseSchema,
 } from "@/lib/api/contracts";
-import { resetRateLimits } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit, resetRateLimits } from "@/lib/api/rate-limit";
 import type { ApiDeps } from "@/lib/api/runtime";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
 import { excessDivergence } from "@/lib/formula/score";
@@ -112,6 +112,28 @@ function seedRwasListCache(repos: Repos): void {
     asOf: NOW,
     cacheStatus: "CACHED",
     responseHash: "aa".repeat(8),
+  });
+}
+
+function seedIssuerTokens(repos: Repos): void {
+  void repos.issuers.putToken({
+    coinId: "coin-a",
+    issuerId: "issuer-a",
+    networks: [
+      { network: "solana", address: "So1anaAddres11111111111111111111111111111" },
+    ],
+    decimals: 6,
+    priceUnitStatus: "verified",
+    gtVerified: true,
+  });
+  // coin-b's row genuinely carries no network: nothing may be fabricated.
+  void repos.issuers.putToken({
+    coinId: "coin-b",
+    issuerId: "issuer-b",
+    networks: [],
+    decimals: 8,
+    priceUnitStatus: "unverified",
+    gtVerified: false,
   });
 }
 
@@ -392,6 +414,17 @@ describe("health db route", () => {
     expect(res.status).toBe(503);
     expect((await errorBody(res)).error.code).toBe("UPSTREAM_UNAVAILABLE");
   });
+
+  it("health db sits behind the public rate limiter", async () => {
+    const repos = createRepos("memory");
+    // The 429 shape is pinned by the limiter tests; exhaust the IP bucket
+    // through the limiter itself and pin that this route answers through it.
+    for (let i = 0; i < PUBLIC_RATE_LIMIT_PER_MIN; i++) {
+      rateLimit(req("/api/health/db"), { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
+    }
+    const res = await healthGET(req("/api/health/db"), undefined, deps(repos));
+    expect(res.status).toBe(429);
+  });
 });
 
 // ——— GET /api/rwas/{id}/cohort ———
@@ -400,6 +433,7 @@ describe("cohort route", () => {
   it("cohort serves the frozen cohort with floors and exclusions", async () => {
     const repos = createRepos("memory");
     seedCohort(repos);
+    seedIssuerTokens(repos);
 
     const res = await cohortGET(req(`/api/rwas/${RWA_ID}/cohort`), {
       params: Promise.resolve({ id: RWA_ID }),
@@ -409,10 +443,34 @@ describe("cohort route", () => {
     const body = CohortResponseSchema.parse(await res.json());
     expect(body.cohortHash).toBe(COHORT_HASH);
     expect(body.issuers).toEqual(["coin-a", "coin-b", "coin-c", "coin-d"]);
+    // Per-token networks in membership order: present where stored,
+    // omitted where the row genuinely carries none or no row exists.
+    expect(body.networks).toEqual([
+      {
+        coinId: "coin-a",
+        networks: [
+          { network: "solana", address: "So1anaAddres11111111111111111111111111111" },
+        ],
+      },
+      { coinId: "coin-b" },
+      { coinId: "coin-c" },
+      { coinId: "coin-d" },
+    ]);
     const floors = new Map(body.floors.map((floor) => [floor.key, floor.threshold]));
     expect(floors.get("minVolumeUsd")).toBe(10_000);
     expect(floors.get("minBuckets")).toBe(100);
     expect(body.exclusions).toEqual([]);
+  });
+
+  it("cohort omits networks entirely when no token rows are stored", async () => {
+    const repos = createRepos("memory");
+    seedCohort(repos);
+
+    const res = await cohortGET(req(`/api/rwas/${RWA_ID}/cohort`), {
+      params: Promise.resolve({ id: RWA_ID }),
+    }, deps(repos));
+    expect(res.status).toBe(200);
+    expect(CohortResponseSchema.parse(await res.json()).networks).toBeUndefined();
   });
 
   it("cohort without a freeze is a designed 404", async () => {

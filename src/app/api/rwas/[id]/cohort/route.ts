@@ -35,6 +35,29 @@ export async function GET(
     return apiError("NOT_FOUND", "No frozen cohort for this RWA yet.");
   }
 
+  // Per-token networks from the stored issuer-token rows (§7): a coin id
+  // with no stored row, or one that genuinely carries no network, omits
+  // its networks; the member is omitted entirely when nothing is stored.
+  const tokens = await deps.repos.issuers.tokensByCoinIds(cohort.issuerTokenIds);
+  const networksByCoin = new Map(tokens.map((token) => [token.coinId, token.networks]));
+  const networks =
+    tokens.length === 0
+      ? undefined
+      : [...cohort.issuerTokenIds].sort().map((coinId) => {
+          const stored = networksByCoin.get(coinId);
+          return {
+            coinId,
+            ...(stored !== undefined && stored.length > 0
+              ? {
+                  networks: stored.map((entry) => ({
+                    network: entry.network,
+                    address: entry.address,
+                  })),
+                }
+              : {}),
+          };
+        });
+
   return apiOk(CohortResponseSchema, {
     rwaId: id,
     cohortHash: cohort.cohortHash,
@@ -44,6 +67,7 @@ export async function GET(
     completeBucketCount: cohort.completeBucketCount,
     // Membership is a set (the freeze sorts it); serve it sorted.
     issuers: [...cohort.issuerTokenIds].sort(),
+    networks,
     floors: COHORT_FLOORS,
     // The frozen set contains only included members; per-claim exclusions
     // live in the evidence bundle (§12), not on the cohort row.

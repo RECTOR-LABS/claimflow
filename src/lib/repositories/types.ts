@@ -40,6 +40,8 @@ export type EvidenceBundle = typeof schema.evidenceBundles.$inferSelect;
 export type EvidenceBundleInsert = typeof schema.evidenceBundles.$inferInsert;
 export type Issuer = typeof schema.issuers.$inferSelect;
 export type IssuerInsert = typeof schema.issuers.$inferInsert;
+export type IssuerToken = typeof schema.issuerTokens.$inferSelect;
+export type IssuerTokenInsert = typeof schema.issuerTokens.$inferInsert;
 export type CorporateActionCheck = typeof schema.corporateActionChecks.$inferSelect;
 export type CorporateActionCheckInsert = typeof schema.corporateActionChecks.$inferInsert;
 
@@ -177,10 +179,15 @@ export type PathsRepo = {
 };
 
 /** Issuer reference data (§7): terms-review state read by the pipeline's
- * pre-freeze exclusion; written by the editor terms-review route. */
+ * pre-freeze exclusion; written by the editor terms-review route. Token
+ * rows carry the per-token networks the public cohort surface serves. */
 export type IssuerRepo = {
   put(issuer: IssuerInsert): Promise<void>;
   byId(id: string): Promise<Issuer | null>;
+  /** Store one issuer-token reference row (§7 `issuer_tokens`; upsert). */
+  putToken(token: IssuerTokenInsert): Promise<void>;
+  /** Token rows for these coin ids; a coin id with no row is absent. */
+  tokensByCoinIds(coinIds: readonly string[]): Promise<IssuerToken[]>;
 };
 
 /** Corporate-action checks (§6, §7): the pipeline's suppression and

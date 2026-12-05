@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, gte, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNull, lt, sql } from "drizzle-orm";
 import { withColdStartRetry } from "../db";
 import * as schema from "../db/schema";
 import {
@@ -401,6 +401,28 @@ export function createDrizzleRepos(db: NeonDB): Repos {
         .where(eq(schema.issuers.id, id))
         .limit(1);
       return row ?? null;
+    },
+    async putToken(token) {
+      await db
+        .insert(schema.issuerTokens)
+        .values(token)
+        .onConflictDoUpdate({
+          target: schema.issuerTokens.coinId,
+          set: {
+            issuerId: sql`excluded.issuer_id`,
+            networks: sql`excluded.networks`,
+            decimals: sql`excluded.decimals`,
+            priceUnitStatus: sql`excluded.price_unit_status`,
+            gtVerified: sql`excluded.gt_verified`,
+          },
+        });
+    },
+    async tokensByCoinIds(coinIds) {
+      if (coinIds.length === 0) return [];
+      return db
+        .select()
+        .from(schema.issuerTokens)
+        .where(inArray(schema.issuerTokens.coinId, [...coinIds]));
     },
   };
 

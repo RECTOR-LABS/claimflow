@@ -20,6 +20,12 @@
   --animate-slide-out-fade: slide-out-fade 200ms both;
   --animate-accordion-down: accordion-settle-down 300ms;
   --animate-accordion-up: accordion-settle-up 300ms;
+  /* §11.6 claim-card reveal stages: each delay lives inside its own named
+   * animation shorthand, so no cascade order can reset it. */
+  --animate-reveal-80: fade-in-up 600ms 80ms both;
+  --animate-reveal-160: fade-in-up 600ms 160ms both;
+  --animate-reveal-240: fade-in-up 600ms 240ms both;
+  --animate-reveal-320: fade-in-up 600ms 320ms both;
 }
 
 @keyframes fade-in-up {
@@ -115,6 +121,17 @@
 /* Reduced-motion fallbacks: every animation renders its end state. */
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-80,
+  .animate-reveal-160,
+  .animate-reveal-240,
+  .animate-reveal-320 {
     animation: none;
     opacity: 1;
     transform: none;

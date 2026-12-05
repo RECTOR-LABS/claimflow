@@ -215,18 +215,18 @@ describe("ClaimCard", () => {
     // The card enters with the named fade-in-up animation.
     expect(card.className).toContain("motion-safe:animate-fade-in-up");
     // The §11.6 sequence: formula block → verification strip → context row →
-    // counterargument, staggered 80 ms.
-    const delays: [string, string][] = [
-      ["formula-block", "motion-safe:[animation-delay:80ms]"],
-      ["verification-row", "motion-safe:[animation-delay:160ms]"],
-      ["context-row", "motion-safe:[animation-delay:240ms]"],
-      ["counterargument", "motion-safe:[animation-delay:320ms]"],
+    // counterargument, staggered 80 ms via the named reveal tokens whose
+    // animation shorthand carries its own delay.
+    const stages: [string, string][] = [
+      ["formula-block", "motion-safe:animate-reveal-80"],
+      ["verification-row", "motion-safe:animate-reveal-160"],
+      ["context-row", "motion-safe:animate-reveal-240"],
+      ["counterargument", "motion-safe:animate-reveal-320"],
     ];
-    for (const [testid, delayClass] of delays) {
+    for (const [testid, stageClass] of stages) {
       const el = container.querySelector(`[data-testid=${testid}]`);
       expect(el, testid).not.toBeNull();
-      expect(el!.className).toContain(delayClass);
-      expect(el!.className).toContain("motion-safe:animate-fade-in-up");
+      expect(el!.className).toContain(stageClass);
     }
     // The claim sentence never animates and never delays.
     const sentence = container.querySelector("[data-testid=claim-sentence]")!;
@@ -234,9 +234,9 @@ describe("ClaimCard", () => {
     expect(sentence.className).not.toContain("animation-delay");
     // Reduced-motion end state: every animation class is motion-gated, so
     // reduced-motion users get everything rendered immediately.
-    for (const el of [card, ...delays.map(([testid]) => container.querySelector(`[data-testid=${testid}]`))]) {
+    for (const el of [card, ...stages.map(([testid]) => container.querySelector(`[data-testid=${testid}]`))]) {
       for (const cls of el!.className.split(/\s+/)) {
-        if (cls.includes("animate-fade-in-up") || cls.includes("animation-delay")) {
+        if (cls.includes("animate-")) {
           expect(cls.startsWith("motion-safe:")).toBe(true);
         }
       }

@@ -35,10 +35,13 @@ export type ClaimCardRegion =
 export type ClaimCardClassNames = Partial<Record<ClaimCardRegion, string>>;
 
 const REVEAL_CARD = "motion-safe:animate-fade-in-up";
-const REVEAL_FORMULA = "motion-safe:animate-fade-in-up motion-safe:[animation-delay:80ms]";
-const REVEAL_VERIFICATION = "motion-safe:animate-fade-in-up motion-safe:[animation-delay:160ms]";
-const REVEAL_CONTEXT = "motion-safe:animate-fade-in-up motion-safe:[animation-delay:240ms]";
-const REVEAL_COUNTERARGUMENT = "motion-safe:animate-fade-in-up motion-safe:[animation-delay:320ms]";
+// The §11.6 stagger stages are named reveal tokens whose shorthand carries
+// its own delay (fade-in-up 600ms 80ms/160ms/240ms/320ms both), so the
+// sequence cannot be reset by utility ordering in the built CSS.
+const REVEAL_FORMULA = "motion-safe:animate-reveal-80";
+const REVEAL_VERIFICATION = "motion-safe:animate-reveal-160";
+const REVEAL_CONTEXT = "motion-safe:animate-reveal-240";
+const REVEAL_COUNTERARGUMENT = "motion-safe:animate-reveal-320";
 
 function Stat({ label, testid, children }: { label: string; testid: string; children: React.ReactNode }) {
   return (

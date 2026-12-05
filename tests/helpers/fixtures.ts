@@ -291,6 +291,8 @@ export type FixtureOptions = {
   seedStaleCache?: boolean;
   rpcUrl?: string;
   jupiterApiKey?: string;
+  /** Overrides the fixed fixture clock (rerun tests advance it). */
+  now?: Date;
 };
 
 type FetchFailureMode = "rate-limited" | "unavailable" | "config" | null;
@@ -517,7 +519,7 @@ export function buildFixture(options: FixtureOptions = {}): Fixture {
     client,
     fetchQuoteOrder: (input) => realFetchQuoteOrder({ ...input, fetchImpl: quoteFetch }),
     verifyMint: async () => mint,
-    now: () => NOW,
+    now: () => options.now ?? NOW,
     rpcUrl: opts.rpcUrl,
     jupiterApiKey: opts.jupiterApiKey,
   };

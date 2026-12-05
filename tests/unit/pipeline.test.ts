@@ -283,6 +283,21 @@ describe("pipeline: verified path", () => {
     expect(fixture.fetchMock.inFlightMax).toBe(1);
   }, 20_000);
 
+  it("a same-window rerun minutes later does not double-stamp the persistence chain", async () => {
+    const fixture = buildFixture();
+    expect((await evaluateMember(RWA_ID, 1, fixture.deps)).status).toBe("VERIFIED");
+    // The §10 key makes a rerun inside the same window a retry of that
+    // window's evaluation: two minutes later, the same hour bucket — the
+    // run must not append a second stamp (the ≥ 5 min spacing rule would
+    // reset the chain) and must still verify on the existing one.
+    fixture.deps.now = () => new Date(NOW_MS + 2 * 60_000);
+    const rerun = await evaluateMember(RWA_ID, 1, fixture.deps);
+    expect(rerun.status).toBe("VERIFIED");
+    expect(rerun.claim?.persistenceCount).toBe(3);
+    const snapshots = await fixture.repos.paths.last(5, fixture.cohortHash ?? "");
+    expect(snapshots).toHaveLength(4); // 3 seeds + the first run's stamp only
+  });
+
   it("claim sentence carries no prohibited terms and string-matches the computed numbers", async () => {
     const fixture = buildFixture();
     const outcome = await evaluateMember(RWA_ID, 1, fixture.deps);

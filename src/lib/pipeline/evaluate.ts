@@ -664,7 +664,8 @@ export async function evaluateMember(
 
   try {
     const resolved = await resolveCohort(rwaId, deps, record);
-    const leaseKey = `${rwaId}:${resolved.cohort.cohortHash}:${bucketOf(deps.now().getTime())}`;
+    const windowBucketMs = bucketOf(deps.now().getTime());
+    const leaseKey = `${rwaId}:${resolved.cohort.cohortHash}:${windowBucketMs}`;
     // Production runs the drizzle TTL lease; the memory twin (no db bound)
     // keeps tests and offline runs on the same in-process semantics.
     const runUnderLease =
@@ -674,9 +675,17 @@ export async function evaluateMember(
         : (fn: () => Promise<EvaluationOutcome>) =>
             withDbLease(deps.db, leaseKey, EVALUATION_LEASE_TTL_MS, fn);
     return await runUnderLease(() =>
-      evaluateResolvedMember(rwaId, resolved, deps, record, sources, (claimId) => {
-        linkedClaimId = claimId;
-      }),
+      evaluateResolvedMember(
+        rwaId,
+        resolved,
+        deps,
+        record,
+        sources,
+        windowBucketMs,
+        (claimId) => {
+          linkedClaimId = claimId;
+        },
+      ),
     );
   } catch (error: unknown) {
     if (error instanceof EvaluationStop) {
@@ -713,6 +722,7 @@ async function evaluateResolvedMember(
   deps: EvalDeps,
   record: SourceRecorder,
   sources: PendingSourceCall[],
+  windowBucketMs: number,
   linkClaim: (claimId: string) => void,
 ): Promise<EvaluationOutcome> {
   const { cohort, members, target, targetMarketRow, qualifiedTickers, excludedVenues } = resolved;
@@ -792,15 +802,17 @@ async function evaluateResolvedMember(
   }
 
   // ——— persistence snapshot + update ———
-  // Idempotent per window: the §10 lease key admits reruns of the same
-  // (rwaId, cohortHash, windowBucket) after a failure — a rerun must not
-  // double-stamp the chain, which the ≥ 5 min spacing rule would reset.
-  const snapshotAt = now.toISOString();
+  // One stamp per §10 window: the job key (rwaId, cohortHash, window) makes
+  // a same-window run a retry of this window's evaluation, not a new
+  // snapshot. A rerun minutes later must not append a second stamp — the
+  // ≥ 5-min spacing rule would read the pair as a chain reset — so the
+  // guard keys on the window bucket the lease key already carries.
   const newest = await repos.paths.last(1, cohort.cohortHash);
-  if (newest[0]?.at !== snapshotAt) {
+  const newestAt = newest[0]?.at;
+  if (newestAt === undefined || bucketOf(Date.parse(newestAt)) !== windowBucketMs) {
     await repos.paths.append({
       cohortHash: cohort.cohortHash,
-      at: snapshotAt,
+      at: now.toISOString(),
       points: [
         {
           issuerId: target.issuerId,

@@ -244,6 +244,25 @@ describe("WatchlistPage", () => {
   it("axe reports zero critical or serious violations on the rendered page", async () => {
     serveFixtures();
     const { container } = render(await WatchlistPage());
+    // Render-presence guard: a silently empty render must not pass the gate.
+    expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
+    expect(screen.getByTestId("budget-widget-stub")).toBeTruthy();
+    const { promise, resolve, reject } = Promise.withResolvers<AxeResults>();
+    axe.run(
+      container,
+      { resultTypes: ["violations"] },
+      (err, r) => (err ? reject(err) : resolve(r)),
+    );
+    const results = await promise;
+    const serious = results.violations.filter(
+      (v) => v.impact === "critical" || v.impact === "serious",
+    );
+    expect(serious).toEqual([]);
+  });
+
+  it("axe reports zero critical or serious violations on the budget widget", async () => {
+    vi.mocked(apiFetch).mockResolvedValue(usage);
+    const { container } = render(await BudgetWidget());
     const { promise, resolve, reject } = Promise.withResolvers<AxeResults>();
     axe.run(
       container,

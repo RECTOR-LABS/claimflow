@@ -506,6 +506,48 @@ describe("editor claim decisions", () => {
     expect((await errorBody(res)).error.code).toBe("CLAIM_NOT_VERIFIED");
     expect(await repos.publications.latestByClaimId(CLAIM_ID)).toBeNull();
   });
+
+  it("approve answers the designed error and audits when the publish port fails", async () => {
+    const repos = createRepos("memory");
+    const jar = makeJar();
+    seedClaim(repos);
+    expect((await loginEditor(repos, jar)).status).toBe(200);
+    const events = captureAudits(repos);
+    const failingPublish: PublishPort = {
+      publishLatestVerified: async () => {
+        throw new Error("publication service down");
+      },
+      publishPinned: async () => {
+        throw new Error("publication service down");
+      },
+    };
+
+    const res = await approvePOST(
+      editorRequest(`/api/editor/claims/${CLAIM_ID}/approve`, {
+        body: { answers: [2, 2, 2, 2, 1] },
+        jar,
+      }),
+      { params: Promise.resolve({ id: CLAIM_ID }) },
+      editorDeps(repos, jar, failingPublish),
+    );
+    // The designed envelope, not a raw failure.
+    expect(res.status).toBe(503);
+    expect((await errorBody(res)).error.code).toBe("PUBLICATION_FAILED");
+
+    // The partial mutation is named: score persisted, attempt audited with
+    // an empty after-hash, and no publication row written.
+    expect(await repos.originality.byClaimId(CLAIM_ID)).toEqual({
+      claimId: CLAIM_ID,
+      answers: [2, 2, 2, 2, 1],
+      total: 9,
+    });
+    const failed = events.filter((event) => event.action === "claim.approve_failed");
+    expect(failed).toHaveLength(1);
+    expect(failed[0]).toMatchObject({ actor: "editor", entityType: "claim", entityId: CLAIM_ID });
+    expect(failed[0]?.beforeHash).not.toBeNull();
+    expect(failed[0]?.afterHash).toBeNull();
+    expect(await repos.publications.latestByClaimId(CLAIM_ID)).toBeNull();
+  });
 });
 
 describe("editor editions", () => {

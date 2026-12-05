@@ -2,7 +2,7 @@ import { z } from "zod";
 import { auditMutation, editorError, namedEditorialReviewer, parseJson } from "@/lib/editor/http";
 import { guard } from "@/lib/editor/guard";
 import { ORIGINALITY_RUBRIC, editorApiDeps, type EditorApiDeps } from "@/lib/editor/port";
-import type { OriginalityScore } from "@/lib/repositories/types";
+import type { OriginalityScore, Publication } from "@/lib/repositories/types";
 
 // §9.3 / §11.2 POST /api/editor/claims/{id}/approve — the publish gate.
 // The server computes the rubric total from the five 0–2 answers (a
@@ -71,7 +71,27 @@ export async function POST(
 
   const score: OriginalityScore = { claimId, answers, total };
   await deps.repos.originality.put(score);
-  const publication = await deps.publish.publishLatestVerified(claimId, editor);
+
+  let publication: Publication;
+  try {
+    publication = await deps.publish.publishLatestVerified(claimId, editor);
+  } catch {
+    // The score is already stored, so a publish failure is a partial
+    // mutation: the attempt must still leave its audit trail (§11.2, every
+    // mutation writes an AuditEvent), and the route answers with the
+    // designed error instead of a raw failure.
+    await auditMutation(deps.repos, {
+      action: "claim.approve_failed",
+      entityType: "claim",
+      entityId: claimId,
+      before: claim,
+    });
+    return editorError(
+      503,
+      "PUBLICATION_FAILED",
+      "The publication service rejected the approval; the attempt is audited and the claim is unchanged.",
+    );
+  }
 
   await auditMutation(deps.repos, {
     action: "claim.approve",

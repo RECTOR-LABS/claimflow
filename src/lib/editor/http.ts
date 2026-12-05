@@ -22,6 +22,7 @@ export type EditorErrorCode =
   | "ORIGINALITY_GATE"
   | "CLAIM_NOT_VERIFIED"
   | "ALREADY_PUBLISHED"
+  | "PUBLICATION_FAILED"
   | "REVIEWER_NOT_NAMED"
   | "NOT_FOUND";
 

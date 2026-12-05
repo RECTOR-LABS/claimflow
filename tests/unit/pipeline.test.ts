@@ -307,9 +307,16 @@ describe("pipeline: verified path", () => {
     // bucket) and the insert is ON CONFLICT DO NOTHING on that PK — the
     // rerun neither crashes on the unique violation nor rewrites the
     // stored row (§9.3: a claim is never silently rewritten).
+    // completedAt is the discriminator that holds at ANY execution time:
+    // before 12:00 UTC it moves on the rerun (the mint stamp rides
+    // deps.now: 12:00 → 12:02), at or after it moves on the never-cached
+    // quote re-stamp becoming the newest stamp — whereas asOf alone is
+    // wall-clock-vacuous in the morning half, where the identically
+    // replayed CG cache stamps keep it fixed even with the fix reverted.
     const stored = await fixture.repos.claims.byId(first.claim!.claimId);
     expect(stored).not.toBeNull();
     expect(stored?.asOf).toBe(first.claim!.asOf);
+    expect(stored?.completedAt).toBe(first.claim!.completedAt);
   });
 
   it("claim sentence carries no prohibited terms and string-matches the computed numbers", async () => {

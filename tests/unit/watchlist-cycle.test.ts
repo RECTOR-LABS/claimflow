@@ -144,6 +144,31 @@ describe("watchlist cycle", () => {
     expect(audits(fixture, "cycle.stopped").length).toBeGreaterThan(0);
   });
 
+  it("upstream exhaustion mid-cycle stops the remaining members", async () => {
+    const fixture = buildCycleFixture({ memberCount: 3 });
+    fixture.fetchMock.setFailureMode("unavailable");
+    const result = await runOver(fixture, "cycle-upstream-stop");
+
+    // The first member's exhaustion stops the whole cycle: the remaining
+    // members are never dispatched against the failing upstream.
+    const [, second, third] = fixture.members;
+    expect(fixture.fetchMock.calls.some((call) => call.includes(second!.rwaId))).toBe(false);
+    expect(fixture.fetchMock.calls.some((call) => call.includes(third!.rwaId))).toBe(false);
+    expect(result.skipped).toEqual([
+      { rwaId: second!.rwaId, reason: "UPSTREAM_UNAVAILABLE" },
+      { rwaId: third!.rwaId, reason: "UPSTREAM_UNAVAILABLE" },
+    ]);
+    expect(result.rows.map((row) => row.status)).toEqual(["blocked", "blocked", "blocked"]);
+    for (const row of result.rows) {
+      expect(row.blockedReason).toBe("UPSTREAM_UNAVAILABLE");
+    }
+    expect(result.candidates).toHaveLength(0);
+    expect(result.editionDraft).toBeNull();
+    expect(audits(fixture, "cycle.stopped").map((event) => event.entityId)).toEqual([
+      "cycle-upstream-stop",
+    ]);
+  });
+
   it("missing coingecko key hard-stops every row", async () => {
     const fixture = buildCycleFixture({ memberCount: 3, cgKey: "" });
     fixture.fetchMock.setFailureMode("config");

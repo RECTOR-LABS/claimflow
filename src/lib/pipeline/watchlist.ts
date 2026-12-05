@@ -16,10 +16,13 @@ import { watchlistRowStatus, type Status } from "@/lib/status";
 // outcomes to watchlist rows, candidates, and the cycle's one canonical
 // edition draft. Fail-closed paths: a member that would push the cycle
 // past the per-cycle ceiling is skipped whole (CYCLE_BUDGET_REACHED, row
-// blocked, `lastCycleAt` unchanged); SCHEMA_DRIFT and COINGECKO_REQUIRED
-// abort the remaining cycle and block every row; an open §4.4 circuit
-// breaker blocks every evaluation. An all-no-claim cycle still yields the
-// honest no-claim edition draft carrying every member's rejection reason.
+// blocked, `lastCycleAt` unchanged); the §9.2 stop-all set aborts the
+// remaining cycle and blocks every row — SCHEMA_DRIFT, COINGECKO_REQUIRED,
+// and upstream-exhaustion RATE_LIMITED/UPSTREAM_UNAVAILABLE (a member's
+// OWN budget crossing — `skippedWhole` — stays a per-member skip, the
+// reserve check governs the cycle); an open §4.4 circuit breaker blocks
+// every evaluation. An all-no-claim cycle still yields the honest
+// no-claim edition draft carrying every member's rejection reason.
 
 /** The §9.5 edition a cycle proposes — stored by Task 15's weekly job. */
 export type EditionDraft = {
@@ -39,7 +42,9 @@ export type CycleResult = {
   editionDraft: EditionDraft | null;
 };
 
-/** The statuses that stop evaluation watchlist-wide (§9.2 stop-all). */
+/** The schema/config half of the §9.2 stop-all set; the upstream-
+ * exhaustion half (RATE_LIMITED/UPSTREAM_UNAVAILABLE, own-budget
+ * `skippedWhole` excluded) is checked at the dispatch site. */
 function isWatchlistStop(status: Status): boolean {
   return status === "SCHEMA_DRIFT" || status === "COINGECKO_REQUIRED";
 }
@@ -150,7 +155,11 @@ export async function runCycle(opts: { cycleId: string; deps: EvalDeps }): Promi
     rejections.push({ rwaId, reason: outcome.status });
     if (outcome.skippedWhole === true) skipped.push({ rwaId, reason: outcome.status });
 
-    if (isWatchlistStop(outcome.status)) {
+    if (
+      isWatchlistStop(outcome.status) ||
+      ((outcome.status === "RATE_LIMITED" || outcome.status === "UPSTREAM_UNAVAILABLE") &&
+        outcome.skippedWhole !== true)
+    ) {
       stopAll = outcome.status;
       await repos.audits.append({
         actor: PIPELINE_ACTOR,

@@ -9,6 +9,7 @@ import {
   RwasTickersSchema,
   type RwaList,
 } from "../src/lib/cg/schemas";
+import { requireEnv } from "../src/lib/env";
 import { loadDotEnv } from "./lib/dotenv";
 
 // Gate G2 — live CoinGecko endpoint schema capture (Day-1 gate step).
@@ -26,19 +27,6 @@ const SPACING_MS = 3100;
 
 const FIXTURE_LABEL =
   "synthetic-data: recorded sanitized fixture; never presented as observed market data";
-
-class MissingEnvError extends Error {
-  constructor(name: string) {
-    super(`Missing required environment variable: ${name}`);
-    this.name = "MissingEnvError";
-  }
-}
-
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (value === undefined || value === "") throw new MissingEnvError(name);
-  return value;
-}
 
 function sleep(ms: number): Promise<void> {
   const { promise, resolve } = Promise.withResolvers<void>();

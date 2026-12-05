@@ -20,6 +20,7 @@ import {
 } from "../src/lib/cg/schemas";
 import { projectBudget } from "../src/lib/budget/projection";
 import { rankCandidates, buildDossier } from "../src/lib/cohort/select";
+import { requireEnv } from "../src/lib/env";
 import { loadDotEnv } from "./lib/dotenv";
 
 // Gate G3 — cohort selection dossier (Day-1 gate step, SPEC-BE §3.4).
@@ -44,13 +45,6 @@ const LIST_ASSET_TYPES = ["stock", "commodity", "etf"] as const;
 const REQUIRED_ELIGIBLE = 3;
 const PER_EVAL_CALLS = 25;
 
-class MissingEnvError extends Error {
-  constructor(name: string) {
-    super(`Missing required environment variable: ${name}`);
-    this.name = "MissingEnvError";
-  }
-}
-
 /** Fetch failure carrying the HTTP status so callers can adapt (e.g. 414). */
 class UpstreamStatusError extends Error {
   constructor(
@@ -60,12 +54,6 @@ class UpstreamStatusError extends Error {
     super(message);
     this.name = "UpstreamStatusError";
   }
-}
-
-function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (value === undefined || value === "") throw new MissingEnvError(name);
-  return value;
 }
 
 function sleep(ms: number): Promise<void> {

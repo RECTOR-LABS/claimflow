@@ -454,17 +454,26 @@ export async function runRevisions(deps?: EvalDeps): Promise<RevisionOutcome[]> 
   const recorder = new UsageRecorder(evalDeps.repos.usage);
   recorder.startCycle(`revision:${nowIso()}`);
   evalDeps.client.setUsage(recorder);
-  return reconcileRevisions({
-    repos: evalDeps.repos,
-    client: evalDeps.client,
-    now: evalDeps.now,
-    evaluate: async (claim) => {
-      recorder.startMember(claim.canonicalId);
-      const rows = await evalDeps.repos.watchlist.all();
-      const slot = rows.find((row) => row.rwaId === claim.canonicalId)?.slot ?? 1;
-      const outcome = await evaluateMember(claim.canonicalId, slot, evalDeps);
-      recorder.endMember();
-      return { claimId: outcome.claim?.claimId ?? null };
-    },
-  });
+  try {
+    return await reconcileRevisions({
+      repos: evalDeps.repos,
+      client: evalDeps.client,
+      now: evalDeps.now,
+      evaluate: async (claim) => {
+        recorder.startMember(claim.canonicalId);
+        const rows = await evalDeps.repos.watchlist.all();
+        const slot = rows.find((row) => row.rwaId === claim.canonicalId)?.slot ?? 1;
+        const outcome = await evaluateMember(claim.canonicalId, slot, evalDeps);
+        recorder.endMember();
+        return { claimId: outcome.claim?.claimId ?? null };
+      },
+    });
+  } catch (error) {
+    if (!(error instanceof BudgetExceededError)) throw error;
+    // §4.4: a cycle-ceiling crossing during the scan's own chart fetches
+    // stops the run with the named taxonomy — never a 500. Claims already
+    // reconciled keep their durable records, and the next 6 h fire
+    // re-covers the remaining claims while they sit inside their window.
+    return [{ claimId: null, status: "RATE_LIMITED" }];
+  }
 }

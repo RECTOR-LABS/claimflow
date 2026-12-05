@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CoinGeckoClient } from "@/lib/cg/client";
+import { BudgetExceededError } from "@/lib/budget/usage";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
 import { bucketOf } from "@/lib/formula/path";
 import { reconcileRevisions, readRevisionRecord } from "@/lib/pipeline/revisions";
@@ -8,8 +9,8 @@ import {
   weekStartOf,
   type EditionDraft,
 } from "@/lib/pipeline/watchlist";
-import type { ClaimCandidate } from "@/lib/pipeline/evaluate";
-import { runRetention, runSnapshotCycle } from "@/lib/cron/jobs";
+import type { ClaimCandidate, EvalDeps } from "@/lib/pipeline/evaluate";
+import { runRevisions, runRetention, runSnapshotCycle } from "@/lib/cron/jobs";
 import type { AuditEventInsert, Claim, ClaimInsert, Repos } from "@/lib/repositories/types";
 import { createRepos } from "@/lib/repositories/types";
 import { main as runCycleManually } from "../../scripts/run-cycle";
@@ -471,6 +472,189 @@ describe("revision reconciliation", () => {
       beforeHash: "claim_new",
       afterHash: "claim_new_v2",
     });
+  });
+
+  it("preserves an existing REVISION_PENDING record across repeat runs — no duplicate audit, no re-evaluation", async () => {
+    const { repos, audits } = await revisionRepos();
+    for (const [claimId, hoursAgo] of [
+      ["claim_old", 20],
+      ["claim_new", 1],
+    ] as const) {
+      await insertClaim(repos, {
+        claimId,
+        canonicalId: "rwa-1",
+        issuerId: "i-a",
+        formulaVersion: FORMULA_VERSION,
+        cohortHash: COHORT_HASH,
+        baseHour: 9,
+        asOf: NOW.toISOString(),
+        completedAt: new Date(NOW_MS - hoursAgo * HOUR_MS).toISOString(),
+        sign: "positive",
+        currentDivergence: 0.03,
+        medianDivergence: 0.001,
+        mad: 0.001,
+        robustScore: 3.2,
+        persistenceCount: 3,
+        evidenceGrade: "A",
+        status: "VERIFIED",
+        counterarguments: [],
+      });
+      await appendManifest(repos, claimId, "coin-a", "hash-a");
+      await appendManifest(repos, claimId, "coin-b", "hash-b");
+    }
+
+    // Run 1: the load-bearing change is found and recorded. The evaluate
+    // stub never inserts its claim, so run 2 sees claim_new still the
+    // member's newest — exactly the state that re-ran the evaluation and
+    // rewrote the record before the dedup existed.
+    const client = chartClient((coinId) =>
+      coinId === "coin-a" ? "hash-a-revised" : "hash-b",
+    );
+    const evaluated: string[] = [];
+    await reconcileRevisions({
+      repos,
+      client,
+      now: () => NOW,
+      evaluate: async (claim) => {
+        evaluated.push(claim.claimId);
+        return { claimId: `${claim.claimId}_v2` };
+      },
+    });
+    expect(evaluated).toEqual(["claim_new"]);
+    expect(await readRevisionRecord("claim_new", repos)).toMatchObject({
+      status: "REVISION_PENDING",
+      newClaimId: "claim_new_v2",
+    });
+
+    // Run 2 (the normal 6 h re-fire over the same stable revised hashes):
+    // the record — and its old→new link — must survive untouched; no
+    // duplicate audit, no re-run of the member evaluation.
+    const reEvaluated: string[] = [];
+    const outcomes = await reconcileRevisions({
+      repos,
+      client,
+      now: () => NOW,
+      evaluate: async (claim) => {
+        reEvaluated.push(claim.claimId);
+        return { claimId: `${claim.claimId}_v3` };
+      },
+    });
+
+    const finding = {
+      coinId: "coin-a",
+      priorResponseHash: "hash-a",
+      revisedResponseHash: "hash-a-revised",
+      revisionPossibleBucketMs: revisionBucketList(),
+    };
+    expect(outcomes).toEqual([
+      {
+        claimId: "claim_old",
+        status: "REVISION_PENDING",
+        newClaimId: null,
+        findings: [finding],
+      },
+      {
+        claimId: "claim_new",
+        status: "REVISION_PENDING",
+        newClaimId: "claim_new_v2",
+        findings: [finding],
+      },
+    ]);
+    expect(reEvaluated).toEqual([]);
+    const pending = audits.filter((event) => event.action === "claim.revision_pending");
+    expect(pending).toHaveLength(2);
+    expect(pending.find((event) => event.entityId === "claim_new")).toMatchObject({
+      beforeHash: "claim_new",
+      afterHash: "claim_new_v2",
+    });
+    expect(await readRevisionRecord("claim_new", repos)).toMatchObject({
+      status: "REVISION_PENDING",
+      newClaimId: "claim_new_v2",
+    });
+  });
+
+  it("surfaces a cycle-budget crossing during the chart fetch as a RATE_LIMITED stop, keeping processed claims' records", async () => {
+    const { repos, audits } = await revisionRepos();
+    const SECOND_COHORT_HASH = "d".repeat(64);
+    await repos.cohorts.put({
+      cohortHash: SECOND_COHORT_HASH,
+      canonicalId: "rwa-2",
+      issuerTokenIds: ["coin-c"],
+      baseHour: 9,
+      formulaVersion: FORMULA_VERSION,
+      createdAt: new Date(NOW_MS - 2 * DAY_MS).toISOString(),
+      completeBucketCount: 150,
+    });
+    // claim_1 reconciles fully (oldest first); claim_1b — its member's
+    // newest, with no recorded chart manifest — stays UNCHANGED, so the
+    // §9.4 re-evaluation path is never entered; claim_2's chart fetch is
+    // where the cycle budget crosses.
+    for (const insert of [
+      {
+        claimId: "claim_1",
+        canonicalId: "rwa-1",
+        cohortHash: COHORT_HASH,
+        completedAt: new Date(NOW_MS - 2 * HOUR_MS).toISOString(),
+      },
+      {
+        claimId: "claim_1b",
+        canonicalId: "rwa-1",
+        cohortHash: COHORT_HASH,
+        completedAt: new Date(NOW_MS - 1.5 * HOUR_MS).toISOString(),
+      },
+      {
+        claimId: "claim_2",
+        canonicalId: "rwa-2",
+        cohortHash: SECOND_COHORT_HASH,
+        completedAt: new Date(NOW_MS - HOUR_MS).toISOString(),
+      },
+    ]) {
+      await insertClaim(repos, {
+        issuerId: "i-a",
+        formulaVersion: FORMULA_VERSION,
+        baseHour: 9,
+        asOf: NOW.toISOString(),
+        sign: "positive",
+        currentDivergence: 0.03,
+        medianDivergence: 0.001,
+        mad: 0.001,
+        robustScore: 3.2,
+        persistenceCount: 3,
+        evidenceGrade: "A",
+        status: "VERIFIED",
+        counterarguments: [],
+        ...insert,
+      });
+    }
+    await appendManifest(repos, "claim_1", "coin-a", "hash-a");
+    await appendManifest(repos, "claim_1", "coin-b", "hash-b");
+    await appendManifest(repos, "claim_2", "coin-c", "hash-c");
+
+    const unchanged = chartClient((coinId) =>
+      coinId === "coin-a" ? "coin-a-revised" : "hash-b",
+    );
+    const client = {
+      setUsage: () => {},
+      marketChart: async (coinId: string) => {
+        if (coinId === "coin-c") {
+          throw new BudgetExceededError("cycle", "cycle ceiling 76 > 75");
+        }
+        return unchanged.marketChart(coinId);
+      },
+    } as unknown as CoinGeckoClient;
+
+    // The job boundary must not throw — the route stays a 200 with the
+    // named taxonomy stop (§4.4), and run 1's durable record survives.
+    const outcomes = await runRevisions({ repos, client, now: () => NOW } as unknown as EvalDeps);
+
+    expect(outcomes).toEqual([{ claimId: null, status: "RATE_LIMITED" }]);
+    const record = await readRevisionRecord("claim_1", repos);
+    expect(record?.status).toBe("REVISION_PENDING");
+    expect(record?.findings).toHaveLength(1);
+    expect(await readRevisionRecord("claim_2", repos)).toBeNull();
+    const pending = audits.filter((event) => event.action === "claim.revision_pending");
+    expect(pending).toHaveLength(1);
+    expect(pending[0]?.entityId).toBe("claim_1");
   });
 });
 

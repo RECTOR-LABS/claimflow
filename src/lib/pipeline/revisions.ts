@@ -40,6 +40,12 @@ export type RevisionOutcome =
       /** The new evaluation version's claimId; null when not re-evaluated. */
       newClaimId: string | null;
       findings: RevisionFinding[];
+    }
+  | {
+      /** §4.4 cycle-budget exhaustion: no claim — the whole run stops. */
+      claimId: null;
+      /** The named taxonomy stop (§9.2); the job boundary never throws. */
+      status: "RATE_LIMITED";
     };
 
 /** The durable §9.4 record stored under {@link revisionRecordKey}. */
@@ -98,7 +104,9 @@ export async function readRevisionRecord(
  * trail, and rebuilds the member's newest evaluation from the revised
  * charts. The re-evaluation runs once per member — on the member's newest
  * claim in the window; older claims get the record and the link, since the
- * newest version supersedes them.
+ * newest version supersedes them. A §4.4 budget crossing propagates: the
+ * job boundary ({@link runRevisions}) catches it and stops with the named
+ * taxonomy instead of rejecting.
  */
 export async function reconcileRevisions(
   deps: RevisionDeps,
@@ -146,6 +154,30 @@ export async function reconcileRevisions(
     }
     if (findings.length === 0) {
       outcomes.push({ claimId: claim.claimId, status: "UNCHANGED" });
+      continue;
+    }
+
+    // §9.4: a change already recorded with the same revised hashes is the
+    // same load-bearing event — keep the durable record, and the old→new
+    // version link inside it, untouched; never re-audit or re-evaluate.
+    // The job re-fires every 6 h across the 48 h window, so the repeat is
+    // the normal case, not an anomaly.
+    const existing = await readRevisionRecord(claim.claimId, deps.repos);
+    const unchangedSinceLastRun =
+      existing !== null &&
+      existing.findings.length === findings.length &&
+      existing.findings.every(
+        (finding, index) =>
+          finding.coinId === findings[index]?.coinId &&
+          finding.revisedResponseHash === findings[index]?.revisedResponseHash,
+      );
+    if (unchangedSinceLastRun) {
+      outcomes.push({
+        claimId: claim.claimId,
+        status: REVISION_PENDING,
+        newClaimId: existing.newClaimId,
+        findings,
+      });
       continue;
     }
 

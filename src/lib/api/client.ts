@@ -23,7 +23,7 @@ export async function apiFetch<T>(path: string, schema: z.ZodType<T>): Promise<T
   }
   const forwardedProto = headerList.get("x-forwarded-proto");
   const proto =
-    forwardedProto?.split(",")[0]?.trim() ??
+    forwardedProto?.split(",")[0]?.trim() ||
     (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
 
   const res = await fetch(`${proto}://${host}${path}`, { cache: "no-store" });

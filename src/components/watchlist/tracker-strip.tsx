@@ -32,7 +32,9 @@ export function TrackerStrip({
             "h-full rounded-sm",
             (s.tone ?? "default") === "default" ? "bg-primary" : "bg-emphasis",
           )}
-          style={{ flexGrow: Math.max(s.value, 0) }}
+          // flexBasis floor: an all-zero ledger (fresh /key) keeps the strip
+          // visible instead of collapsing every segment to 0 width.
+          style={{ flexGrow: Math.max(s.value, 0), flexBasis: "0.5%" }}
         />
       ))}
     </div>

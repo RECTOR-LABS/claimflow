@@ -1,103 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { WatchlistResponseSchema } from "@/lib/api/contracts";
+import { apiFetch } from "@/lib/api/client";
+import { CoinGeckoAttribution } from "@/components/attribution/coingecko-attribution";
+import { EmptyScreen } from "@/components/states/empty-screen";
+import { WatchlistRow } from "@/components/watchlist/watchlist-row";
+import { BudgetWidget } from "@/components/watchlist/budget-widget";
+
+// The watchlist front door (SPEC-UIUX §4): the K = 3 "state of the evidence"
+// rows, the cycle budget, and attribution — one screen deep, every row a
+// designed state. Fail closed to the labeled unavailable state, never a 500
+// or a partial render.
+
+export default async function WatchlistPage() {
+  const data = await apiFetch("/api/watchlist", WatchlistResponseSchema).catch(
+    () => null,
+  );
+  const rows = data === null ? [] : [...data.rows].sort((a, b) => a.slot - b.slot);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
+      <header className="motion-safe:animate-fade-in-up">
+        <h1 className="font-display text-2xl text-foreground-emphasis">ClaimFlow</h1>
+        <p className="mt-1 text-sm text-foreground-subtle">
+          Weekly, evidence-grade divergence research for real-world-asset
+          corridors: one formula, frozen cohorts, every failure named.
+        </p>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <section className="mt-8">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-lg text-foreground-emphasis">
+            State of the evidence
+          </h2>
+          <p className="text-xs text-foreground-muted">K = 3 members, one row each</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+        {rows.length === 0 ? (
+          <div className="mt-3">
+            <EmptyScreen
+              title={
+                data === null
+                  ? "Watchlist unavailable"
+                  : "No watchlist members ratified yet"
+              }
+              body={
+                data === null
+                  ? "The watchlist service could not be reached. ClaimFlow fails closed — rather than render partial evidence, the rows are withheld until the service responds."
+                  : "The editor has not ratified the K = 3 watchlist set. The Day-1 gate checklist lives in the workspace; no evidence is presented before ratification."
+              }
+              cta={
+                <Link
+                  href="/methodology"
+                  className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted"
+                >
+                  Read the methodology
+                </Link>
+              }
+            />
+          </div>
+        ) : (
+          <ol className="mt-3 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-background">
+            {rows.map((row) => (
+              <WatchlistRow key={`${row.slot}-${row.rwaId}`} row={row} />
+            ))}
+          </ol>
+        )}
+      </section>
+
+      <section className="mt-6">
+        <BudgetWidget />
+      </section>
+
+      <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-4">
+        <CoinGeckoAttribution />
+        <Link
+          href="/methodology"
+          className="text-xs text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+          Methodology
+        </Link>
       </footer>
-    </div>
+    </main>
   );
 }

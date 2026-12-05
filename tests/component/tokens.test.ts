@@ -57,8 +57,8 @@ const NAMED_ANIMATIONS = [
   "scale-in",
   "slide-in-fade",
   "slide-out-fade",
-  "accordion-down",
-  "accordion-up",
+  "accordion-settle-down",
+  "accordion-settle-up",
 ] as const;
 
 /** Body of a top-level `selector { ... }` block containing no nested braces. */

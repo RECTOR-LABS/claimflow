@@ -18,8 +18,8 @@
   --animate-scale-in: scale-in 200ms both;
   --animate-slide-in-fade: slide-in-fade 200ms both;
   --animate-slide-out-fade: slide-out-fade 200ms both;
-  --animate-accordion-down: accordion-down 300ms;
-  --animate-accordion-up: accordion-up 300ms;
+  --animate-accordion-down: accordion-settle-down 300ms;
+  --animate-accordion-up: accordion-settle-up 300ms;
 }
 
 @keyframes fade-in-up {
@@ -84,8 +84,11 @@
 
 /* Radix drives these from --radix-accordion-content-height; the motion
  * constraint keeps them transform/opacity-only, so the settle is a small
- * fraction of the measured content height rather than a height animation. */
-@keyframes accordion-down {
+ * fraction of the measured content height rather than a height animation.
+ * Named with the settle- prefix: shadcn/tailwind.css defines height-based
+ * accordion-down/up keyframes under the same names, and a used --animate-*
+ * token makes the theme emit those, overriding any same-name author CSS. */
+@keyframes accordion-settle-down {
   from {
     opacity: 0;
     transform: translateY(calc(var(--radix-accordion-content-height, 0px) * -0.06));
@@ -97,7 +100,7 @@
   }
 }
 
-@keyframes accordion-up {
+@keyframes accordion-settle-up {
   from {
     opacity: 1;
     transform: translateY(0);

@@ -60,7 +60,7 @@
   --popover-foreground: var(--foreground);
   --secondary: var(--subtle);
   --secondary-foreground: var(--foreground);
-  --muted-foreground: var(--foreground-muted);
+  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
   --accent: var(--subtle);
   --accent-foreground: var(--foreground);
   --destructive: var(--destructive-emphasis);
@@ -126,7 +126,7 @@
   --popover-foreground: var(--foreground);
   --secondary: var(--subtle);
   --secondary-foreground: var(--foreground);
-  --muted-foreground: var(--foreground-muted);
+  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
   --accent: var(--subtle);
   --accent-foreground: var(--foreground);
   --destructive: var(--destructive-emphasis);

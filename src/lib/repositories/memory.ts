@@ -129,7 +129,12 @@ export function createMemoryRepos(): Repos {
 
   const claimsRepo = {
     async insert(candidate: ClaimInsert) {
-      claimsById.set(candidate.claimId, clone(candidate as Claim));
+      // Mirrors the drizzle twin's ON CONFLICT DO NOTHING on the claimId
+      // PK: first row wins, so offline tests exercise the production
+      // semantics — a same-window rerun never rewrites the stored row.
+      if (!claimsById.has(candidate.claimId)) {
+        claimsById.set(candidate.claimId, clone(candidate as Claim));
+      }
     },
     async byId(claimId: string) {
       const row = claimsById.get(claimId);

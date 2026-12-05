@@ -819,7 +819,10 @@ async function evaluateResolvedMember(
           bucketMs: current.bucketMs,
           cumulativeReturn: currentReturn.r,
           peerMedianReturn: current.peerMedian,
-          divergence: current.divergence,
+          // Persistence signs D_i(t) − m_i (SPEC-BE §8), not the raw
+          // divergence: the chain holds the sign of the departure from the
+          // baseline, which is the quantity the evidence bar gates on.
+          divergence: current.divergence - m,
         },
       ],
     });

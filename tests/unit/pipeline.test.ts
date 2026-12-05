@@ -247,6 +247,12 @@ describe("pipeline: verified path", () => {
     expect(Math.abs(claim!.medianDivergence)).toBeLessThan(0.001);
     expect(claim!.mad).toBeGreaterThan(0);
     expect(claim!.asOf <= claim!.completedAt).toBe(true);
+    // The persistence snapshot stores the signed departure D − m (§8),
+    // which is the quantity runPersistence's sign chain reads back.
+    const stamped = await fixture.repos.paths.last(1, fixture.cohortHash ?? "");
+    expect(stamped[0]?.points[0]?.divergence).toBe(
+      claim!.currentDivergence - claim!.medianDivergence,
+    );
     // The §7 claim row is persisted; the outcome carries it pre-publication.
     const stored = await fixture.repos.claims.byId(claim!.claimId);
     expect(stored).not.toBeNull();
@@ -285,7 +291,8 @@ describe("pipeline: verified path", () => {
 
   it("a same-window rerun minutes later does not double-stamp the persistence chain", async () => {
     const fixture = buildFixture();
-    expect((await evaluateMember(RWA_ID, 1, fixture.deps)).status).toBe("VERIFIED");
+    const first = await evaluateMember(RWA_ID, 1, fixture.deps);
+    expect(first.status).toBe("VERIFIED");
     // The §10 key makes a rerun inside the same window a retry of that
     // window's evaluation: two minutes later, the same hour bucket — the
     // run must not append a second stamp (the ≥ 5 min spacing rule would
@@ -296,6 +303,13 @@ describe("pipeline: verified path", () => {
     expect(rerun.claim?.persistenceCount).toBe(3);
     const snapshots = await fixture.repos.paths.last(5, fixture.cohortHash ?? "");
     expect(snapshots).toHaveLength(4); // 3 seeds + the first run's stamp only
+    // First row wins: claimId is deterministic per (rwaId, cohortHash,
+    // bucket) and the insert is ON CONFLICT DO NOTHING on that PK — the
+    // rerun neither crashes on the unique violation nor rewrites the
+    // stored row (§9.3: a claim is never silently rewritten).
+    const stored = await fixture.repos.claims.byId(first.claim!.claimId);
+    expect(stored).not.toBeNull();
+    expect(stored?.asOf).toBe(first.claim!.asOf);
   });
 
   it("claim sentence carries no prohibited terms and string-matches the computed numbers", async () => {

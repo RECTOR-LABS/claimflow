@@ -146,7 +146,14 @@ export function createDrizzleRepos(db: NeonDB): Repos {
 
   const claims: ClaimRepo = {
     async insert(candidate) {
-      await db.insert(schema.claims).values(candidate);
+      // First row wins: claimId is deterministic per (rwaId, cohortHash,
+      // bucket), so a same-window rerun lands here with an existing PK —
+      // ON CONFLICT DO NOTHING keeps the stored row (§9.3: a claim is
+      // never silently rewritten) and the rerun stays a clean no-op.
+      await db
+        .insert(schema.claims)
+        .values(candidate)
+        .onConflictDoNothing({ target: schema.claims.claimId });
     },
     async byId(claimId) {
       const [row] = await db

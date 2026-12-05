@@ -178,6 +178,17 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  /* tw-animate-css emits `var(--tw-ease, ease)` with the stock keyword baked
+   * in as the fallback — no theme-key override can reach it. Declare the
+   * family on every element and pseudo so the fallback never fires; the
+   * utilities-layer ease-* classes still win where explicitly set. */
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 html,

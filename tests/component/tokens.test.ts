@@ -147,7 +147,10 @@ describe("named animations", () => {
       );
     }
     expect(themeBlock, "no stock Tailwind easing curve survives").not.toMatch(
-      /cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.2,\s*1\)|cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.6,\s*1\)/,
+      /cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.2,\s*1\)|cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.6,\s*1\)|cubic-bezier\(\s*0?\.4,\s*0,\s*1,\s*1\)|cubic-bezier\(\s*0,\s*0,\s*0?\.2,\s*1\)/,
+    );
+    expect(globalsCss, "the --tw-ease fallback keyword is not pinned to the family").toMatch(
+      /--tw-ease:\s*cubic-bezier\(0\.16, 1, 0\.3, 1\)/,
     );
   });
 

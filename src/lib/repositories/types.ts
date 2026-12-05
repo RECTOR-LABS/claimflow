@@ -1,0 +1,261 @@
+import {
+  STATUS_VALUES,
+  type WatchlistRow,
+  type WatchlistRowStatus,
+} from "@/lib/status";
+import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { getDb } from "../db";
+import type * as schema from "../db/schema";
+import { createDrizzleRepos } from "./drizzle";
+import { createMemoryRepos } from "./memory";
+
+// The repository contract (Plan Task 7). Every repository type is exported
+// and spelled out here; `src/lib/repositories/memory.ts` and
+// `…/drizzle.ts` implement the identical contract, so tests run the whole
+// layer against `createRepos("memory")` while production serves it from
+// Neon. Both implementations validate at the boundary: a watchlist row
+// always carries its exact state (fail-closed, SPEC-BE §7), and every
+// timestamp is an ISO-8601 UTC string generated app-side.
+
+/** The drizzle instance every production repository serves from. */
+export type NeonDB = PostgresJsDatabase<typeof schema>;
+
+// ——— row types (mirrors of the §7 tables) ———
+
+export type Claim = typeof schema.claims.$inferSelect;
+export type ClaimInsert = typeof schema.claims.$inferInsert;
+export type Publication = typeof schema.publications.$inferSelect;
+export type PublicationInsert = typeof schema.publications.$inferInsert;
+export type Edition = typeof schema.editions.$inferSelect;
+export type EditionInsert = typeof schema.editions.$inferInsert;
+export type Cohort = typeof schema.cohorts.$inferSelect;
+export type CohortInsert = typeof schema.cohorts.$inferInsert;
+export type AuditEvent = typeof schema.auditEvents.$inferSelect;
+export type AuditEventInsert = typeof schema.auditEvents.$inferInsert;
+export type CacheEntry = typeof schema.providerCache.$inferSelect;
+export type UsageRow = typeof schema.usageEvents.$inferSelect;
+export type SourceCall = typeof schema.sourceCalls.$inferSelect;
+export type SourceCallInsert = typeof schema.sourceCalls.$inferInsert;
+export type EvidenceBundle = typeof schema.evidenceBundles.$inferSelect;
+export type EvidenceBundleInsert = typeof schema.evidenceBundles.$inferInsert;
+
+/**
+ * What a caller writes to the watchlist (SPEC-BE §7): a `WatchlistRow`
+ * (exact state required) plus the cohort it is pinned to. `updatedAt` is
+ * stamped by the repository at write time.
+ */
+export type WatchlistEntry = WatchlistRow & { cohortHash?: string };
+
+/** One issuer's path values at one bucket (SPEC-BE §7 `PathPoint`). */
+export type PathPoint = {
+  issuerId: string;
+  bucketMs: number;
+  cumulativeReturn: number;
+  peerMedianReturn: number;
+  divergence: number;
+};
+
+/**
+ * One persistence snapshot for a cohort: the divergence of the target
+ * issuer against its peers at instant `at` (ISO-8601 UTC). Persistence
+ * (SPEC-BE §9.2) needs ≥ 3 consecutive same-sign snapshots ≥ 5 min apart
+ * on one cohortHash.
+ */
+export type PersistenceSnapshot = {
+  cohortHash: string;
+  at: string;
+  points: PathPoint[];
+};
+
+export type UsageCountArgs = {
+  cycleId: string;
+  rwaId?: string;
+  provider: string;
+  endpoint: string;
+  ok: boolean;
+  /** Defaults to the current time when omitted. */
+  at?: string;
+};
+
+// ——— repositories ———
+
+export type WatchlistRepo = {
+  /** Replace the row whole; the boundary rejects any stateless row. */
+  upsert(entry: WatchlistEntry): Promise<void>;
+  /** Every ratified row, in slot order. */
+  all(): Promise<WatchlistRow[]>;
+  /**
+   * Set one row's exact state. `at`, when given, is recorded as the row's
+   * `lastCycleAt`; a `blocked` state requires its `blockedReason`, and a
+   * reason is only ever stored on a blocked row.
+   */
+  setStatus(
+    rwaId: string,
+    status: WatchlistRowStatus,
+    blockedReason?: WatchlistRow["blockedReason"],
+    at?: string,
+  ): Promise<void>;
+};
+
+export type CohortRepo = {
+  put(cohort: CohortInsert): Promise<void>;
+  byCohortHash(cohortHash: string): Promise<Cohort | null>;
+  latestByCanonicalId(canonicalId: string): Promise<Cohort | null>;
+};
+
+export type ClaimRepo = {
+  insert(candidate: ClaimInsert): Promise<void>;
+  byId(claimId: string): Promise<Claim | null>;
+};
+
+export type PublicationRepo = {
+  insert(publication: PublicationInsert): Promise<void>;
+  latestByClaimId(claimId: string): Promise<Publication | null>;
+};
+
+export type EditionRepo = {
+  upsert(edition: EditionInsert): Promise<void>;
+  byWeek(weekStart: string): Promise<Edition | null>;
+};
+
+/** Append-only: there is no update or delete, by design (§7 AuditEvent). */
+export type AuditRepo = {
+  append(event: AuditEventInsert): Promise<void>;
+};
+
+export type CacheRepo = {
+  get(key: string): Promise<CacheEntry | null>;
+  put(entry: CacheEntry): Promise<void>;
+};
+
+export type UsageRepo = {
+  count(args: UsageCountArgs): Promise<void>;
+  since(cycleId: string): Promise<UsageRow[]>;
+};
+
+export type SourceCallRepo = {
+  append(call: SourceCallInsert): Promise<void>;
+  /** Calls older than `days` not linked to a publication (retention). */
+  nonPublicationOlderThan(days: number): Promise<SourceCall[]>;
+};
+
+export type EvidenceRepo = {
+  put(bundle: EvidenceBundleInsert): Promise<void>;
+  /** The claim's latest bundle (the hash-chained head). */
+  getByClaimId(claimId: string): Promise<EvidenceBundle | null>;
+};
+
+export type PathsRepo = {
+  append(snapshot: PersistenceSnapshot): Promise<void>;
+  /** The last `n` snapshots for a cohort, oldest first. */
+  last(n: number, cohortHash: string): Promise<PersistenceSnapshot[]>;
+};
+
+export type Repos = {
+  watchlist: WatchlistRepo;
+  cohorts: CohortRepo;
+  claims: ClaimRepo;
+  publications: PublicationRepo;
+  editions: EditionRepo;
+  audits: AuditRepo;
+  cache: CacheRepo;
+  usage: UsageRepo;
+  sourceCalls: SourceCallRepo;
+  evidence: EvidenceRepo;
+  paths: PathsRepo;
+};
+
+/**
+ * Build the repository set for one backend. `"drizzle"` without a `db`
+ * binds the shared runtime instance (`getDb()` over the pooled
+ * `DATABASE_URL`).
+ */
+export function createRepos(kind: "memory" | "drizzle", db?: NeonDB): Repos {
+  if (kind === "memory") return createMemoryRepos();
+  return createDrizzleRepos(db ?? getDb());
+}
+
+// ——— single-flight lease contract ———
+
+/** A waiter gives up after this long (Plan Task 7: maxWaitMs). */
+export const LEASE_MAX_WAIT_MS = 60_000;
+
+/** Poll interval while a live lease blocks the claim (drizzle: 2 s). */
+export const LEASE_POLL_MS = 2_000;
+
+/** The holder renews its lease every ttlMs / LEASE_RENEW_DIVISOR while fn runs. */
+export const LEASE_RENEW_DIVISOR = 2;
+
+/** Thrown when no lease could be claimed within the max wait. */
+export class SingleFlightBusyError extends Error {
+  readonly key: string;
+  constructor(key: string) {
+    super(`Single-flight lease busy after max wait: ${key}`);
+    this.name = "SingleFlightBusyError";
+    this.key = key;
+  }
+}
+
+// ——— shared boundary helpers ———
+
+/** The current time as an ISO-8601 UTC string (the storage timestamp format). */
+export function nowIso(): string {
+  return new Date().toISOString();
+}
+
+const BLOCKED_REASONS: readonly string[] = [
+  ...STATUS_VALUES,
+  "CYCLE_BUDGET_REACHED",
+];
+
+/**
+ * The fail-closed state pair (SPEC-BE §3.5): a `blocked` state names its
+ * reason, and a reason exists only on a `blocked` row.
+ */
+export function assertStatusPair(
+  status: WatchlistRowStatus,
+  blockedReason?: WatchlistRow["blockedReason"],
+): void {
+  if (blockedReason !== undefined) {
+    if (status !== "blocked") {
+      throw new TypeError(
+        "blockedReason is stored only on a blocked watchlist row",
+      );
+    }
+    if (!BLOCKED_REASONS.includes(blockedReason)) {
+      throw new TypeError(
+        `blockedReason must be a §9.2 status or CYCLE_BUDGET_REACHED, got ${JSON.stringify(blockedReason)}`,
+      );
+    }
+  } else if (status === "blocked") {
+    throw new TypeError(
+      "a blocked watchlist row must name its blockedReason (fail-closed)",
+    );
+  }
+}
+
+/**
+ * A row always names its exact state: no row is written without one, and
+ * no state outside the four-value row enum passes the boundary.
+ */
+export function assertWatchlistEntry(entry: WatchlistEntry): void {
+  if (entry.rwaId.length === 0) {
+    throw new TypeError("watchlist row requires rwaId");
+  }
+  if (entry.slot !== 1 && entry.slot !== 2 && entry.slot !== 3) {
+    throw new TypeError(
+      `watchlist slot must be 1, 2, or 3, got ${JSON.stringify(entry.slot)}`,
+    );
+  }
+  if (
+    entry.status !== "monitoring" &&
+    entry.status !== "no-claim" &&
+    entry.status !== "claim-detected" &&
+    entry.status !== "blocked"
+  ) {
+    throw new TypeError(
+      `watchlist row status must be an exact state (monitoring | no-claim | claim-detected | blocked), got ${JSON.stringify(entry.status)}`,
+    );
+  }
+  assertStatusPair(entry.status, entry.blockedReason);
+}

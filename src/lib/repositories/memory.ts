@@ -24,6 +24,7 @@ import {
   type IssuerInsert,
   type IssuerToken,
   type IssuerTokenInsert,
+  type OriginalityScore,
   type PersistenceSnapshot,
   type Publication,
   type PublicationInsert,
@@ -201,6 +202,17 @@ export function createMemoryRepos(): Repos {
     },
   } satisfies Repos["audits"];
 
+  const originalityByClaimId = new Map<string, OriginalityScore>();
+  const originalityRepo = {
+    async put(score: OriginalityScore) {
+      originalityByClaimId.set(score.claimId, clone(score));
+    },
+    async byClaimId(claimId: string) {
+      const row = originalityByClaimId.get(claimId);
+      return row === undefined ? null : clone(row);
+    },
+  } satisfies Repos["originality"];
+
   const cacheRepo = {
     async get(key: string) {
       const entry = cacheEntries.get(key);
@@ -359,6 +371,7 @@ export function createMemoryRepos(): Repos {
     claims: claimsRepo,
     publications: publicationsRepo,
     editions: editionsRepo,
+    originality: originalityRepo,
     audits: auditsRepo,
     cache: cacheRepo,
     usage: usageRepo,

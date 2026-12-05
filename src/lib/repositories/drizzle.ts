@@ -225,6 +225,29 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     },
   };
 
+  const originality: Repos["originality"] = {
+    async put(score) {
+      await db
+        .insert(schema.originalityScores)
+        .values(score)
+        .onConflictDoUpdate({
+          target: schema.originalityScores.claimId,
+          set: {
+            answers: sql`excluded.answers`,
+            total: sql`excluded.total`,
+          },
+        });
+    },
+    async byClaimId(claimId) {
+      const [row] = await db
+        .select()
+        .from(schema.originalityScores)
+        .where(eq(schema.originalityScores.claimId, claimId))
+        .limit(1);
+      return row ?? null;
+    },
+  };
+
   const cache: CacheRepo = {
     async get(key) {
       const [row] = await db
@@ -447,6 +470,7 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     claims,
     publications,
     editions,
+    originality,
     audits,
     cache,
     usage,

@@ -28,6 +28,8 @@ export type Publication = typeof schema.publications.$inferSelect;
 export type PublicationInsert = typeof schema.publications.$inferInsert;
 export type Edition = typeof schema.editions.$inferSelect;
 export type EditionInsert = typeof schema.editions.$inferInsert;
+/** The §11.2 originality rubric: five answers × 0–2 with the server-computed total. */
+export type OriginalityScore = typeof schema.originalityScores.$inferSelect;
 export type Cohort = typeof schema.cohorts.$inferSelect;
 export type CohortInsert = typeof schema.cohorts.$inferInsert;
 export type AuditEvent = typeof schema.auditEvents.$inferSelect;
@@ -132,6 +134,13 @@ export type EditionRepo = {
   byWeek(weekStart: string): Promise<Edition | null>;
 };
 
+/** The §11.2 originality rubric, stored per claim (§7 `originality_scores`). */
+export type OriginalityRepo = {
+  /** Upsert the claim's score — the editor's latest assessment wins. */
+  put(score: OriginalityScore): Promise<void>;
+  byClaimId(claimId: string): Promise<OriginalityScore | null>;
+};
+
 /** Append-only: there is no update or delete, by design (§7 AuditEvent). */
 export type AuditRepo = {
   append(event: AuditEventInsert): Promise<void>;
@@ -203,6 +212,7 @@ export type Repos = {
   claims: ClaimRepo;
   publications: PublicationRepo;
   editions: EditionRepo;
+  originality: OriginalityRepo;
   audits: AuditRepo;
   cache: CacheRepo;
   usage: UsageRepo;

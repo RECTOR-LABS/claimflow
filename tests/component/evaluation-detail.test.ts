@@ -169,6 +169,10 @@ describe("EvaluationDetail", () => {
       }),
     );
     expect(document.querySelector("[data-chart]")).not.toBeNull();
+    // the legend actually renders (config labels surface only through it)
+    expect(document.querySelector(".recharts-legend-wrapper")).not.toBeNull();
+    expect(screen.getByText("Target divergence")).toBeTruthy();
+    expect(screen.getAllByText("Peer median").length).toBeGreaterThanOrEqual(1);
     // robust score always labeled, never presented as a probability
     expect(screen.getByText(/robust score, not a probability/i)).toBeTruthy();
     expect(screen.getByText("3.4")).toBeTruthy();

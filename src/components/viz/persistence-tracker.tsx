@@ -37,7 +37,7 @@ export function PersistenceTracker({
             key={s.snapshotAt}
             data-testid="persistence-block"
             data-sign={s.sign}
-            title={`${s.snapshotAt} — divergence ${s.divergence.toFixed(4)} (${s.sign})`}
+            title={`${s.snapshotAt}: divergence ${s.divergence.toFixed(4)} (${s.sign})`}
             className={cn(
               "flex-1 rounded-md border px-2 py-1.5 text-center text-xs",
               s.sign === "positive"
@@ -58,7 +58,7 @@ export function PersistenceTracker({
       >
         {chainSign !== null
           ? `${snapshots.length} consecutive ${chainSign} snapshots`
-          : "Signs differ — the persistence chain is broken"}
+          : "Signs differ: the persistence chain is broken"}
       </p>
     </div>
   );

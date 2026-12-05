@@ -132,6 +132,25 @@ describe("named animations", () => {
     }
   });
 
+  it("retunes stock utility easings to the register family", () => {
+    const themeBlock = declarationBlock(tokensCss, "@theme inline");
+    const keys = [
+      "--ease-in",
+      "--ease-out",
+      "--ease-in-out",
+      "--default-transition-timing-function",
+      "--animate-pulse",
+    ];
+    for (const key of keys) {
+      expect(themeBlock, `${key} is not pinned to cubic-bezier(0.16, 1, 0.3, 1)`).toMatch(
+        new RegExp(`^\\s*${key}:[^;]*cubic-bezier\\(0\\.16, 1, 0\\.3, 1\\)`, "m"),
+      );
+    }
+    expect(themeBlock, "no stock Tailwind easing curve survives").not.toMatch(
+      /cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.2,\s*1\)|cubic-bezier\(\s*0?\.4,\s*0,\s*0?\.6,\s*1\)/,
+    );
+  });
+
   it("reduced motion fallback exists for each animation", () => {
     const keyframeCount = keyframesBlocks(globalsCss).size;
     expect(keyframeCount).toBe(NAMED_ANIMATIONS.length);

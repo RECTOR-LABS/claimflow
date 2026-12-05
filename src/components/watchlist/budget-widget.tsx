@@ -11,7 +11,11 @@ import { TrackerStrip } from "@/components/watchlist/tracker-strip";
 const PER_MEMBER_CAP = 25;
 const PER_CYCLE_CAP = 75;
 
-export async function BudgetWidget({ className }: { className?: string }) {
+export async function BudgetWidget({
+  className,
+}: {
+  className?: string;
+} = {}) {
   const usage = await apiFetch("/api/key-usage", KeyUsageResponseSchema).catch(
     () => null,
   );
@@ -59,17 +63,17 @@ export async function BudgetWidget({ className }: { className?: string }) {
         <div className="flex justify-between gap-4">
           <dt className="text-foreground-muted">Monthly calls remaining</dt>
           <dd className="tabular-nums text-foreground">
-            {usage.remaining === null ? "First poll pending" : usage.remaining}
+            {usage.remaining === null ? "First poll pending" : usage.remaining.toLocaleString("en-US")}
           </dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-foreground-muted">Projected per cycle</dt>
-          <dd className="tabular-nums text-foreground">{usage.projection.perCycle}</dd>
+          <dd className="tabular-nums text-foreground">{usage.projection.perCycle.toLocaleString("en-US")}</dd>
         </div>
         <div className="flex justify-between gap-4">
           <dt className="text-foreground-muted">14-day projection (with contingency)</dt>
           <dd className="tabular-nums text-foreground">
-            {usage.projection.withContingency}
+            {usage.projection.withContingency.toLocaleString("en-US")}
           </dd>
         </div>
         <div className="flex justify-between gap-4">

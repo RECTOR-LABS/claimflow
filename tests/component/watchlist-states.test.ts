@@ -1,11 +1,18 @@
 import { render, screen, cleanup } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Fragment, createElement } from "react";
 
 import { WatchlistRow } from "@/components/watchlist/watchlist-row";
 import { EmptyScreen } from "@/components/states/empty-screen";
 import { STATUS_VALUES, statusMessage } from "@/lib/status";
 import { formatRobustScore } from "@/lib/format";
+import { BudgetWidget } from "@/components/watchlist/budget-widget";
+import { apiFetch, ApiContractError } from "@/lib/api/client";
+
+vi.mock("@/lib/api/client", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/client")>()),
+  apiFetch: vi.fn(),
+}));
 
 // Create elements without JSX: vitest compiles .ts (not .tsx) here, and the
 // brief pins this exact filename.
@@ -108,5 +115,33 @@ describe("EmptyScreen", () => {
     expect(screen.getByRole("heading", { name: "No watchlist members yet" })).toBeTruthy();
     expect(screen.getByText(/has not ratified/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "Read the methodology" })).toBeTruthy();
+  });
+});
+
+describe("BudgetWidget", () => {
+  const usage = {
+    calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+    remaining: 49_958,
+    projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
+  };
+
+  it("resolved usage renders the ledger, remaining and projection", async () => {
+    vi.mocked(apiFetch).mockResolvedValue(usage);
+    render(await BudgetWidget());
+    expect(screen.getByText("42")).toBeTruthy();
+    expect(screen.getByText("49,958")).toBeTruthy();
+    expect(screen.getByText("37,800")).toBeTruthy();
+    vi.mocked(apiFetch).mockReset();
+  });
+
+  it("rejected usage degrades to the labeled budget-unavailable state", async () => {
+    vi.mocked(apiFetch).mockRejectedValue(
+      new ApiContractError("GET /api/key-usage failed with status 503"),
+    );
+    render(await BudgetWidget());
+    expect(screen.getByText(/Budget unavailable/)).toBeTruthy();
+    expect(screen.getByText(/≤ 25 external calls per member per evaluation/)).toBeTruthy();
+    expect(screen.getByText(/≤ 75 per cycle/)).toBeTruthy();
+    vi.mocked(apiFetch).mockReset();
   });
 });

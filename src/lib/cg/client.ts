@@ -324,6 +324,9 @@ export interface CoinGeckoClientOptions {
   fetchImpl?: FetchLike;
 }
 
+/** Provider-cache key of the cached `/rwas/list` payload (24 h TTL). */
+export const RWAS_LIST_CACHE_KEY = "cg:rwas:list";
+
 export class CoinGeckoClient {
   private readonly apiKey: string;
   private readonly baseUrl: string;
@@ -345,7 +348,7 @@ export class CoinGeckoClient {
     return this.fetchCached({
       endpoint: "/rwas/list",
       url: `${this.baseUrl}/rwas/list`,
-      cacheKey: "cg:rwas:list",
+      cacheKey: RWAS_LIST_CACHE_KEY,
       ttlMs: CACHE_TTL_MS.rwasList,
       schema: RwaListSchema,
     });

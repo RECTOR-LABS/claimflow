@@ -60,7 +60,7 @@ export async function runPersistence(rwaId: string, deps: EvalDeps): Promise<Per
 }
 
 /** The issuer id carried by every snapshot (the pipeline's target). */
-function commonIssuerId(
+export function commonIssuerId(
   snapshots: { points: { issuerId: string }[] }[],
 ): string | null {
   if (snapshots.length === 0) return null;

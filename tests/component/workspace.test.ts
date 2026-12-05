@@ -196,11 +196,12 @@ describe("CohortTable", () => {
   it("renders pinned columns with the Solana marker, floors inline and badges", () => {
     render(createElement(CohortTable, { cohort: cohort() }));
     expect(screen.getByText("issuer-a")).toBeTruthy();
-    // Solana-deployment marker per issuer
+    // Solana-deployment marker and target token address per issuer
     expect(screen.getByText("Solana deployed")).toBeTruthy();
-    // floor thresholds render inline with their direction (per issuer row)
-    expect(screen.getAllByText("≥ $10,000")).toHaveLength(4);
-    expect(screen.getAllByText("≤ 2")).toHaveLength(4);
+    expect(screen.getByTitle("So1ana")).toBeTruthy();
+    // floor thresholds render once below the table with their direction
+    expect(screen.getAllByText("≥ $10,000")).toHaveLength(1);
+    expect(screen.getAllByText("≤ 2")).toHaveLength(1);
     // member status badge
     expect(screen.getAllByText("Member")).toHaveLength(4);
   });

@@ -130,40 +130,39 @@ export function CohortTable({
         <TableHeader>
           <TableRow>
             <TableHead scope="col">Issuer</TableHead>
+            <TableHead scope="col">Solana token</TableHead>
             <TableHead scope="col">Networks</TableHead>
-            <TableHead scope="col">Data-quality floors</TableHead>
             <TableHead scope="col">Status</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {cohort.issuers.map((issuer) => {
             const networks = networksByIssuer.get(issuer);
-            const hasSolana = networks?.some((n) => n.network === "solana") ?? false;
+            const solana = networks?.find((n) => n.network === "solana");
             const exclusion = exclusionByIssuer.get(issuer);
             return (
               <TableRow key={issuer}>
                 <TableCell className="font-display text-foreground-emphasis">
                   {issuer}
                 </TableCell>
+                <TableCell className="font-mono text-xs text-foreground-subtle">
+                  {solana !== undefined ? (
+                    <span title={solana.address}>
+                      {solana.address.slice(0, 6)}…{solana.address.slice(-4)}
+                    </span>
+                  ) : (
+                    "No Solana deployment"
+                  )}
+                </TableCell>
                 <TableCell className="text-foreground-subtle">
                   {networks === undefined
                     ? "No stored network rows"
                     : networks.map((n) => n.network).join(", ")}
-                  {hasSolana ? (
+                  {solana !== undefined ? (
                     <Badge variant="secondary" className="ml-2">
                       Solana deployed
                     </Badge>
-                  ) : (
-                    <span className="ml-2 text-xs">No Solana deployment</span>
-                  )}
-                </TableCell>
-                <TableCell className="tabular-nums text-foreground-subtle">
-                  {cohort.floors.map((floor) => (
-                    <span key={floor.key} className="mr-3 whitespace-nowrap">
-                      {floor.label}:{" "}
-                      <span>{thresholdDisplay(floor)}</span>
-                    </span>
-                  ))}
+                  ) : null}
                 </TableCell>
                 <TableCell>
                   {exclusion !== undefined ? (
@@ -177,6 +176,13 @@ export function CohortTable({
           })}
         </TableBody>
       </Table>
+      <p className="mt-2 text-sm tabular-nums text-foreground-subtle">
+        {cohort.floors.map((floor) => (
+          <span key={floor.key} className="mr-3 whitespace-nowrap">
+            {floor.label}: <span>{thresholdDisplay(floor)}</span>
+          </span>
+        ))}
+      </p>
       <p className="mt-2 text-sm text-foreground-subtle">
         {cohort.completeBucketCount} complete hourly buckets accumulated. A bucket
         is complete only when every issuer has a valid price; missing buckets are

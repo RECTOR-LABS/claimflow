@@ -1,10 +1,10 @@
 # Gate G3 — cohort selection dossier (Day-1)
 
-Generated: 2026-12-05T03:09:01.032Z
+Generated: 2026-12-05T06:58:46.833Z
 
-Candidates enumerated: 1912 (asset types: stock, commodity, etf) · shortlisted: 240 · **eligible: 157** · pass criterion ≥ 3: PASS
+Candidates enumerated: 1912 (asset types: stock, commodity, etf) · shortlisted: 241 · **eligible: 152** · pass criterion ≥ 3: PASS
 
-Upstream calls: 258 (list 3, detail 0, markets batches 15, tickers 240) at ≥ 3.1s spacing.
+Upstream calls: 2171 (list 3, detail 1912, markets batches 15, tickers 241) at ≥ 3.1s spacing.
 
 Projected budget: ≤ 25 calls per member per evaluation → 8400 over 14 days per member (12600 with 50% contingency); full K = 3 watchlist 75/cycle → 25200 (37800 with contingency), under the 60,000 gate G8 ceiling.
 
@@ -14,163 +14,158 @@ Eligible first, then aggregate qualified 24 h USD volume descending, ties by rwa
 
 | Rank | RWA | Symbol | Issuers | Solana issuers | Qualified 24h volume (USD) | Target issuer | Target solana address |
 |---|---|---|---|---|---|---|---|
-| 1 | gold | xau | 15 | 5 | 652371500.00 | paxos-ecosystem | 5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW |
-| 2 | nvidia | nvda | 13 | 4 | 220894247.95 | xstocks-ecosystem | Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh |
-| 3 | direxion-daily-semi-bull-3x-etf | soxl | 7 | 3 | 116672655.00 | ondo-tokenized-assets | isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo |
-| 4 | anthropic | ant | 8 | 2 | 104979218.00 | xstocks-ecosystem | XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL |
-| 5 | spacex | spcx | 13 | 4 | 83149859.51 | backpack-securities-ecosystem | SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb |
-| 6 | direxion-daily-semi-bear-3x-etf | soxs | 6 | 3 | 60487487.00 | ondo-tokenized-assets | ivnSAcjCqEtWYTKFbqYe8YoqRZqCBfT4BGP5G1nondo |
-| 7 | microstrategy | mstr | 11 | 3 | 59608178.19 | xstocks-ecosystem | XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ |
-| 8 | sandisk | sndk | 9 | 3 | 59391115.59 | backpack-securities-ecosystem | SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH |
-| 9 | alphabet-class-a | googl | 12 | 4 | 50604669.99 | ondo-tokenized-assets | bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo |
-| 10 | micron-technology | mu | 10 | 2 | 49936109.41 | backpack-securities-ecosystem | MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1 |
-| 11 | circle-internet-group | crcl | 11 | 4 | 43838740.70 | xstocks-ecosystem | XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1 |
-| 12 | invesco-qqq-etf | qqq | 9 | 2 | 42769937.00 | ondo-tokenized-assets | HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo |
-| 13 | spdr-s-p-500-etf-trust | spy | 9 | 3 | 40384849.38 | xstocks-ecosystem | XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W |
-| 14 | tesla | tsla | 12 | 4 | 34705817.19 | xstocks-ecosystem | XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB |
-| 15 | coinbase | coin | 10 | 3 | 25115637.85 | xstocks-ecosystem | Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu |
-| 16 | meta-platforms | meta | 12 | 4 | 24033940.08 | xstocks-ecosystem | Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu |
-| 17 | sk-hynix | skhy | 9 | 2 | 23352816.28 | backpack-securities-ecosystem | SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3 |
-| 18 | amazon | amzn | 12 | 4 | 21975121.00 | xstocks-ecosystem | Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg |
-| 19 | proshares-ultrapro-qqq | tqqq | 6 | 2 | 19625405.00 | ondo-tokenized-assets | 14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo |
-| 20 | apple | aapl | 12 | 4 | 18447429.76 | xstocks-ecosystem | XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp |
-| 21 | robinhood-markets | hood | 9 | 3 | 15524525.23 | xstocks-ecosystem | XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg |
-| 22 | intel | intc | 10 | 3 | 14386772.62 | ondo-tokenized-assets | cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo |
-| 23 | nebius-group | nbis | 7 | 3 | 13971824.00 | ondo-tokenized-assets | DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo |
-| 24 | amd | amd | 10 | 3 | 11190412.38 | ondo-tokenized-assets | 14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo |
-| 25 | microsoft | msft | 11 | 3 | 8906997.98 | ondo-tokenized-assets | FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo |
-| 26 | bitmine-immersion-technologies | bmnr | 7 | 1 | 6916095.33 | ondo-tokenized-assets | MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo |
-| 27 | oracle | orcl | 8 | 2 | 6812808.77 | ondo-tokenized-assets | GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo |
-| 28 | ishares-msci-south-korea-etf | ewy | 6 | 2 | 6614575.00 | ondo-tokenized-assets | C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo |
-| 29 | roundhill-memory-etf | dram | 7 | 3 | 6525281.67 | ondo-tokenized-assets | oXeD5ZesXfJQ3mxtuZdMaccUsWrE8r1SnpYRP2Bondo |
-| 30 | spdr-gold-shares | gld | 6 | 2 | 6414730.00 | xstocks-ecosystem | Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re |
-| 31 | take-two-interactive-software | ttwo | 7 | 3 | 5546057.71 | backpack-securities-ecosystem | TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo |
-| 32 | moderna | mrna | 9 | 3 | 5244019.33 | ondo-tokenized-assets | 14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo |
-| 33 | palantir-technologies | pltr | 11 | 4 | 5035650.57 | ondo-tokenized-assets | HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo |
-| 34 | broadcom | avgo | 10 | 3 | 4938007.00 | ondo-tokenized-assets | 1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo |
-| 35 | axt | axti | 6 | 2 | 3987613.00 | ondo-tokenized-assets | Z1K14ngynqmrmfRSC2dRZGs1ghmnDKiiahjaM2condo |
-| 36 | netflix | nflx | 8 | 3 | 3562771.00 | ondo-tokenized-assets | g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo |
-| 37 | alibaba | baba | 7 | 2 | 3344625.67 | ondo-tokenized-assets | 1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo |
-| 38 | lumentum | lite | 7 | 2 | 3155195.00 | ondo-tokenized-assets | YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo |
-| 39 | hims-hers-health | hims | 9 | 3 | 3037126.04 | ondo-tokenized-assets | bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo |
-| 40 | cerebras-systems | cbrs | 6 | 2 | 2993685.00 | ondo-tokenized-assets | c7KEKjzaTQYpTrHM2db8yq3bikPpcXrHgBV8Qcgondo |
-| 41 | mcdonald-s | mcd | 7 | 2 | 2901685.00 | xstocks-ecosystem | XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2 |
-| 42 | iren | iren | 6 | 2 | 2659938.00 | ondo-tokenized-assets | 13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo |
-| 43 | applied-optoelectronics | aaoi | 7 | 2 | 2546158.00 | ondo-tokenized-assets | YuFZvc8JCN3a6BUAqwnbY4AnhuVEXD4V7QnBTmwondo |
-| 44 | ishares-silver-trust | slv | 6 | 2 | 2540652.70 | ondo-tokenized-assets | iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo |
-| 45 | marvell-technology | mrvl | 9 | 3 | 2412622.57 | ondo-tokenized-assets | FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo |
-| 46 | taiwan-semiconductor-manufacturing | tsm | 7 | 2 | 2357114.65 | ondo-tokenized-assets | keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo |
-| 47 | asml-holding-nv | asml | 7 | 2 | 2161492.68 | ondo-tokenized-assets | 1eLZPRsn8bAKmoxsqDMH9Q2m2k7GMNp6RLSQGm8ondo |
-| 48 | trump-media-technology-group | djt | 7 | 2 | 2116861.00 | backpack-securities-ecosystem | DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF |
-| 49 | proshares-ultrapro-short-qqq | sqqq | 5 | 1 | 1835231.00 | ondo-tokenized-assets | D1tu7Fnm3cCpKyyPXrqm5GXShPqMj7a2SEjjq9fondo |
-| 50 | amc-entertainment | amc | 7 | 2 | 1762355.22 | backpack-securities-ecosystem | AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc |
-| 51 | ibm | ibm | 8 | 3 | 1614385.01 | backpack-securities-ecosystem | BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk |
-| 52 | united-states-oil-fund | uso | 6 | 2 | 1598847.80 | ondo-tokenized-assets | rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo |
-| 53 | coreweave | crwv | 7 | 2 | 1558202.00 | ondo-tokenized-assets | BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo |
-| 54 | costco | cost | 7 | 3 | 1538772.00 | ondo-tokenized-assets | 6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo |
-| 55 | usa-rare-earth | usar | 5 | 2 | 1533725.00 | ondo-tokenized-assets | aA1dRckexLmQyppFoWmjKDFjrNFUsZeGzZ7L5xpondo |
-| 56 | bloom-energy | be | 7 | 2 | 1520836.00 | ondo-tokenized-assets | bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo |
-| 57 | openai-pre-ipo | openai | 4 | 3 | 1471012.00 | republic-tokenized-pre-ipo-assets | 8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3 |
-| 58 | berkshire-hathaway | brk.b | 5 | 1 | 1461477.00 | xstocks-ecosystem | Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x |
-| 59 | eli-lilly | lly | 9 | 3 | 1383521.27 | ondo-tokenized-assets | eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo |
-| 60 | gamestop | gme | 8 | 2 | 1346132.06 | ondo-tokenized-assets | aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo |
-| 61 | exxon-mobil | xom | 6 | 2 | 1265145.00 | ondo-tokenized-assets | qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo |
-| 62 | blackberry | bb | 4 | 1 | 1227262.87 | backpack-securities-ecosystem | BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy |
-| 63 | vertiv | vrt | 6 | 2 | 1172111.00 | ondo-tokenized-assets | MkN2TZSYTFBdMRLf9EVcfhstTwnazH8knd9hpepondo |
-| 64 | coherent | cohr | 6 | 3 | 1140323.00 | ondo-tokenized-assets | BXMkru8ded26p71gJ3AMMwJmwZaYYfQjRo8vbZzondo |
-| 65 | western-digital | wdc | 8 | 3 | 1109416.00 | ondo-tokenized-assets | FLqH2jB2DZPJP5nnVFAakRKaNTcDZtq71Pnpp6Aondo |
-| 66 | shopify | shop | 5 | 2 | 1097274.34 | ondo-tokenized-assets | ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo |
-| 67 | mara-holdings | mara | 5 | 2 | 1030763.00 | ondo-tokenized-assets | ETCJUmuhs5aY62xgEVWCZ5JR8KPdeXUaJz3LuC5ondo |
-| 68 | pdd-holdings | pdd | 5 | 1 | 1007197.00 | ondo-tokenized-assets | PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo |
-| 69 | strategy-pp-variable | strc | 5 | 3 | 980167.00 | ondo-tokenized-assets | y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo |
-| 70 | reddit | rddt | 9 | 3 | 929533.00 | ondo-tokenized-assets | HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo |
-| 71 | qualcomm | qcom | 7 | 2 | 916413.00 | ondo-tokenized-assets | hrmX7MV5hifoaBVjnrdpz698yABxrbBNAcWtWo9ondo |
-| 72 | astera-labs | alab | 6 | 2 | 847898.00 | ondo-tokenized-assets | cskxd6aqyqJMYgLZmFYfYecWkjasRJDEtm1QVxsondo |
-| 73 | dell | dell | 9 | 3 | 826049.69 | ondo-tokenized-assets | cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon |
-| 74 | ishares-semiconductor-etf | soxx | 6 | 2 | 794344.00 | ondo-tokenized-assets | EN5pHc1LccUSojxb7kkyQi7v7iJN5RpDq6qz3DHondo |
-| 75 | corning | glw | 6 | 2 | 790927.00 | ondo-tokenized-assets | YQzNQh2YSFQ6nh91E8Ja71U6JuZDLap5jJCsELGondo |
-| 76 | nokia | nok | 4 | 1 | 779568.00 | ondo-tokenized-assets | amE2ANm5dyG6RTkJHdtzvWcuR8ChBZCEm5Jiqwdondo |
-| 77 | jpmorgan-chase | jpm | 6 | 2 | 668878.12 | ondo-tokenized-assets | E5Gczsavxcomqf6Cw1sGCKLabL1xYD2FzKxVoB4ondo |
-| 78 | credo-technology-group-holding | crdo | 4 | 1 | 667313.00 | ondo-tokenized-assets | d4Rc6KvP3nQT8zC86Z31zM1DJCSfUD6y424cKnZondo |
-| 79 | ast-spacemobile | asts | 7 | 2 | 655723.00 | ondo-tokenized-assets | B6ry9goGNvVbhq7gWHzs3p6emJ1gLaMhu4By9TTondo |
-| 80 | paypal | pypl | 8 | 2 | 624043.00 | ondo-tokenized-assets | hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo |
-| 81 | seagate | stx | 5 | 1 | 554642.00 | ondo-tokenized-assets | EXtprP1wzrNo2bByrU9JyzqEg2hQMSCVJakeHHYondo |
-| 82 | adobe | adbe | 7 | 2 | 536977.00 | ondo-tokenized-assets | 12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo |
-| 83 | arm-holdings-plc | arm | 7 | 2 | 510173.00 | ondo-tokenized-assets | 15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo |
-| 84 | ishares-gold-trust | iau | 4 | 1 | 481359.00 | ondo-tokenized-assets | M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo |
-| 85 | oklo | oklo | 7 | 2 | 438868.00 | ondo-tokenized-assets | m6oDLvJT7rY7M1TxuLWP3pWmAPg2cCWDQR1NKiEondo |
-| 86 | applied-materials | amat | 6 | 2 | 436524.00 | ondo-tokenized-assets | 7eRX747PSbVtGVx3qD5UFdkNM2BfTy86ikUiCMhondo |
-| 87 | super-micro-computer | smci | 7 | 2 | 434540.00 | ondo-tokenized-assets | jLca79XzcewRuBZyaJxVxuKpUHcEix1X4CP1RP9ondo |
-| 88 | ge-vernova | gev | 6 | 2 | 431185.00 | ondo-tokenized-assets | CgZSv89BL58ybWfWobANKEU8nV9jYfFw23G2DZEondo |
-| 89 | salesforce | crm | 9 | 2 | 389920.00 | ondo-tokenized-assets | 7D7ukbcnUNYt7Et5vtsDZhAy28MKu9pkHka1Hp9ondo |
-| 90 | ondas-holdings | onds | 4 | 2 | 374607.00 | ondo-tokenized-assets | 7qy1j4Mechfyr6uAST3djH4vk4kiEYC2cjEytXdondo |
-| 91 | uber | uber | 7 | 2 | 372996.00 | ondo-tokenized-assets | KJNeFW3kk3ycPjXpC6cbuyckjeYHacc2ekhtAi5ondo |
-| 92 | roblox | rblx | 6 | 2 | 372648.98 | backpack-securities-ecosystem | RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE |
-| 93 | d-wave-quantum | qbts | 7 | 1 | 369474.00 | ondo-tokenized-assets | hqJXutLF6f7DxStrWCrnZDfXzbNTZmvi3KheVi6ondo |
-| 94 | robostrategy | bot | 6 | 3 | 368485.00 | backpack-securities-ecosystem | BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T |
-| 95 | mp-materials | mp | 5 | 2 | 358554.00 | ondo-tokenized-assets | XwFm5GiKPVTvPiEbQpdc6vJbFEpsUXRMf6TcSxnondo |
-| 96 | chevron | cvx | 6 | 2 | 353579.00 | ondo-tokenized-assets | 7tgKziACteG26VjV5xKufojKxwTgCFyTwmWUmz5ondo |
-| 97 | snowflake | snow | 6 | 2 | 351554.00 | ondo-tokenized-assets | JmFLCBwoNvcXy6B2VqABg6m784ubkXpaEx3p7S5ondo |
-| 98 | cisco-systems | csco | 8 | 2 | 323914.00 | ondo-tokenized-assets | 7DWcZE1uVc8m2mf9pV8KNov28ET7HsvHkhrhgr9ondo |
-| 99 | walmart | wmt | 7 | 2 | 323641.00 | ondo-tokenized-assets | LZddqAqKqJW9oMZSjTxCUmbmzBRQtv9gMkD9hZ3ondo |
-| 100 | global-x-copper-miners-etf | copx | 4 | 3 | 313815.00 | ondo-tokenized-assets | X7j77hTmjZJbepkXXBcsEapM8qNgdfihkFj6CZ5ondo |
-| 101 | mastercard | ma | 6 | 3 | 311638.00 | ondo-tokenized-assets | EsVHcyRxXFJCLMiuYLWhoDygrNe1BJGpYeZ17X7ondo |
-| 102 | unitedhealth | unh | 5 | 2 | 306620.52 | ondo-tokenized-assets | kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo |
-| 103 | arista-networks | anet | 7 | 2 | 293318.00 | ondo-tokenized-assets | Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo |
-| 104 | novo-nordisk | nvo | 5 | 2 | 289341.00 | ondo-tokenized-assets | GeV7S8vjP8qdYZpdGv2Xi6e7MUMCk8NAAp2z7g5ondo |
-| 105 | rivian-automotive | rivn | 7 | 3 | 284052.00 | ondo-tokenized-assets | AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo |
-| 106 | boeing | ba | 7 | 3 | 269935.00 | ondo-tokenized-assets | 1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo |
-| 107 | lam-research | lrcx | 6 | 2 | 266972.00 | ondo-tokenized-assets | wFJoeEYpKg9oRhyJy6BWTT3J95gmXBLvoeikDQNondo |
-| 108 | ionq | ionq | 8 | 2 | 260406.55 | ondo-tokenized-assets | DDZQijTbaSd3Kas1r1bgCnHPayk8vTP8SfZWp5Tondo |
-| 109 | vistra | vst | 7 | 2 | 226176.00 | ondo-tokenized-assets | h6MW8GFpfzxFa1JNn6hZNnBF3t4fj9SHAXKy6LXondo |
-| 110 | coca-cola | ko | 6 | 2 | 217922.48 | ondo-tokenized-assets | e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo |
-| 111 | cloudflare | net | 4 | 2 | 200736.74 | ondo-tokenized-assets | ZtAY65FCh3YB9H1wkbjRxxY5nXt9VfuTTz3Mzbuondo |
-| 112 | quantum-computing | qubt | 7 | 3 | 197544.92 | backpack-securities-ecosystem | QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw |
-| 113 | nike | nke | 7 | 3 | 177876.00 | ondo-tokenized-assets | g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo |
-| 114 | intuitive-machines | lunr | 4 | 1 | 158699.31 | ondo-tokenized-assets | DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo |
-| 115 | disney | dis | 7 | 2 | 157317.00 | ondo-tokenized-assets | mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo |
-| 116 | freeport-mcmoran | fcx | 4 | 2 | 157207.00 | ondo-tokenized-assets | CY8ttw5rYCT6fFBJwqXofefqa7Ji9E8zfLmhRLmondo |
-| 117 | blackrock-inc | blk | 4 | 2 | 156211.00 | ondo-tokenized-assets | 5H1VpMzRuoNtRbPTRCz35ETtEUtnkt8hJuQb9v7ondo |
-| 118 | bank-of-america | bac | 6 | 2 | 154559.00 | ondo-tokenized-assets | Wk8gC6iTNp8dqd4ghkJ3h1giiUnyhykwHh7tYWjondo |
-| 119 | equinix | eqix | 4 | 2 | 154314.00 | ondo-tokenized-assets | aheEdmuryJU8ymy8LjYheZH5i2BW1UMsfuWQKD2ondo |
-| 120 | caterpillar | cat | 5 | 2 | 153281.00 | ondo-tokenized-assets | AErxJJxGbc9cZzZoZepN62BNfg5RXns8tmEc3Zpondo |
-| 121 | airbnb | abnb | 5 | 2 | 151486.00 | ondo-tokenized-assets | 128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo |
-| 122 | intuitive-surgical | isrg | 4 | 2 | 151191.00 | ondo-tokenized-assets | 1MGRpPrkhEsCm2GCWD3rsvEU77xTTLAzfKXeFgFondo |
-| 123 | aehr-test-systems | aehr | 4 | 1 | 149214.00 | ondo-tokenized-assets | ZWUSgDGQTQPGJyipzgJKcPhxgZzSBi4q6dqQbgCondo |
-| 124 | planet-labs | pl | 4 | 1 | 149201.00 | ondo-tokenized-assets | aq2zXUHqx7Zk6HSJH2GYsNajQJZj9f3dV7gAzfuondo |
-| 125 | chipotle | cmg | 6 | 2 | 148868.00 | ondo-tokenized-assets | 5owVsVFSHACQuippFYdLp3qWRobp2EGcwxMmsr6ondo |
-| 126 | american-airlines-group | aal | 4 | 1 | 148603.00 | ondo-tokenized-assets | 9wYZetvT8J2ptfsRca5gzLBGvcUug38mp9yT3xaondo |
-| 127 | analog-devices | adi | 4 | 2 | 148511.00 | ondo-tokenized-assets | LmTMwmZLNZszn3qpjmnbhfP12U4qWDivaEBwSBSondo |
-| 128 | amgen | amgn | 4 | 2 | 147433.00 | ondo-tokenized-assets | SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo |
-| 129 | global-x-uranium-etf | ura | 6 | 3 | 147428.00 | ondo-tokenized-assets | EvzskrQ3vUUkiMGG1DzfSDyG6H2WCMy3v9G8fzzondo |
-| 130 | palo-alto-networks | panw | 5 | 2 | 147010.00 | ondo-tokenized-assets | M7hVQomhw4Q2D2op3HvBrZjHu9SryjNvD5haEZ1ondo |
-| 131 | constellation-energy | ceg | 5 | 2 | 146692.00 | ondo-tokenized-assets | 7NWHifsBnn9DimUeNnsHdEXkTZhXmJTiXxcCngBondo |
-| 132 | american-express | axp | 4 | 2 | 146520.00 | ondo-tokenized-assets | 1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo |
-| 133 | ciena | cien | 5 | 2 | 145389.00 | ondo-tokenized-assets | cY3kDrNWP6DUZcWSQmA6Y4Nf7q5qS5kZ8zF9iLnondo |
-| 134 | intuit | intu | 5 | 2 | 145307.00 | ondo-tokenized-assets | CozoH5HBTyyeYSQxHcWpGzd4Sq5XBaKzBzvTtN3ondo |
-| 135 | riot-platforms | riot | 6 | 2 | 144694.00 | ondo-tokenized-assets | i6f3DvZBuLpnGSqS8x6WPeStJ7jNe5KewD6afD5ondo |
-| 136 | applied-digital | apld | 7 | 2 | 144083.00 | ondo-tokenized-assets | B6WqvLGXdGqpw7qgxeb5EGiRZEYo2apWpQybjYuondo |
-| 137 | general-electric | ge | 5 | 2 | 143942.00 | ondo-tokenized-assets | aTBfDuLRqYHBiG82bHA7DzwjSDTFre2dRtGH3S5ondo |
-| 138 | soundhound-ai | soun | 5 | 1 | 143869.00 | ondo-tokenized-assets | vE2qArmjto6VfeMngyGAnzp2ipLYeXsxiARDnnXondo |
-| 139 | amkor-technology | amkr | 5 | 2 | 143729.00 | ondo-tokenized-assets | nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo |
-| 140 | texas-instruments | txn | 4 | 2 | 143605.00 | ondo-tokenized-assets | 81xLFvCzFaUM3KDxSHC75pXu3RPCeSeCbmGBY8aondo |
-| 141 | teradyne | ter | 4 | 2 | 143022.00 | ondo-tokenized-assets | ahvtJqt6pkzjnYTMaCKrvjPQszSKyWraiXKvuWKondo |
-| 142 | rigetti-computing | rgti | 6 | 1 | 141833.00 | ondo-tokenized-assets | dwEPNKQab3iwRmjGvZPXhAmws1W5NsQGwuXwi8oondo |
-| 143 | sofi-technologies | sofi | 6 | 2 | 140719.00 | ondo-tokenized-assets | mqL8yXQpeSvc7NgrAtLLPtRvUiWyLoG5RWLv16iondo |
-| 144 | sharplink-gaming-inc | sbet | 4 | 2 | 140667.00 | ondo-tokenized-assets | iLDu2jjp2i3Uqc2Vm7K7GLiUj3hR4Un49MtD7c4ondo |
-| 145 | servicenow | now | 7 | 2 | 140495.00 | ondo-tokenized-assets | G7pTVoSECz5RQWubEnTP7AC83KHUsSyoiqYR1R2ondo |
-| 146 | coupang | cpng | 5 | 2 | 139295.00 | ondo-tokenized-assets | NKyzy31w2J7odLb2CW3Ft4fpKXkW3LBt1pvpkVLondo |
-| 147 | redwire | rdw | 4 | 1 | 139149.00 | ondo-tokenized-assets | E6KSaqjvqe2HiUpbEweRxLK4RimQddigm95H9Jaondo |
-| 148 | nuscale-power | smr | 5 | 2 | 138089.00 | ondo-tokenized-assets | bGy2covWNf5qyzoNdV1pWXuLmFi6Dq927o7JXzWondo |
-| 149 | procter-gamble | pg | 5 | 2 | 136039.22 | ondo-tokenized-assets | GZ8v4NdSG7CTRZqHMgNsTPRULeVi8CpdWd9wZY8ondo |
-| 150 | starbucks | sbux | 4 | 2 | 122771.00 | ondo-tokenized-assets | iPFqjcZQTNMNXA4kbShbMhfAVD8yr8Uq9UtXMV6ondo |
-| 151 | pfizer | pfe | 8 | 3 | 109973.00 | xstocks-ecosystem | XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw |
-| 152 | lockheed | lmt | 6 | 3 | 90380.00 | ondo-tokenized-assets | EoReHwUnGGekbXFHLj5rbCVKiwWqu32GrETMfw4ondo |
-| 153 | terawulf | wulf | 8 | 3 | 27350.00 | backpack-securities-ecosystem | WULFeyfrj1VJKD9HhRTcW8R4g5HefUA11HDEdBv2WxD |
-| 154 | vanguard-total-stock-market-etf | vti | 4 | 2 | 17322.83 | xstocks-ecosystem | XsssYEQjzxBCFgvYFFNuhJFBeHNdLWYeUSP8F45cDr9 |
-| 155 | home-depot | hd | 4 | 2 | 15389.89 | xstocks-ecosystem | XszjVtyhowGjSC5odCqBpW1CtXXwXjYokymrk7fGKD3 |
-| 156 | pepsico | pep | 5 | 2 | 14808.79 | xstocks-ecosystem | Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF |
-| 157 | snap | snap | 6 | 2 | 11827.82 | backpack-securities-ecosystem | SNAPcESrvnH8yUdgeMF6xm1hym9b6hW6s8YeqeHdZFz |
+| 1 | gold | xau | 15 | 5 | 645302809.00 | paxos-ecosystem | 5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW |
+| 2 | nvidia | nvda | 13 | 4 | 216429131.78 | xstocks-ecosystem | Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh |
+| 3 | direxion-daily-semi-bull-3x-etf | soxl | 7 | 3 | 107402029.00 | ondo-tokenized-assets | isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo |
+| 4 | anthropic | ant | 8 | 2 | 97684050.00 | xstocks-ecosystem | XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL |
+| 5 | spacex | spcx | 13 | 4 | 80528348.95 | backpack-securities-ecosystem | SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb |
+| 6 | microstrategy | mstr | 11 | 3 | 61571074.91 | xstocks-ecosystem | XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ |
+| 7 | direxion-daily-semi-bear-3x-etf | soxs | 6 | 3 | 53750131.00 | ondo-tokenized-assets | ivnSAcjCqEtWYTKFbqYe8YoqRZqCBfT4BGP5G1nondo |
+| 8 | sandisk | sndk | 9 | 3 | 53698150.30 | backpack-securities-ecosystem | SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH |
+| 9 | alphabet-class-a | googl | 12 | 4 | 48657323.78 | ondo-tokenized-assets | bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo |
+| 10 | circle-internet-group | crcl | 11 | 4 | 45838112.26 | xstocks-ecosystem | XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1 |
+| 11 | micron-technology | mu | 10 | 2 | 45612283.91 | backpack-securities-ecosystem | MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1 |
+| 12 | spdr-s-p-500-etf-trust | spy | 9 | 3 | 39272539.05 | xstocks-ecosystem | XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W |
+| 13 | invesco-qqq-etf | qqq | 9 | 2 | 39181715.11 | ondo-tokenized-assets | HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo |
+| 14 | tesla | tsla | 12 | 4 | 31534252.09 | xstocks-ecosystem | XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB |
+| 15 | coinbase | coin | 10 | 3 | 27731617.25 | xstocks-ecosystem | Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu |
+| 16 | amazon | amzn | 12 | 4 | 20971430.78 | xstocks-ecosystem | Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg |
+| 17 | meta-platforms | meta | 12 | 4 | 19879243.02 | xstocks-ecosystem | Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu |
+| 18 | sk-hynix | skhy | 9 | 2 | 18263653.80 | backpack-securities-ecosystem | SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3 |
+| 19 | proshares-ultrapro-qqq | tqqq | 6 | 2 | 16979533.00 | ondo-tokenized-assets | 14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo |
+| 20 | apple | aapl | 12 | 4 | 16548020.13 | xstocks-ecosystem | XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp |
+| 21 | robinhood-markets | hood | 9 | 3 | 14797809.13 | xstocks-ecosystem | XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg |
+| 22 | intel | intc | 10 | 3 | 13391026.96 | ondo-tokenized-assets | cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo |
+| 23 | nebius-group | nbis | 7 | 3 | 12924888.00 | ondo-tokenized-assets | DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo |
+| 24 | amd | amd | 10 | 3 | 10009567.95 | ondo-tokenized-assets | 14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo |
+| 25 | microsoft | msft | 11 | 3 | 7777700.60 | ondo-tokenized-assets | FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo |
+| 26 | bitmine-immersion-technologies | bmnr | 7 | 1 | 6747476.00 | ondo-tokenized-assets | MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo |
+| 27 | oracle | orcl | 8 | 2 | 6450188.00 | ondo-tokenized-assets | GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo |
+| 28 | spdr-gold-shares | gld | 6 | 2 | 5800998.00 | xstocks-ecosystem | Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re |
+| 29 | take-two-interactive-software | ttwo | 7 | 3 | 5133273.60 | backpack-securities-ecosystem | TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo |
+| 30 | ishares-msci-south-korea-etf | ewy | 6 | 2 | 4989695.00 | ondo-tokenized-assets | C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo |
+| 31 | broadcom | avgo | 10 | 3 | 4548919.00 | ondo-tokenized-assets | 1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo |
+| 32 | roundhill-memory-etf | dram | 7 | 3 | 4460435.78 | backpack-securities-ecosystem | DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw |
+| 33 | palantir-technologies | pltr | 11 | 4 | 4300659.48 | ondo-tokenized-assets | HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo |
+| 34 | axt | axti | 6 | 2 | 3464033.00 | ondo-tokenized-assets | Z1K14ngynqmrmfRSC2dRZGs1ghmnDKiiahjaM2condo |
+| 35 | netflix | nflx | 8 | 3 | 3275388.00 | ondo-tokenized-assets | g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo |
+| 36 | hims-hers-health | hims | 9 | 3 | 2914423.00 | ondo-tokenized-assets | bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo |
+| 37 | lumentum | lite | 7 | 2 | 2798915.00 | ondo-tokenized-assets | YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo |
+| 38 | alibaba | baba | 7 | 2 | 2655399.11 | ondo-tokenized-assets | 1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo |
+| 39 | cerebras-systems | cbrs | 6 | 2 | 2620412.00 | ondo-tokenized-assets | c7KEKjzaTQYpTrHM2db8yq3bikPpcXrHgBV8Qcgondo |
+| 40 | mcdonald-s | mcd | 7 | 2 | 2613032.00 | xstocks-ecosystem | XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2 |
+| 41 | iren | iren | 6 | 2 | 2302038.00 | ondo-tokenized-assets | 13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo |
+| 42 | marvell-technology | mrvl | 9 | 3 | 2272558.00 | ondo-tokenized-assets | FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo |
+| 43 | ishares-silver-trust | slv | 6 | 2 | 2146740.00 | ondo-tokenized-assets | iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo |
+| 44 | applied-optoelectronics | aaoi | 7 | 2 | 2117514.00 | ondo-tokenized-assets | YuFZvc8JCN3a6BUAqwnbY4AnhuVEXD4V7QnBTmwondo |
+| 45 | asml-holding-nv | asml | 7 | 2 | 2025815.00 | ondo-tokenized-assets | 1eLZPRsn8bAKmoxsqDMH9Q2m2k7GMNp6RLSQGm8ondo |
+| 46 | trump-media-technology-group | djt | 7 | 2 | 1957960.00 | backpack-securities-ecosystem | DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF |
+| 47 | taiwan-semiconductor-manufacturing | tsm | 7 | 2 | 1912693.76 | ondo-tokenized-assets | keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo |
+| 48 | moderna | mrna | 9 | 3 | 1680294.29 | ondo-tokenized-assets | 14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo |
+| 49 | berkshire-hathaway | brk.b | 5 | 1 | 1603747.07 | xstocks-ecosystem | Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x |
+| 50 | united-states-oil-fund | uso | 6 | 2 | 1533578.00 | ondo-tokenized-assets | rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo |
+| 51 | amc-entertainment | amc | 7 | 2 | 1469307.59 | backpack-securities-ecosystem | AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc |
+| 52 | usa-rare-earth | usar | 5 | 2 | 1401476.00 | ondo-tokenized-assets | aA1dRckexLmQyppFoWmjKDFjrNFUsZeGzZ7L5xpondo |
+| 53 | coreweave | crwv | 7 | 2 | 1341969.00 | ondo-tokenized-assets | BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo |
+| 54 | bloom-energy | be | 7 | 2 | 1337236.00 | ondo-tokenized-assets | bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo |
+| 55 | openai-pre-ipo | openai | 4 | 3 | 1276609.00 | republic-tokenized-pre-ipo-assets | 8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3 |
+| 56 | exxon-mobil | xom | 6 | 2 | 1249066.00 | ondo-tokenized-assets | qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo |
+| 57 | blackberry | bb | 4 | 1 | 1211008.21 | backpack-securities-ecosystem | BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy |
+| 58 | vertiv | vrt | 6 | 2 | 1154300.00 | ondo-tokenized-assets | MkN2TZSYTFBdMRLf9EVcfhstTwnazH8knd9hpepondo |
+| 59 | shopify | shop | 5 | 2 | 1093586.71 | ondo-tokenized-assets | ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo |
+| 60 | western-digital | wdc | 8 | 3 | 1091065.00 | ondo-tokenized-assets | FLqH2jB2DZPJP5nnVFAakRKaNTcDZtq71Pnpp6Aondo |
+| 61 | strategy-pp-variable | strc | 5 | 3 | 1088531.00 | ondo-tokenized-assets | y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo |
+| 62 | ibm | ibm | 8 | 3 | 1035089.00 | ondo-tokenized-assets | C8bZkgSxXkyT1RgxByp2teJ24hgimPLoyEYoNa9ondo |
+| 63 | eli-lilly | lly | 9 | 3 | 933607.24 | ondo-tokenized-assets | eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo |
+| 64 | costco | cost | 7 | 3 | 893495.00 | ondo-tokenized-assets | 6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo |
+| 65 | coherent | cohr | 6 | 3 | 887609.00 | ondo-tokenized-assets | BXMkru8ded26p71gJ3AMMwJmwZaYYfQjRo8vbZzondo |
+| 66 | mara-holdings | mara | 5 | 2 | 884281.00 | ondo-tokenized-assets | ETCJUmuhs5aY62xgEVWCZ5JR8KPdeXUaJz3LuC5ondo |
+| 67 | gamestop | gme | 8 | 2 | 851659.00 | ondo-tokenized-assets | aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo |
+| 68 | qualcomm | qcom | 7 | 2 | 691736.00 | ondo-tokenized-assets | hrmX7MV5hifoaBVjnrdpz698yABxrbBNAcWtWo9ondo |
+| 69 | corning | glw | 6 | 2 | 660819.00 | ondo-tokenized-assets | YQzNQh2YSFQ6nh91E8Ja71U6JuZDLap5jJCsELGondo |
+| 70 | dell | dell | 9 | 3 | 652619.50 | ondo-tokenized-assets | cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon |
+| 71 | pdd-holdings | pdd | 5 | 1 | 643244.53 | ondo-tokenized-assets | PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo |
+| 72 | reddit | rddt | 9 | 3 | 621675.00 | ondo-tokenized-assets | HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo |
+| 73 | nokia | nok | 4 | 1 | 619741.00 | ondo-tokenized-assets | amE2ANm5dyG6RTkJHdtzvWcuR8ChBZCEm5Jiqwdondo |
+| 74 | astera-labs | alab | 6 | 2 | 596196.00 | ondo-tokenized-assets | cskxd6aqyqJMYgLZmFYfYecWkjasRJDEtm1QVxsondo |
+| 75 | ast-spacemobile | asts | 7 | 2 | 565525.00 | ondo-tokenized-assets | B6ry9goGNvVbhq7gWHzs3p6emJ1gLaMhu4By9TTondo |
+| 76 | credo-technology-group-holding | crdo | 4 | 1 | 542957.00 | ondo-tokenized-assets | d4Rc6KvP3nQT8zC86Z31zM1DJCSfUD6y424cKnZondo |
+| 77 | oklo | oklo | 7 | 2 | 494108.00 | ondo-tokenized-assets | m6oDLvJT7rY7M1TxuLWP3pWmAPg2cCWDQR1NKiEondo |
+| 78 | arm-holdings-plc | arm | 7 | 2 | 479822.00 | ondo-tokenized-assets | 15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo |
+| 79 | jpmorgan-chase | jpm | 6 | 2 | 470365.72 | ondo-tokenized-assets | E5Gczsavxcomqf6Cw1sGCKLabL1xYD2FzKxVoB4ondo |
+| 80 | paypal | pypl | 8 | 2 | 466614.00 | ondo-tokenized-assets | hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo |
+| 81 | seagate | stx | 5 | 1 | 452908.00 | ondo-tokenized-assets | EXtprP1wzrNo2bByrU9JyzqEg2hQMSCVJakeHHYondo |
+| 82 | adobe | adbe | 7 | 2 | 450534.00 | ondo-tokenized-assets | 12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo |
+| 83 | chevron | cvx | 6 | 2 | 435697.00 | ondo-tokenized-assets | 7tgKziACteG26VjV5xKufojKxwTgCFyTwmWUmz5ondo |
+| 84 | ishares-gold-trust | iau | 4 | 1 | 405740.00 | ondo-tokenized-assets | M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo |
+| 85 | super-micro-computer | smci | 7 | 2 | 389579.00 | ondo-tokenized-assets | jLca79XzcewRuBZyaJxVxuKpUHcEix1X4CP1RP9ondo |
+| 86 | applied-materials | amat | 6 | 2 | 377275.00 | ondo-tokenized-assets | 7eRX747PSbVtGVx3qD5UFdkNM2BfTy86ikUiCMhondo |
+| 87 | quantum-computing | qubt | 7 | 3 | 369044.78 | backpack-securities-ecosystem | QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw |
+| 88 | roblox | rblx | 6 | 2 | 346916.00 | backpack-securities-ecosystem | RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE |
+| 89 | salesforce | crm | 9 | 2 | 333937.00 | ondo-tokenized-assets | 7D7ukbcnUNYt7Et5vtsDZhAy28MKu9pkHka1Hp9ondo |
+| 90 | cisco-systems | csco | 8 | 2 | 333405.00 | ondo-tokenized-assets | 7DWcZE1uVc8m2mf9pV8KNov28ET7HsvHkhrhgr9ondo |
+| 91 | ge-vernova | gev | 6 | 2 | 327268.00 | ondo-tokenized-assets | CgZSv89BL58ybWfWobANKEU8nV9jYfFw23G2DZEondo |
+| 92 | ondas-holdings | onds | 4 | 2 | 293564.00 | ondo-tokenized-assets | 7qy1j4Mechfyr6uAST3djH4vk4kiEYC2cjEytXdondo |
+| 93 | d-wave-quantum | qbts | 7 | 1 | 289175.00 | ondo-tokenized-assets | hqJXutLF6f7DxStrWCrnZDfXzbNTZmvi3KheVi6ondo |
+| 94 | uber | uber | 7 | 2 | 282732.00 | ondo-tokenized-assets | KJNeFW3kk3ycPjXpC6cbuyckjeYHacc2ekhtAi5ondo |
+| 95 | walmart | wmt | 7 | 2 | 261100.00 | ondo-tokenized-assets | LZddqAqKqJW9oMZSjTxCUmbmzBRQtv9gMkD9hZ3ondo |
+| 96 | global-x-copper-miners-etf | copx | 4 | 3 | 246692.00 | ondo-tokenized-assets | X7j77hTmjZJbepkXXBcsEapM8qNgdfihkFj6CZ5ondo |
+| 97 | snowflake | snow | 6 | 2 | 244964.00 | ondo-tokenized-assets | JmFLCBwoNvcXy6B2VqABg6m784ubkXpaEx3p7S5ondo |
+| 98 | arista-networks | anet | 7 | 2 | 244560.00 | ondo-tokenized-assets | Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo |
+| 99 | robostrategy | bot | 6 | 3 | 244447.00 | backpack-securities-ecosystem | BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T |
+| 100 | mastercard | ma | 6 | 3 | 241305.00 | ondo-tokenized-assets | EsVHcyRxXFJCLMiuYLWhoDygrNe1BJGpYeZ17X7ondo |
+| 101 | rivian-automotive | rivn | 7 | 3 | 237193.00 | ondo-tokenized-assets | AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo |
+| 102 | novo-nordisk | nvo | 5 | 2 | 235562.00 | ondo-tokenized-assets | GeV7S8vjP8qdYZpdGv2Xi6e7MUMCk8NAAp2z7g5ondo |
+| 103 | lam-research | lrcx | 6 | 2 | 227826.00 | ondo-tokenized-assets | wFJoeEYpKg9oRhyJy6BWTT3J95gmXBLvoeikDQNondo |
+| 104 | boeing | ba | 7 | 3 | 223840.00 | ondo-tokenized-assets | 1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo |
+| 105 | vistra | vst | 7 | 2 | 215911.00 | ondo-tokenized-assets | h6MW8GFpfzxFa1JNn6hZNnBF3t4fj9SHAXKy6LXondo |
+| 106 | coca-cola | ko | 6 | 2 | 201848.80 | ondo-tokenized-assets | e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo |
+| 107 | nike | nke | 7 | 3 | 174089.00 | ondo-tokenized-assets | g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo |
+| 108 | bank-of-america | bac | 6 | 2 | 161314.00 | ondo-tokenized-assets | Wk8gC6iTNp8dqd4ghkJ3h1giiUnyhykwHh7tYWjondo |
+| 109 | freeport-mcmoran | fcx | 4 | 2 | 160867.00 | ondo-tokenized-assets | CY8ttw5rYCT6fFBJwqXofefqa7Ji9E8zfLmhRLmondo |
+| 110 | disney | dis | 7 | 2 | 158655.00 | ondo-tokenized-assets | mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo |
+| 111 | blackrock-inc | blk | 4 | 2 | 158342.00 | ondo-tokenized-assets | 5H1VpMzRuoNtRbPTRCz35ETtEUtnkt8hJuQb9v7ondo |
+| 112 | teradyne | ter | 4 | 2 | 155883.00 | ondo-tokenized-assets | ahvtJqt6pkzjnYTMaCKrvjPQszSKyWraiXKvuWKondo |
+| 113 | caterpillar | cat | 5 | 2 | 155328.00 | ondo-tokenized-assets | AErxJJxGbc9cZzZoZepN62BNfg5RXns8tmEc3Zpondo |
+| 114 | cloudflare | net | 4 | 2 | 154616.00 | ondo-tokenized-assets | ZtAY65FCh3YB9H1wkbjRxxY5nXt9VfuTTz3Mzbuondo |
+| 115 | equinix | eqix | 4 | 2 | 154067.00 | ondo-tokenized-assets | aheEdmuryJU8ymy8LjYheZH5i2BW1UMsfuWQKD2ondo |
+| 116 | intuitive-surgical | isrg | 4 | 2 | 153373.00 | ondo-tokenized-assets | 1MGRpPrkhEsCm2GCWD3rsvEU77xTTLAzfKXeFgFondo |
+| 117 | airbnb | abnb | 5 | 2 | 151762.00 | ondo-tokenized-assets | 128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo |
+| 118 | american-airlines-group | aal | 4 | 1 | 151402.00 | ondo-tokenized-assets | 9wYZetvT8J2ptfsRca5gzLBGvcUug38mp9yT3xaondo |
+| 119 | planet-labs | pl | 4 | 1 | 151266.00 | ondo-tokenized-assets | aq2zXUHqx7Zk6HSJH2GYsNajQJZj9f3dV7gAzfuondo |
+| 120 | analog-devices | adi | 4 | 2 | 150095.00 | ondo-tokenized-assets | LmTMwmZLNZszn3qpjmnbhfP12U4qWDivaEBwSBSondo |
+| 121 | riot-platforms | riot | 6 | 2 | 149951.00 | ondo-tokenized-assets | i6f3DvZBuLpnGSqS8x6WPeStJ7jNe5KewD6afD5ondo |
+| 122 | ciena | cien | 5 | 2 | 149629.00 | ondo-tokenized-assets | cY3kDrNWP6DUZcWSQmA6Y4Nf7q5qS5kZ8zF9iLnondo |
+| 123 | global-x-uranium-etf | ura | 6 | 3 | 149546.00 | ondo-tokenized-assets | EvzskrQ3vUUkiMGG1DzfSDyG6H2WCMy3v9G8fzzondo |
+| 124 | palo-alto-networks | panw | 5 | 2 | 149126.00 | ondo-tokenized-assets | M7hVQomhw4Q2D2op3HvBrZjHu9SryjNvD5haEZ1ondo |
+| 125 | ionq | ionq | 8 | 2 | 148974.00 | ondo-tokenized-assets | DDZQijTbaSd3Kas1r1bgCnHPayk8vTP8SfZWp5Tondo |
+| 126 | intuit | intu | 5 | 2 | 148107.00 | ondo-tokenized-assets | CozoH5HBTyyeYSQxHcWpGzd4Sq5XBaKzBzvTtN3ondo |
+| 127 | american-express | axp | 4 | 2 | 147749.00 | ondo-tokenized-assets | 1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo |
+| 128 | soundhound-ai | soun | 5 | 1 | 147491.00 | ondo-tokenized-assets | vE2qArmjto6VfeMngyGAnzp2ipLYeXsxiARDnnXondo |
+| 129 | constellation-energy | ceg | 5 | 2 | 147403.00 | ondo-tokenized-assets | 7NWHifsBnn9DimUeNnsHdEXkTZhXmJTiXxcCngBondo |
+| 130 | amgen | amgn | 4 | 2 | 147164.00 | ondo-tokenized-assets | SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo |
+| 131 | intuitive-machines | lunr | 4 | 1 | 146858.00 | ondo-tokenized-assets | DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo |
+| 132 | amkor-technology | amkr | 5 | 2 | 146567.00 | ondo-tokenized-assets | nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo |
+| 133 | aehr-test-systems | aehr | 4 | 1 | 146527.00 | ondo-tokenized-assets | ZWUSgDGQTQPGJyipzgJKcPhxgZzSBi4q6dqQbgCondo |
+| 134 | chipotle | cmg | 6 | 2 | 146238.00 | ondo-tokenized-assets | 5owVsVFSHACQuippFYdLp3qWRobp2EGcwxMmsr6ondo |
+| 135 | applied-digital | apld | 7 | 2 | 146001.00 | ondo-tokenized-assets | B6WqvLGXdGqpw7qgxeb5EGiRZEYo2apWpQybjYuondo |
+| 136 | general-electric | ge | 5 | 2 | 145089.00 | ondo-tokenized-assets | aTBfDuLRqYHBiG82bHA7DzwjSDTFre2dRtGH3S5ondo |
+| 137 | servicenow | now | 7 | 2 | 143998.00 | ondo-tokenized-assets | G7pTVoSECz5RQWubEnTP7AC83KHUsSyoiqYR1R2ondo |
+| 138 | texas-instruments | txn | 4 | 2 | 143545.00 | ondo-tokenized-assets | 81xLFvCzFaUM3KDxSHC75pXu3RPCeSeCbmGBY8aondo |
+| 139 | sharplink-gaming-inc | sbet | 4 | 2 | 143188.00 | ondo-tokenized-assets | iLDu2jjp2i3Uqc2Vm7K7GLiUj3hR4Un49MtD7c4ondo |
+| 140 | sofi-technologies | sofi | 6 | 2 | 142137.00 | ondo-tokenized-assets | mqL8yXQpeSvc7NgrAtLLPtRvUiWyLoG5RWLv16iondo |
+| 141 | nuscale-power | smr | 5 | 2 | 141995.00 | ondo-tokenized-assets | bGy2covWNf5qyzoNdV1pWXuLmFi6Dq927o7JXzWondo |
+| 142 | coupang | cpng | 5 | 2 | 141341.00 | ondo-tokenized-assets | NKyzy31w2J7odLb2CW3Ft4fpKXkW3LBt1pvpkVLondo |
+| 143 | rigetti-computing | rgti | 6 | 1 | 140836.00 | ondo-tokenized-assets | dwEPNKQab3iwRmjGvZPXhAmws1W5NsQGwuXwi8oondo |
+| 144 | redwire | rdw | 4 | 1 | 140629.00 | ondo-tokenized-assets | E6KSaqjvqe2HiUpbEweRxLK4RimQddigm95H9Jaondo |
+| 145 | mp-materials | mp | 5 | 2 | 136485.00 | ondo-tokenized-assets | XwFm5GiKPVTvPiEbQpdc6vJbFEpsUXRMf6TcSxnondo |
+| 146 | starbucks | sbux | 4 | 2 | 121074.00 | ondo-tokenized-assets | iPFqjcZQTNMNXA4kbShbMhfAVD8yr8Uq9UtXMV6ondo |
+| 147 | unitedhealth | unh | 5 | 2 | 99830.00 | ondo-tokenized-assets | kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo |
+| 148 | pepsico | pep | 5 | 2 | 84334.00 | ondo-tokenized-assets | gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo |
+| 149 | pfizer | pfe | 8 | 3 | 68618.00 | xstocks-ecosystem | XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw |
+| 150 | vanguard-total-stock-market-etf | vti | 4 | 2 | 14820.02 | xstocks-ecosystem | XsssYEQjzxBCFgvYFFNuhJFBeHNdLWYeUSP8F45cDr9 |
+| 151 | abbott | abt | 5 | 2 | 14166.79 | xstocks-ecosystem | XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7 |
+| 152 | procter-gamble | pg | 5 | 2 | 11148.67 | xstocks-ecosystem | XsYdjDjNUygZ7yGKfQaB6TxLh2gC6RRjzLtLAGJrhzV |
 
 ### gold (Gold)
 
@@ -185,11 +180,11 @@ Target: paxos-ecosystem · cohort of 15 issuers, 5 Solana-deployed.
 | matrixdock-ecosystem | matrixdock-gold | 5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB | 0.00 | no |
 | midas-labs-ecosystem | goldzip-gold | - | 0.00 | no |
 | mks-pamp-ecosystem | gold-token-sa-dgld-tokenized-gold | dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz | 0.00 | no |
-| paxos-ecosystem | pax-gold | 5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW | 330973548.00 | yes |
+| paxos-ecosystem | pax-gold | 5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW | 331432510.00 | yes |
 | pleasing-ecosystem | pleasing-gold | - | 0.00 | no |
 | strato-ecosystem | strato-goldst-tokenized-gold | - | 0.00 | no |
 | streamex-ecosystem | streamex-gldy | - | 0.00 | no |
-| tether-ecosystem | tether-gold | - | 321397952.00 | yes |
+| tether-ecosystem | tether-gold | - | 313870299.00 | yes |
 | token-teknoloji-a-s-ecosystem | gram-gold | - | 0.00 | no |
 | unitas-ecosystem | unitas-gold | - | 0.00 | no |
 | vnx-commodities-ag-ecosystem | vnx-gold | 9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R | 0.00 | no |
@@ -201,18 +196,18 @@ Target: xstocks-ecosystem · cohort of 13 issuers, 4 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | nvidia-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | nvidia-backpack-securities | NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv | 2274829.93 | yes |
-| bstocks-ecosystem | nvidia-bstocks | - | 102086961.00 | yes |
-| coinbase-ecosystem | nvidia-coinbase-tokenized-stock | - | 39532670.50 | yes |
+| backpack-securities-ecosystem | nvidia-backpack-securities | NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv | 2251163.46 | yes |
+| bstocks-ecosystem | nvidia-bstocks | - | 105170077.00 | yes |
+| coinbase-ecosystem | nvidia-coinbase-tokenized-stock | - | 38353646.51 | yes |
 | dinari-ecosystem | nvidia-dinari-tokenized-stock | - | 0.00 | no |
-| eqx-ecosystem | nvidia-eqx-tokenized-stock | - | 30344.52 | yes |
-| ondo-tokenized-assets | nvidia-ondo-tokenized-stock | gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo | 3185684.00 | yes |
-| reality-ecosystem | nvidia-rstock-2 | - | 12190328.00 | yes |
-| robinhood-chain-stocks-ecosystem | nvidia-robinhood-tokenized-stock | - | 41754545.00 | yes |
+| eqx-ecosystem | nvidia-eqx-tokenized-stock | - | 12709.25 | yes |
+| ondo-tokenized-assets | nvidia-ondo-tokenized-stock | gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo | 2933440.00 | yes |
+| reality-ecosystem | nvidia-rstock-2 | - | 10621587.00 | yes |
+| robinhood-chain-stocks-ecosystem | nvidia-robinhood-tokenized-stock | - | 37640113.00 | yes |
 | securitize-ecosystem | nvdia-securitize-tokenized-stock | 6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3 | 0.00 | no |
 | st0x-ecosystem | nvidia-st0x-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | nvidia-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | nvidia-xstock | Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh | 19838885.00 | yes |
+| xstocks-ecosystem | nvidia-xstock | Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh | 19446395.56 | yes |
 
 ### direxion-daily-semi-bull-3x-etf (Direxion Daily Semi Bull 3X ETF)
 
@@ -222,10 +217,10 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | direxion-daily-semiconductor-bull-3x-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | direxion-daily-semiconductor-bull-3x-etf-backpack-securities | SoXLRsBe4uEwGPqqXsyaWJe8ecTpf5YMYtFgxwRU88n | 0.00 | no |
-| bstocks-ecosystem | semicon-bull-3x-etf-bstocks-tokenized-stock | - | 100319322.00 | yes |
+| bstocks-ecosystem | semicon-bull-3x-etf-bstocks-tokenized-stock | - | 96367634.00 | yes |
 | dinari-ecosystem | direxion-daily-semiconductor-bull-3x-etf-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | direxion-daily-semi-bull-3x-etf-ondo-tokenized | isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo | 258472.00 | yes |
-| reality-ecosystem | direxion-daily-semiconductor-bull-3x-shares-etf-rstock | - | 16094861.00 | yes |
+| ondo-tokenized-assets | direxion-daily-semi-bull-3x-etf-ondo-tokenized | isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo | 263840.00 | yes |
+| reality-ecosystem | direxion-daily-semiconductor-bull-3x-shares-etf-rstock | - | 10770555.00 | yes |
 | xstocks-ecosystem | direxion-semiconductor-bull-3x-xstock | XsdZDkoMdUb6iKDAKKappuM7C1Q2HmTqC8jNujbfmCu | 0.00 | no |
 
 ### anthropic (Anthropic)
@@ -235,13 +230,13 @@ Target: xstocks-ecosystem · cohort of 8 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | anthropic-pbc-anchored-tokenized-stock | - | 0.00 | no |
-| bstocks-ecosystem | anthropic-bstocks-tokenized-stock | - | 49506095.00 | yes |
-| coinbase-ecosystem | anthropic-pbc-coinbase-tokenized-stock | - | 21614207.00 | yes |
-| eqx-ecosystem | anthropic-eqx-tokenized-stock | - | 38868.00 | yes |
-| ondo-tokenized-assets | anthropic-ondo-tokenized-stock | 5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo | 4120214.00 | yes |
-| robinhood-chain-stocks-ecosystem | anthropic-pbc-robinhood-token | - | 19307741.00 | yes |
+| bstocks-ecosystem | anthropic-bstocks-tokenized-stock | - | 45110536.00 | yes |
+| coinbase-ecosystem | anthropic-pbc-coinbase-tokenized-stock | - | 20629050.00 | yes |
+| eqx-ecosystem | anthropic-eqx-tokenized-stock | - | 36129.00 | yes |
+| ondo-tokenized-assets | anthropic-ondo-tokenized-stock | 5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo | 3387855.00 | yes |
+| robinhood-chain-stocks-ecosystem | anthropic-pbc-robinhood-token | - | 18250530.00 | yes |
 | stove-ecosystem | anthropic-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | anthropic-xstock | XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL | 10392093.00 | yes |
+| xstocks-ecosystem | anthropic-xstock | XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL | 10269950.00 | yes |
 
 ### spacex (SpaceX)
 
@@ -250,31 +245,18 @@ Target: backpack-securities-ecosystem · cohort of 13 issuers, 4 Solana-deployed
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | spacex-anchored-tokenized-stock | - | 0.00 | no |
-| backpack-securities-ecosystem | spacex-backpack-securities | SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb | 15325693.81 | yes |
-| bstocks-ecosystem | spacex-bstocks-tokenized-stock | - | 33643462.11 | yes |
-| coinbase-ecosystem | spacex-coinbase-tokenized-stock | - | 8570351.66 | yes |
+| backpack-securities-ecosystem | spacex-backpack-securities | SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb | 14530554.70 | yes |
+| bstocks-ecosystem | spacex-bstocks-tokenized-stock | - | 33706672.43 | yes |
+| coinbase-ecosystem | spacex-coinbase-tokenized-stock | - | 8750091.26 | yes |
 | dinari-ecosystem | space-exploration-technologies-dinari-tokenized-stock | - | 0.00 | no |
 | eqx-ecosystem | spacex-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | spacex-ondo-tokenized-stock | wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo | 1888036.67 | yes |
-| reality-ecosystem | spacex-reality-protocol | - | 1348981.00 | yes |
-| robinhood-chain-stocks-ecosystem | spacex-robinhood-tokenized-stock | - | 15354236.26 | yes |
+| ondo-tokenized-assets | spacex-ondo-tokenized-stock | wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo | 1544255.00 | yes |
+| reality-ecosystem | spacex-reality-protocol | - | 1664695.00 | yes |
+| robinhood-chain-stocks-ecosystem | spacex-robinhood-tokenized-stock | - | 13894146.00 | yes |
 | securitize-ecosystem | space-exploration-technologies-securitize-tokenized-stock | CkZoZ5vu2uuayHzJgavBjARyEeGrTMWMmbbt867jAFrj | 0.00 | no |
 | st0x-ecosystem | spacex-st0x-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | spacex-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | spacex-xstocks | Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8 | 7019098.00 | yes |
-
-### direxion-daily-semi-bear-3x-etf (Direxion Daily Semi Bear 3X ETF)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | direxion-daily-semiconductor-bear-3x-etf-backpack-securities | SoXSQS1y1d8UFUhJVr1WU9yUH5wnmok39GfRjASTnT4 | 0.00 | no |
-| bstocks-ecosystem | direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock | - | 60330950.00 | yes |
-| dinari-ecosystem | direxion-daily-semiconductor-bear-3x-etf-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | direxion-daily-semi-bear-3x-etf-ondo-tokenized | ivnSAcjCqEtWYTKFbqYe8YoqRZqCBfT4BGP5G1nondo | 156537.00 | yes |
-| reality-ecosystem | direxion-daily-semiconductor-bear-3x-shares-etf-rstock | - | 0.00 | no |
-| xstocks-ecosystem | 3x-short-semiconductor-etf-xstock | XsCucuUESBi3ZjRxmjwUzGYuf6ZrtZDUvK6XhRA4RR3 | 0.00 | no |
+| xstocks-ecosystem | spacex-xstocks | Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8 | 6437934.56 | yes |
 
 ### microstrategy (Strategy)
 
@@ -283,16 +265,29 @@ Target: xstocks-ecosystem · cohort of 11 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | strategy-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | strategy-backpack-securities | MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz | 570931.76 | yes |
-| bstocks-ecosystem | strategy-tokenized-bstocks | - | 37879959.00 | yes |
-| coinbase-ecosystem | microstrategy-coinbase-tokenized-stock | - | 14630261.43 | yes |
+| backpack-securities-ecosystem | strategy-backpack-securities | MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz | 537737.75 | yes |
+| bstocks-ecosystem | strategy-tokenized-bstocks | - | 40201852.00 | yes |
+| coinbase-ecosystem | microstrategy-coinbase-tokenized-stock | - | 14694063.02 | yes |
 | dinari-ecosystem | strategy-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | microstrategy-ondo-tokenized-stock | FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo | 1728663.00 | yes |
+| ondo-tokenized-assets | microstrategy-ondo-tokenized-stock | FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo | 1121579.00 | yes |
 | reality-ecosystem | microstrategy-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | strategy-inc-robinhood-tokenized-stock | - | 1460656.00 | yes |
+| robinhood-chain-stocks-ecosystem | strategy-inc-robinhood-tokenized-stock | - | 1576490.00 | yes |
 | st0x-ecosystem | microstrategy-incorporated-st0x | - | 0.00 | no |
 | stove-ecosystem | strategy-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | microstrategy-xstock | XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ | 3337707.00 | yes |
+| xstocks-ecosystem | microstrategy-xstock | XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ | 3439353.14 | yes |
+
+### direxion-daily-semi-bear-3x-etf (Direxion Daily Semi Bear 3X ETF)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | direxion-daily-semiconductor-bear-3x-etf-backpack-securities | SoXSQS1y1d8UFUhJVr1WU9yUH5wnmok39GfRjASTnT4 | 0.00 | no |
+| bstocks-ecosystem | direxion-semiconductor-bear-3x-etf-bstocks-tokenized-stock | - | 53597602.00 | yes |
+| dinari-ecosystem | direxion-daily-semiconductor-bear-3x-etf-dinari-tokenized-etf | - | 0.00 | no |
+| ondo-tokenized-assets | direxion-daily-semi-bear-3x-etf-ondo-tokenized | ivnSAcjCqEtWYTKFbqYe8YoqRZqCBfT4BGP5G1nondo | 152529.00 | yes |
+| reality-ecosystem | direxion-daily-semiconductor-bear-3x-shares-etf-rstock | - | 0.00 | no |
+| xstocks-ecosystem | 3x-short-semiconductor-etf-xstock | XsCucuUESBi3ZjRxmjwUzGYuf6ZrtZDUvK6XhRA4RR3 | 0.00 | no |
 
 ### sandisk (SanDisk)
 
@@ -301,12 +296,12 @@ Target: backpack-securities-ecosystem · cohort of 9 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | sandisk-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | sandisk-backpack-securities | SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH | 670838.00 | yes |
-| bstocks-ecosystem | sandisk-bstocks-tokenized-stock | - | 34236299.00 | yes |
-| coinbase-ecosystem | sandisk-coinbase-tokenized-stock | - | 23880871.59 | yes |
-| ondo-tokenized-assets | sandisk-ondo-tokenized | EJmUVvDqAdfH5zEohkdS4234bi3c6iunqEMobjmondo | 364480.00 | yes |
+| backpack-securities-ecosystem | sandisk-backpack-securities | SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH | 618810.00 | yes |
+| bstocks-ecosystem | sandisk-bstocks-tokenized-stock | - | 30528492.00 | yes |
+| coinbase-ecosystem | sandisk-coinbase-tokenized-stock | - | 22233665.30 | yes |
+| ondo-tokenized-assets | sandisk-ondo-tokenized | EJmUVvDqAdfH5zEohkdS4234bi3c6iunqEMobjmondo | 258638.00 | yes |
 | reality-ecosystem | sandisk-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | sandisk-corporation-robinhood-tokenized-stock | - | 238627.00 | yes |
+| robinhood-chain-stocks-ecosystem | sandisk-corporation-robinhood-tokenized-stock | - | 58545.00 | yes |
 | stove-ecosystem | sandisk-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | sandisk-corporation-xstock | Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj | 0.00 | no |
 
@@ -317,34 +312,17 @@ Target: ondo-tokenized-assets · cohort of 12 issuers, 4 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | alphabet-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | alphabet-backpack-securities | GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5 | 20036.00 | yes |
-| bstocks-ecosystem | alphabet-bstocks-tokenized-stock | - | 17623705.79 | yes |
-| coinbase-ecosystem | alphabet-coinbase-tokenized-stock | - | 16211432.89 | yes |
+| backpack-securities-ecosystem | alphabet-backpack-securities | GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5 | 20014.00 | yes |
+| bstocks-ecosystem | alphabet-bstocks-tokenized-stock | - | 16232113.50 | yes |
+| coinbase-ecosystem | alphabet-coinbase-tokenized-stock | - | 16232459.78 | yes |
 | dinari-ecosystem | alphabet-dinari-tokenized-stock | - | 0.00 | no |
-| eqx-ecosystem | alphabet-class-a-eqx-tokenized-stock | - | 22117.00 | yes |
-| ondo-tokenized-assets | alphabet-class-a-ondo-tokenized-stock | bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo | 5710326.00 | yes |
-| reality-ecosystem | alphabet-rstock | - | 2651880.00 | yes |
-| robinhood-chain-stocks-ecosystem | alphabet-class-a-robinhood-tokenized-stock | - | 4906935.00 | yes |
+| eqx-ecosystem | alphabet-class-a-eqx-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | alphabet-class-a-ondo-tokenized-stock | bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo | 4750957.00 | yes |
+| reality-ecosystem | alphabet-rstock | - | 2702817.00 | yes |
+| robinhood-chain-stocks-ecosystem | alphabet-class-a-robinhood-tokenized-stock | - | 4858442.00 | yes |
 | securitize-ecosystem | alphabet-class-a-securitize-tokenized-stock | 2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK | 0.00 | no |
 | stove-ecosystem | alphabet-a-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | alphabet-xstock | XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN | 3458237.31 | yes |
-
-### micron-technology (Micron Technology)
-
-Target: backpack-securities-ecosystem · cohort of 10 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | micron-technology-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | micron-technology-backpack-securities | MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1 | 7452799.75 | yes |
-| bstocks-ecosystem | micron-technology-bstock | - | 26461359.00 | yes |
-| coinbase-ecosystem | micron-technology-inc-coinbase-tokenized-stock | - | 8083037.36 | yes |
-| eqx-ecosystem | micron-technology-eqx-tokenized-stock | - | 10291.64 | yes |
-| ondo-tokenized-assets | micron-technology-ondo-tokenized-stock | Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo | 1437495.00 | yes |
-| reality-ecosystem | micron-technology-rstock | - | 2063215.00 | yes |
-| robinhood-chain-stocks-ecosystem | micron-technology-robinhood-tokenized-stock | - | 2393357.66 | yes |
-| stove-ecosystem | micron-technology-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | wrapped-micron-technology-xstock | - | 2034554.00 | yes |
+| xstocks-ecosystem | alphabet-xstock | XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN | 3860520.50 | yes |
 
 ### circle-internet-group (Circle Internet Group)
 
@@ -354,31 +332,32 @@ Target: xstocks-ecosystem · cohort of 11 issuers, 4 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | circle-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | circle-internet-group-backpack-securities | CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi | 0.00 | no |
-| bstocks-ecosystem | circle-internet-group-bstock | - | 27546528.00 | yes |
-| coinbase-ecosystem | circle-internet-group-inc-coinbase-tokenized-stock | - | 326982.70 | yes |
+| bstocks-ecosystem | circle-internet-group-bstock | - | 29074557.00 | yes |
+| coinbase-ecosystem | circle-internet-group-inc-coinbase-tokenized-stock | - | 311196.26 | yes |
 | dinari-ecosystem | circle-internet-group-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | circle-internet-group-ondo-tokenized-stock | 6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo | 1802356.00 | yes |
-| reality-ecosystem | circle-rstock-2 | - | 29130.00 | yes |
-| robinhood-chain-stocks-ecosystem | circle-internet-group-robinhood-tokenized-stock | - | 1441816.00 | yes |
+| ondo-tokenized-assets | circle-internet-group-ondo-tokenized-stock | 6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo | 1816335.00 | yes |
+| reality-ecosystem | circle-rstock-2 | - | 27774.00 | yes |
+| robinhood-chain-stocks-ecosystem | circle-internet-group-robinhood-tokenized-stock | - | 1489363.00 | yes |
 | securitize-ecosystem | circle-internet-group-securitize-tokenized-stock | 8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h | 0.00 | no |
 | stove-ecosystem | circle-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | circle-xstock | XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1 | 12691928.00 | yes |
+| xstocks-ecosystem | circle-xstock | XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1 | 13118887.00 | yes |
 
-### invesco-qqq-etf (Invesco QQQ ETF)
+### micron-technology (Micron Technology)
 
-Target: ondo-tokenized-assets · cohort of 9 issuers, 2 Solana-deployed.
+Target: backpack-securities-ecosystem · cohort of 10 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| anchored-ecosystem | invesco-qqq-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | invesco-qqq-trust-backpack-securities | QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9 | 99846.00 | yes |
-| bstocks-ecosystem | invesco-qqq-trust-bstocks-tokenized-stock | - | 27127677.00 | yes |
-| dinari-ecosystem | invesco-qqq-trust-series-1-dinari-tokenized-etf | - | 0.00 | no |
-| eqx-ecosystem | invesco-qqq-trust-eqx-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | invesco-qqq-etf-ondo-tokenized-etf | HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo | 1824307.00 | yes |
-| reality-ecosystem | invesco-qqq-rstock | - | 1820072.00 | yes |
-| robinhood-chain-stocks-ecosystem | invesco-qqq-robinhood-tokenized-stock | - | 8418607.00 | yes |
-| xstocks-ecosystem | wrapped-nasdaq-xstock | - | 3479428.00 | yes |
+| anchored-ecosystem | micron-technology-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | micron-technology-backpack-securities | MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1 | 6125702.01 | yes |
+| bstocks-ecosystem | micron-technology-bstock | - | 23891784.00 | yes |
+| coinbase-ecosystem | micron-technology-inc-coinbase-tokenized-stock | - | 7541672.24 | yes |
+| eqx-ecosystem | micron-technology-eqx-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | micron-technology-ondo-tokenized-stock | Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo | 640154.00 | yes |
+| reality-ecosystem | micron-technology-rstock | - | 3395731.00 | yes |
+| robinhood-chain-stocks-ecosystem | micron-technology-robinhood-tokenized-stock | - | 2199671.66 | yes |
+| stove-ecosystem | micron-technology-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | wrapped-micron-technology-xstock | - | 1817569.00 | yes |
 
 ### spdr-s-p-500-etf-trust (SPDR S&P 500 ETF Trust)
 
@@ -387,14 +366,30 @@ Target: xstocks-ecosystem · cohort of 9 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | spdr-s-p-500-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | state-street-spdr-s-p-500-etf-trust-backpack-securities | SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi | 114954.00 | yes |
-| bstocks-ecosystem | spy-bstocks-tokenized-stock | - | 5508136.00 | yes |
+| backpack-securities-ecosystem | state-street-spdr-s-p-500-etf-trust-backpack-securities | SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi | 156487.00 | yes |
+| bstocks-ecosystem | spy-bstocks-tokenized-stock | - | 5284621.00 | yes |
 | dinari-ecosystem | state-street-spdr-s-p-500-etf-trust-dinari-tokenized-etf | - | 0.00 | no |
 | eqx-ecosystem | spdr-s-p-500-etf-trust-eqx-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | spdr-s-p-500-etf-ondo-tokenized-etf | k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo | 1460095.00 | yes |
-| reality-ecosystem | spdr-s-p-500-etf-rstock | - | 837143.00 | yes |
-| robinhood-chain-stocks-ecosystem | spdr-s-p-500-etf-trust-robinhood-tokenized-stock | - | 26521859.00 | yes |
-| xstocks-ecosystem | sp500-xstock | XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W | 5942662.38 | yes |
+| ondo-tokenized-assets | spdr-s-p-500-etf-ondo-tokenized-etf | k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo | 1509519.00 | yes |
+| reality-ecosystem | spdr-s-p-500-etf-rstock | - | 924239.00 | yes |
+| robinhood-chain-stocks-ecosystem | spdr-s-p-500-etf-trust-robinhood-tokenized-stock | - | 25810808.00 | yes |
+| xstocks-ecosystem | sp500-xstock | XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W | 5586865.05 | yes |
+
+### invesco-qqq-etf (Invesco QQQ ETF)
+
+Target: ondo-tokenized-assets · cohort of 9 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | invesco-qqq-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | invesco-qqq-trust-backpack-securities | QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9 | 41318.00 | yes |
+| bstocks-ecosystem | invesco-qqq-trust-bstocks-tokenized-stock | - | 23719258.00 | yes |
+| dinari-ecosystem | invesco-qqq-trust-series-1-dinari-tokenized-etf | - | 0.00 | no |
+| eqx-ecosystem | invesco-qqq-trust-eqx-tokenized-etf | - | 0.00 | no |
+| ondo-tokenized-assets | invesco-qqq-etf-ondo-tokenized-etf | HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo | 1872818.00 | yes |
+| reality-ecosystem | invesco-qqq-rstock | - | 2080976.00 | yes |
+| robinhood-chain-stocks-ecosystem | invesco-qqq-robinhood-tokenized-stock | - | 8285602.00 | yes |
+| xstocks-ecosystem | wrapped-nasdaq-xstock | - | 3181743.11 | yes |
 
 ### tesla (Tesla)
 
@@ -403,17 +398,17 @@ Target: xstocks-ecosystem · cohort of 12 issuers, 4 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | tesla-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | tesla-backpack-securities | TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S | 1157470.53 | yes |
-| bstocks-ecosystem | tesla-bstocks-tokenized-stock | - | 8154318.00 | yes |
-| coinbase-ecosystem | tesla-coinbase-tokenized-stocks | - | 5245434.39 | yes |
+| backpack-securities-ecosystem | tesla-backpack-securities | TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S | 1177370.00 | yes |
+| bstocks-ecosystem | tesla-bstocks-tokenized-stock | - | 7348927.00 | yes |
+| coinbase-ecosystem | tesla-coinbase-tokenized-stocks | - | 5102606.09 | yes |
 | dinari-ecosystem | tesla-dinari-tokenized-stock | - | 0.00 | no |
 | eqx-ecosystem | tesla-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | tesla-ondo-tokenized-stock | KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo | 2705506.62 | yes |
-| reality-ecosystem | tesla-rstock-2 | - | 919649.00 | yes |
-| robinhood-chain-stocks-ecosystem | tesla-robinhood-tokenized-stock | - | 2432821.65 | yes |
+| ondo-tokenized-assets | tesla-ondo-tokenized-stock | KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo | 2111458.00 | yes |
+| reality-ecosystem | tesla-rstock-2 | - | 1543813.00 | yes |
+| robinhood-chain-stocks-ecosystem | tesla-robinhood-tokenized-stock | - | 1284668.00 | yes |
 | securitize-ecosystem | tesla-securitize-tokenized-stock | HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv | 0.00 | no |
 | stove-ecosystem | tesla-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | tesla-xstock | XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB | 14090617.00 | yes |
+| xstocks-ecosystem | tesla-xstock | XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB | 12965410.00 | yes |
 
 ### coinbase (Coinbase)
 
@@ -423,49 +418,14 @@ Target: xstocks-ecosystem · cohort of 10 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | coinbase-global-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | coinbase-global-backpack-securities | CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq | 0.00 | no |
-| bstocks-ecosystem | coinbase-bstocks-tokenized-stock | - | 6661444.00 | yes |
+| bstocks-ecosystem | coinbase-bstocks-tokenized-stock | - | 6977972.00 | yes |
 | dinari-ecosystem | coinbase-global-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | coinbase-ondo-tokenized-stock | 5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo | 1450656.00 | yes |
-| reality-ecosystem | coinbase-rstock | - | 1849179.00 | yes |
-| robinhood-chain-stocks-ecosystem | coinbase-robinhood-tokenized-stock | - | 124318.00 | yes |
-| st0x-ecosystem | coinbase-global-inc-st0x | - | 18684.85 | yes |
+| ondo-tokenized-assets | coinbase-ondo-tokenized-stock | 5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo | 1533338.00 | yes |
+| reality-ecosystem | coinbase-rstock | - | 2494626.00 | yes |
+| robinhood-chain-stocks-ecosystem | coinbase-robinhood-tokenized-stock | - | 1633633.00 | yes |
+| st0x-ecosystem | coinbase-global-inc-st0x | - | 18073.61 | yes |
 | stove-ecosystem | coinbase-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | coinbase-xstock | Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu | 15011356.00 | yes |
-
-### meta-platforms (Meta Platforms)
-
-Target: xstocks-ecosystem · cohort of 12 issuers, 4 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | meta-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | meta-platforms-backpack-securities | METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd | 533365.00 | yes |
-| bstocks-ecosystem | meta-platforms-bstocks-tokenized-stock | - | 1530941.00 | yes |
-| coinbase-ecosystem | meta-coinbase-tokenized-stock | - | 10699357.81 | yes |
-| dinari-ecosystem | meta-platforms-dinari-tokenized-stock | - | 0.00 | no |
-| eqx-ecosystem | meta-platforms-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | meta-platforms-ondo-tokenized-stock | fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo | 1805643.00 | yes |
-| reality-ecosystem | meta-platforms-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | meta-platforms-robinhood-tokenized-stock | - | 5722443.00 | yes |
-| securitize-ecosystem | meta-platforms-securitize-tokenized-stock | 3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1 | 0.00 | no |
-| stove-ecosystem | meta-platforms-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | meta-xstock | Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu | 3742190.27 | yes |
-
-### sk-hynix (SK Hynix - ADR)
-
-Target: backpack-securities-ecosystem · cohort of 9 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | sk-hynix-anchored-tokenized-stock | - | 0.00 | no |
-| backpack-securities-ecosystem | sk-hynix-backpack-securities | SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3 | 4639137.00 | yes |
-| bstocks-ecosystem | sk-hynix-bstocks-tokenized-stock | - | 13185236.28 | yes |
-| coinbase-ecosystem | sk-hynix-inc-coinbase-tokenized-stock | - | 402695.00 | yes |
-| ondo-tokenized-assets | sk-hynix-ondo-tokenized | Huyb2fyDDjSuDKCRWsN9ci2rmcgPo6NFiLbx9ZDondo | 795226.00 | yes |
-| reality-ecosystem | sk-hynix-rstock | - | 2088657.00 | yes |
-| robinhood-chain-stocks-ecosystem | sk-hynix-robinhood-token | - | 45468.00 | yes |
-| st0x-ecosystem | sk-hynix-st0x-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | wrapped-sk-hynix-xstock | - | 2196397.00 | yes |
+| xstocks-ecosystem | coinbase-xstock | Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu | 15073974.64 | yes |
 
 ### amazon (Amazon)
 
@@ -474,17 +434,52 @@ Target: xstocks-ecosystem · cohort of 12 issuers, 4 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | amazon-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | amazon-backpack-securities | AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B | 122673.00 | yes |
-| bstocks-ecosystem | amazon-bstocks-tokenized-stock | - | 2709811.00 | yes |
-| coinbase-ecosystem | amazon-coinbase-tokenized-stock | - | 11549024.00 | yes |
+| backpack-securities-ecosystem | amazon-backpack-securities | AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B | 0.00 | no |
+| bstocks-ecosystem | amazon-bstocks-tokenized-stock | - | 2387141.00 | yes |
+| coinbase-ecosystem | amazon-coinbase-tokenized-stock | - | 11652638.00 | yes |
 | dinari-ecosystem | amazon-dinari-tokenized-stock | - | 0.00 | no |
 | eqx-ecosystem | amazon-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | amazon-ondo-tokenized-stock | 14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo | 1536976.00 | yes |
-| reality-ecosystem | amazon-rstock | - | 125972.00 | yes |
-| robinhood-chain-stocks-ecosystem | amazon-robinhood-tokenized-stock | - | 1228038.00 | yes |
+| ondo-tokenized-assets | amazon-ondo-tokenized-stock | 14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo | 1439995.00 | yes |
+| reality-ecosystem | amazon-rstock | - | 146462.00 | yes |
+| robinhood-chain-stocks-ecosystem | amazon-robinhood-tokenized-stock | - | 653775.00 | yes |
 | securitize-ecosystem | amazon-securitize-tokenized-stock | 8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP | 0.00 | no |
 | stove-ecosystem | amazon-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | amazon-xstock | Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg | 4702627.00 | yes |
+| xstocks-ecosystem | amazon-xstock | Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg | 4691419.78 | yes |
+
+### meta-platforms (Meta Platforms)
+
+Target: xstocks-ecosystem · cohort of 12 issuers, 4 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | meta-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | meta-platforms-backpack-securities | METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd | 0.00 | no |
+| bstocks-ecosystem | meta-platforms-bstocks-tokenized-stock | - | 1301096.00 | yes |
+| coinbase-ecosystem | meta-coinbase-tokenized-stock | - | 10693021.00 | yes |
+| dinari-ecosystem | meta-platforms-dinari-tokenized-stock | - | 0.00 | no |
+| eqx-ecosystem | meta-platforms-eqx-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | meta-platforms-ondo-tokenized-stock | fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo | 1277831.00 | yes |
+| reality-ecosystem | meta-platforms-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | meta-platforms-robinhood-tokenized-stock | - | 3372710.00 | yes |
+| securitize-ecosystem | meta-platforms-securitize-tokenized-stock | 3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1 | 0.00 | no |
+| stove-ecosystem | meta-platforms-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | meta-xstock | Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu | 3234585.02 | yes |
+
+### sk-hynix (SK Hynix - ADR)
+
+Target: backpack-securities-ecosystem · cohort of 9 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | sk-hynix-anchored-tokenized-stock | - | 0.00 | no |
+| backpack-securities-ecosystem | sk-hynix-backpack-securities | SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3 | 3560785.85 | yes |
+| bstocks-ecosystem | sk-hynix-bstocks-tokenized-stock | - | 9792829.95 | yes |
+| coinbase-ecosystem | sk-hynix-inc-coinbase-tokenized-stock | - | 329532.00 | yes |
+| ondo-tokenized-assets | sk-hynix-ondo-tokenized | Huyb2fyDDjSuDKCRWsN9ci2rmcgPo6NFiLbx9ZDondo | 682244.00 | yes |
+| reality-ecosystem | sk-hynix-rstock | - | 2070993.00 | yes |
+| robinhood-chain-stocks-ecosystem | sk-hynix-robinhood-token | - | 36859.00 | yes |
+| st0x-ecosystem | sk-hynix-st0x-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | wrapped-sk-hynix-xstock | - | 1790410.00 | yes |
 
 ### proshares-ultrapro-qqq (ProShares UltraPro QQQ)
 
@@ -493,9 +488,9 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | proshares-ultrapro-qqq-astock | - | 0.00 | no |
-| bstocks-ecosystem | proshares-ultrapro-qqq-bstocks-tokenized-stock | - | 18807804.00 | yes |
+| bstocks-ecosystem | proshares-ultrapro-qqq-bstocks-tokenized-stock | - | 16239010.00 | yes |
 | dinari-ecosystem | proshares-ultrapro-qqq-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | proshares-ultrapro-qqq-ondo-tokenized | 14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo | 817601.00 | yes |
+| ondo-tokenized-assets | proshares-ultrapro-qqq-ondo-tokenized | 14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo | 740523.00 | yes |
 | reality-ecosystem | proshares-ultrapro-qqq-etf-rstock | - | 0.00 | no |
 | xstocks-ecosystem | tqqq-xstock | XsjQP3iMAaQ3kQScQKthQpx9ALRbjKAjQtHg6TFomoc | 0.00 | no |
 
@@ -506,17 +501,17 @@ Target: xstocks-ecosystem · cohort of 12 issuers, 4 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | apple-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | apple-backpack-securities | AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8 | 29465.00 | yes |
-| bstocks-ecosystem | apple-bstocks-tokenized-stock | - | 2257050.00 | yes |
-| coinbase-ecosystem | apple-coinbase-tokenized-stock | - | 6245121.97 | yes |
+| backpack-securities-ecosystem | apple-backpack-securities | AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8 | 0.00 | no |
+| bstocks-ecosystem | apple-bstocks-tokenized-stock | - | 2080469.00 | yes |
+| coinbase-ecosystem | apple-coinbase-tokenized-stock | - | 6268841.00 | yes |
 | dinari-ecosystem | apple-dinari-tokenized-stock | - | 0.00 | no |
 | eqx-ecosystem | apple-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | apple-ondo-tokenized-stock | 123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo | 1335669.00 | yes |
-| reality-ecosystem | apple-reality-protocol | - | 61175.79 | yes |
-| robinhood-chain-stocks-ecosystem | apple-robinhood-tokenized-stock | - | 2201995.00 | yes |
+| ondo-tokenized-assets | apple-ondo-tokenized-stock | 123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo | 1197541.00 | yes |
+| reality-ecosystem | apple-reality-protocol | - | 83144.13 | yes |
+| robinhood-chain-stocks-ecosystem | apple-robinhood-tokenized-stock | - | 2073952.00 | yes |
 | securitize-ecosystem | apple-securitize-tokenized-stock | 3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD | 0.00 | no |
 | stove-ecosystem | apple-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | apple-xstock | XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp | 6316953.00 | yes |
+| xstocks-ecosystem | apple-xstock | XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp | 4844073.00 | yes |
 
 ### robinhood-markets (Robinhood Markets)
 
@@ -525,14 +520,14 @@ Target: xstocks-ecosystem · cohort of 9 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | robinhood-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | robinhood-markets-backpack-securities | HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A | 134111.23 | yes |
-| bstocks-ecosystem | robinhood-bstocks-tokenized-stock | - | 2698257.00 | yes |
-| coinbase-ecosystem | robinhood-markets-inc-coinbase-tokenized-stock | - | 1980328.00 | yes |
+| backpack-securities-ecosystem | robinhood-markets-backpack-securities | HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A | 112758.41 | yes |
+| bstocks-ecosystem | robinhood-bstocks-tokenized-stock | - | 2174961.00 | yes |
+| coinbase-ecosystem | robinhood-markets-inc-coinbase-tokenized-stock | - | 1937608.00 | yes |
 | dinari-ecosystem | robinhood-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | robinhood-markets-ondo-tokenized-stock | BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo | 866323.00 | yes |
-| reality-ecosystem | robinhood-rstock | - | 0.00 | no |
+| ondo-tokenized-assets | robinhood-markets-ondo-tokenized-stock | BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo | 767975.00 | yes |
+| reality-ecosystem | robinhood-rstock | - | 14953.72 | yes |
 | stove-ecosystem | robinhood-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | robinhood-xstock | XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg | 9845506.00 | yes |
+| xstocks-ecosystem | robinhood-xstock | XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg | 9789553.00 | yes |
 
 ### intel (Intel)
 
@@ -541,15 +536,15 @@ Target: ondo-tokenized-assets · cohort of 10 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | intel-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | intel-backpack-securities | iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF | 132820.96 | yes |
-| bstocks-ecosystem | intel-tokenized-bstocks | - | 11453426.00 | yes |
-| coinbase-ecosystem | intel-corporation-coinbase-tokenized-stock | - | 585253.00 | yes |
+| backpack-securities-ecosystem | intel-backpack-securities | iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF | 78896.58 | yes |
+| bstocks-ecosystem | intel-tokenized-bstocks | - | 10660418.00 | yes |
+| coinbase-ecosystem | intel-corporation-coinbase-tokenized-stock | - | 594704.00 | yes |
 | dinari-ecosystem | intel-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | intel-ondo-tokenized-stock | cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo | 433024.00 | yes |
-| reality-ecosystem | intel-rstock | - | 616181.00 | yes |
-| robinhood-chain-stocks-ecosystem | intel-robinhood-tokenized-stock | - | 1014770.66 | yes |
+| ondo-tokenized-assets | intel-ondo-tokenized-stock | cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo | 437298.00 | yes |
+| reality-ecosystem | intel-rstock | - | 710695.00 | yes |
+| robinhood-chain-stocks-ecosystem | intel-robinhood-tokenized-stock | - | 768323.38 | yes |
 | stove-ecosystem | intel-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | intel-xstock | XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM | 151297.00 | yes |
+| xstocks-ecosystem | intel-xstock | XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM | 140692.00 | yes |
 
 ### nebius-group (Nebius Group)
 
@@ -558,11 +553,11 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | nebius-group-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | nebius-group-n-v-backpack-securities | NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG | 85912.00 | yes |
-| bstocks-ecosystem | nebius-bstocks-tokenized-stock | - | 12856714.00 | yes |
-| ondo-tokenized-assets | nebius-group-ondo-tokenized | DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo | 997037.00 | yes |
+| backpack-securities-ecosystem | nebius-group-n-v-backpack-securities | NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG | 76508.00 | yes |
+| bstocks-ecosystem | nebius-bstocks-tokenized-stock | - | 12487449.00 | yes |
+| ondo-tokenized-assets | nebius-group-ondo-tokenized | DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo | 360931.00 | yes |
 | reality-ecosystem | nebius-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | nebius-group-robinhood-tokenized-stock | - | 32161.00 | yes |
+| robinhood-chain-stocks-ecosystem | nebius-group-robinhood-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | nebius-xstock | Xsii5eERa2sKFyTHQqdYxpxL5xoUSLVurzHeqBEMBho | 0.00 | no |
 
 ### amd (Advanced Micro Devices)
@@ -572,15 +567,15 @@ Target: ondo-tokenized-assets · cohort of 10 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | advanced-micro-devices-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | advanced-micro-devices-backpack-securities | AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES | 200542.00 | yes |
-| bstocks-ecosystem | advanced-micro-devices-bstocks-tokenized-stock | - | 2631790.00 | yes |
-| coinbase-ecosystem | advanced-micro-devices-inc-coinbase-tokenized-stock | - | 4478265.18 | yes |
+| backpack-securities-ecosystem | advanced-micro-devices-backpack-securities | AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES | 180896.00 | yes |
+| bstocks-ecosystem | advanced-micro-devices-bstocks-tokenized-stock | - | 2171968.00 | yes |
+| coinbase-ecosystem | advanced-micro-devices-inc-coinbase-tokenized-stock | - | 4043344.77 | yes |
 | dinari-ecosystem | advanced-micro-devices-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | amd-ondo-tokenized-stock | 14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo | 1742214.20 | yes |
-| reality-ecosystem | advanced-micro-devices-rstock | - | 401231.00 | yes |
-| robinhood-chain-stocks-ecosystem | amd-robinhood-tokenized-stock | - | 984261.00 | yes |
+| ondo-tokenized-assets | amd-ondo-tokenized-stock | 14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo | 1649753.18 | yes |
+| reality-ecosystem | advanced-micro-devices-rstock | - | 548548.00 | yes |
+| robinhood-chain-stocks-ecosystem | amd-robinhood-tokenized-stock | - | 867485.00 | yes |
 | stove-ecosystem | advanced-micro-devices-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | amd-xstock | XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF | 752109.00 | yes |
+| xstocks-ecosystem | amd-xstock | XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF | 547573.00 | yes |
 
 ### microsoft (Microsoft)
 
@@ -589,16 +584,16 @@ Target: ondo-tokenized-assets · cohort of 11 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | microsoft-astock | - | 0.00 | no |
-| bstocks-ecosystem | microsoft-bstocks-tokenized-stock | - | 1428491.37 | yes |
-| coinbase-ecosystem | microsoft-coinbase-tokenized-stock | - | 4475715.00 | yes |
+| bstocks-ecosystem | microsoft-bstocks-tokenized-stock | - | 1224954.88 | yes |
+| coinbase-ecosystem | microsoft-coinbase-tokenized-stock | - | 4368789.00 | yes |
 | dinari-ecosystem | microsoft-dinari-tokenized-stock | - | 0.00 | no |
 | eqx-ecosystem | microsoft-eqx-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | microsoft-ondo-tokenized-stock | FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo | 1378442.00 | yes |
-| reality-ecosystem | microsoft-rstock | - | 901296.00 | yes |
-| robinhood-chain-stocks-ecosystem | microsoft-robinhood-tokenized-stock | - | 295254.61 | yes |
+| ondo-tokenized-assets | microsoft-ondo-tokenized-stock | FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo | 1233747.00 | yes |
+| reality-ecosystem | microsoft-rstock | - | 268865.00 | yes |
+| robinhood-chain-stocks-ecosystem | microsoft-robinhood-tokenized-stock | - | 266463.72 | yes |
 | securitize-ecosystem | microsoft-securitize-tokenized-stock | 6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ | 0.00 | no |
 | stove-ecosystem | microsoft-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | microsoft-xstock | XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX | 427799.00 | yes |
+| xstocks-ecosystem | microsoft-xstock | XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX | 414881.00 | yes |
 
 ### bitmine-immersion-technologies (BitMine Immersion Technologies)
 
@@ -606,13 +601,13 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 1 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | bitmine-immersion-technologies-bstocks-tokenized-stock | - | 5641227.33 | yes |
+| bstocks-ecosystem | bitmine-immersion-technologies-bstocks-tokenized-stock | - | 5539562.00 | yes |
 | coinbase-ecosystem | bitmine-immersion-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | bitmine-immersion-technologies-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | bitmine-immersion-technologies-ondo-tokenized-stocks | MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo | 457880.00 | yes |
+| ondo-tokenized-assets | bitmine-immersion-technologies-ondo-tokenized-stocks | MYXqkDYbzr7vjXAz2BapR4AiYRXzoikGirrLoRzondo | 479840.00 | yes |
 | reality-ecosystem | bitmine-immersion-technologies-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | bitmine-immersion-technologies-inc-robinhood-token | - | 113967.00 | yes |
-| xstocks-ecosystem | wrapped-bitmine-xstock | - | 703021.00 | yes |
+| robinhood-chain-stocks-ecosystem | bitmine-immersion-technologies-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | wrapped-bitmine-xstock | - | 728074.00 | yes |
 
 ### oracle (Oracle)
 
@@ -620,41 +615,14 @@ Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | oracle-bstocks-tokenized-stock | - | 2311937.00 | yes |
-| coinbase-ecosystem | oracle-corporation-coinbase-tokenized-stock | - | 3744326.00 | yes |
+| bstocks-ecosystem | oracle-bstocks-tokenized-stock | - | 2149938.00 | yes |
+| coinbase-ecosystem | oracle-corporation-coinbase-tokenized-stock | - | 3565643.00 | yes |
 | dinari-ecosystem | oracle-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | oracle-ondo-tokenized-stock | GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo | 657813.00 | yes |
-| reality-ecosystem | oracle-rstock | - | 85129.00 | yes |
-| robinhood-chain-stocks-ecosystem | oracle-robinhood-tokenized-stock | - | 13603.77 | yes |
+| ondo-tokenized-assets | oracle-ondo-tokenized-stock | GmDADFpfwjfzZq9MfCafMDTS69MgVjtzD7Fd9a4ondo | 621999.00 | yes |
+| reality-ecosystem | oracle-rstock | - | 112608.00 | yes |
+| robinhood-chain-stocks-ecosystem | oracle-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | oracle-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | oracle-xstock | XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL | 0.00 | no |
-
-### ishares-msci-south-korea-etf (iShares MSCI South Korea ETF)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | ishares-msci-south-korea-astock | - | 0.00 | no |
-| bstocks-ecosystem | ishares-msci-south-korea-etf-bstocks-tokenized-stock | - | 6383168.00 | yes |
-| ondo-tokenized-assets | ishares-msci-south-korea-etf-ondo-tokenized | C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo | 154155.00 | yes |
-| reality-ecosystem | ishares-msci-south-korea-etf-rstock | - | 77252.00 | yes |
-| robinhood-chain-stocks-ecosystem | ishares-msci-south-korea-fund-robinhood-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | ishares-msci-south-korea-xstock | XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo | 0.00 | no |
-
-### roundhill-memory-etf (Roundhill Memory ETF)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | roundhill-memory-etf-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | roundhill-memory-etf-backpack-securities | DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw | 244053.67 | yes |
-| bstocks-ecosystem | roundhill-memory-etf-bstocks-tokenized-stock | - | 2830900.00 | yes |
-| ondo-tokenized-assets | roundhill-memory-etf-ondo-tokenized | oXeD5ZesXfJQ3mxtuZdMaccUsWrE8r1SnpYRP2Bondo | 276277.00 | yes |
-| reality-ecosystem | roundhill-memory-etf-rstock | - | 3174051.00 | yes |
-| st0x-ecosystem | roundhill-memory-etf-st0x-tokenized-etf | - | 0.00 | no |
-| xstocks-ecosystem | storage-etf-roundhill-xstock | XsESMQjWyDczCfiJ3QDjZEiaKwp1uXYp3TMZ6viuLcm | 0.00 | no |
 
 ### spdr-gold-shares (SPDR Gold Shares)
 
@@ -664,10 +632,10 @@ Target: xstocks-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | spdr-gold-shares-astock | - | 0.00 | no |
 | dinari-ecosystem | spdr-gold-trust-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | spdr-gold-shares-ondo-tokenized | hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo | 1068190.00 | yes |
+| ondo-tokenized-assets | spdr-gold-shares-ondo-tokenized | hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo | 1093517.00 | yes |
 | reality-ecosystem | spdr-gold-shares-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | spdr-gold-shares-robinhood-token | - | 2831599.00 | yes |
-| xstocks-ecosystem | gold-xstock | Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re | 2514941.00 | yes |
+| robinhood-chain-stocks-ecosystem | spdr-gold-shares-robinhood-token | - | 2464815.00 | yes |
+| xstocks-ecosystem | gold-xstock | Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re | 2242666.00 | yes |
 
 ### take-two-interactive-software (Take-Two Interactive Software)
 
@@ -675,47 +643,26 @@ Target: backpack-securities-ecosystem · cohort of 7 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | take-two-interactive-software-backpack-securities | TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo | 2551529.00 | yes |
-| bstocks-ecosystem | take-two-interactive-software-bstocks-tokenized-stock | - | 45378.00 | yes |
-| coinbase-ecosystem | take-two-interactive-software-inc-coinbase-tokenized-stock | - | 2401975.00 | yes |
-| ondo-tokenized-assets | take-two-interactive-software-ondo-tokenized-stock | MM2WKTU2eNP2pwafKAhcPhWXjcPqrNtTodcND4Yondo | 157096.00 | yes |
+| backpack-securities-ecosystem | take-two-interactive-software-backpack-securities | TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo | 2448151.00 | yes |
+| bstocks-ecosystem | take-two-interactive-software-bstocks-tokenized-stock | - | 45959.00 | yes |
+| coinbase-ecosystem | take-two-interactive-software-inc-coinbase-tokenized-stock | - | 2267206.00 | yes |
+| ondo-tokenized-assets | take-two-interactive-software-ondo-tokenized-stock | MM2WKTU2eNP2pwafKAhcPhWXjcPqrNtTodcND4Yondo | 156117.00 | yes |
 | reality-ecosystem | take-two-interactive-software-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | take-two-interactive-software-robinhood-tokenized-stock | - | 390079.71 | yes |
+| robinhood-chain-stocks-ecosystem | take-two-interactive-software-robinhood-tokenized-stock | - | 215840.60 | yes |
 | xstocks-ecosystem | take-two-interactive-software-xstock | XssvmC28hqLgtT5kf8R8eAv3mejy4XftJ6MXB8QywTa | 0.00 | no |
 
-### moderna (Moderna)
+### ishares-msci-south-korea-etf (iShares MSCI South Korea ETF)
 
-Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | moderna-inc-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | moderna-backpack-securities | MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT | 30032.33 | yes |
-| bstocks-ecosystem | moderna-bstocks-tokenized-stock | - | 4692839.00 | yes |
-| coinbase-ecosystem | moderna-inc-coinbase-tokenized-stock | - | 113488.00 | yes |
-| ondo-tokenized-assets | moderna-ondo-tokenized | 14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo | 142659.00 | yes |
-| reality-ecosystem | moderna-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | moderna-inc-robinhood-token | - | 265001.00 | yes |
-| stove-ecosystem | moderna-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | moderna-xstock | XsViHjyRbiSBskjizb1gszGTmZqtAH8TuqwJ7sB5AcP | 0.00 | no |
-
-### palantir-technologies (Palantir Technologies)
-
-Target: ondo-tokenized-assets · cohort of 11 issuers, 4 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| anchored-ecosystem | palantir-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | palantir-technologies-backpack-securities | PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF | 0.00 | no |
-| bstocks-ecosystem | palantir-technologies-bstocks-tokenized-stock | - | 832443.00 | yes |
-| coinbase-ecosystem | palantir-coinbase-tokenized-stock | - | 1442430.00 | yes |
-| dinari-ecosystem | palantir-technologies-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | palantir-technologies-ondo-tokenized-stock | HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo | 1948169.00 | yes |
-| reality-ecosystem | palantir-rstock | - | 110051.00 | yes |
-| robinhood-chain-stocks-ecosystem | palantir-technologies-robinhood-tokenized-stock | - | 587158.68 | yes |
-| securitize-ecosystem | palantir-securitize-tokenized-stock | hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi | 0.00 | no |
-| stove-ecosystem | palantir-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | palantir-xstock | XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4 | 115398.89 | yes |
+| anchored-ecosystem | ishares-msci-south-korea-astock | - | 0.00 | no |
+| bstocks-ecosystem | ishares-msci-south-korea-etf-bstocks-tokenized-stock | - | 4676641.00 | yes |
+| ondo-tokenized-assets | ishares-msci-south-korea-etf-ondo-tokenized | C8pSaSgjkiTWixS3GM6Hxd6HKnKrgAbY9WDgfVeondo | 154850.00 | yes |
+| reality-ecosystem | ishares-msci-south-korea-etf-rstock | - | 158204.00 | yes |
+| robinhood-chain-stocks-ecosystem | ishares-msci-south-korea-fund-robinhood-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | ishares-msci-south-korea-xstock | XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo | 0.00 | no |
 
 ### broadcom (Broadcom)
 
@@ -725,14 +672,46 @@ Target: ondo-tokenized-assets · cohort of 10 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | broadcom-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | broadcom-backpack-securities | AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD | 0.00 | no |
-| bstocks-ecosystem | broadcom-bstocks-tokenized-stock | - | 1478106.00 | yes |
-| coinbase-ecosystem | broadcom-inc-coinbase-tokenized-stock | - | 634805.00 | yes |
+| bstocks-ecosystem | broadcom-bstocks-tokenized-stock | - | 1361121.00 | yes |
+| coinbase-ecosystem | broadcom-inc-coinbase-tokenized-stock | - | 586960.00 | yes |
 | dinari-ecosystem | broadcom-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | broadcom-ondo-tokenized-stock | 1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo | 2354212.00 | yes |
-| reality-ecosystem | broadcom-rstock | - | 242688.00 | yes |
-| robinhood-chain-stocks-ecosystem | broadcom-robinhood-tokenized-stock | - | 81435.00 | yes |
+| ondo-tokenized-assets | broadcom-ondo-tokenized-stock | 1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo | 2193476.00 | yes |
+| reality-ecosystem | broadcom-rstock | - | 299188.00 | yes |
+| robinhood-chain-stocks-ecosystem | broadcom-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | broadcom-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | broadcom-xstock | XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo | 146761.00 | yes |
+| xstocks-ecosystem | broadcom-xstock | XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo | 108174.00 | yes |
+
+### roundhill-memory-etf (Roundhill Memory ETF)
+
+Target: backpack-securities-ecosystem · cohort of 7 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | roundhill-memory-etf-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | roundhill-memory-etf-backpack-securities | DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw | 205660.78 | yes |
+| bstocks-ecosystem | roundhill-memory-etf-bstocks-tokenized-stock | - | 1043112.00 | yes |
+| ondo-tokenized-assets | roundhill-memory-etf-ondo-tokenized | oXeD5ZesXfJQ3mxtuZdMaccUsWrE8r1SnpYRP2Bondo | 118807.00 | yes |
+| reality-ecosystem | roundhill-memory-etf-rstock | - | 3092856.00 | yes |
+| st0x-ecosystem | roundhill-memory-etf-st0x-tokenized-etf | - | 0.00 | no |
+| xstocks-ecosystem | storage-etf-roundhill-xstock | XsESMQjWyDczCfiJ3QDjZEiaKwp1uXYp3TMZ6viuLcm | 0.00 | no |
+
+### palantir-technologies (Palantir Technologies)
+
+Target: ondo-tokenized-assets · cohort of 11 issuers, 4 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | palantir-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | palantir-technologies-backpack-securities | PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF | 0.00 | no |
+| bstocks-ecosystem | palantir-technologies-bstocks-tokenized-stock | - | 483946.00 | yes |
+| coinbase-ecosystem | palantir-coinbase-tokenized-stock | - | 1330272.00 | yes |
+| dinari-ecosystem | palantir-technologies-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | palantir-technologies-ondo-tokenized-stock | HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo | 1643757.00 | yes |
+| reality-ecosystem | palantir-rstock | - | 198895.00 | yes |
+| robinhood-chain-stocks-ecosystem | palantir-technologies-robinhood-tokenized-stock | - | 540034.00 | yes |
+| securitize-ecosystem | palantir-securitize-tokenized-stock | hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi | 0.00 | no |
+| stove-ecosystem | palantir-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | palantir-xstock | XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4 | 103755.48 | yes |
 
 ### axt (AXT)
 
@@ -740,9 +719,9 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | axt-bstocks-tokenized-stock | - | 3835444.00 | yes |
+| bstocks-ecosystem | axt-bstocks-tokenized-stock | - | 3304281.00 | yes |
 | coinbase-ecosystem | axt-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | axt-ondo-tokenized | Z1K14ngynqmrmfRSC2dRZGs1ghmnDKiiahjaM2condo | 152169.00 | yes |
+| ondo-tokenized-assets | axt-ondo-tokenized | Z1K14ngynqmrmfRSC2dRZGs1ghmnDKiiahjaM2condo | 159752.00 | yes |
 | reality-ecosystem | axt-inc-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | axt-inc-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | axt-xstock | XswiwGt897dzZU8eHoojgUu2ka34brmPGvWeVHcHho9 | 0.00 | no |
@@ -753,42 +732,14 @@ Target: ondo-tokenized-assets · cohort of 8 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | netflix-bstocks-tokenized-stock | - | 1045236.00 | yes |
-| coinbase-ecosystem | netflix-inc-coinbase-tokenized-stock | - | 1192623.00 | yes |
+| bstocks-ecosystem | netflix-bstocks-tokenized-stock | - | 1014448.00 | yes |
+| coinbase-ecosystem | netflix-inc-coinbase-tokenized-stock | - | 1096473.00 | yes |
 | dinari-ecosystem | netflix-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | netflix-ondo-tokenized-stock | g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo | 1218358.00 | yes |
+| ondo-tokenized-assets | netflix-ondo-tokenized-stock | g4KnPrxPLeeKkwvDmZFMtYQPM64eHeShbD55vK6ondo | 1137595.00 | yes |
 | reality-ecosystem | netflix-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | netflix-robinhood-tokenized-stock | - | 27742.00 | yes |
+| robinhood-chain-stocks-ecosystem | netflix-robinhood-tokenized-stock | - | 26872.00 | yes |
 | securitize-ecosystem | netflix-securitize-tokenized-stock | 3i57nfnGeTccVgPfNG2PGAkdH7Mfs81mG2CwijtBTbcX | 0.00 | no |
-| xstocks-ecosystem | netflix-xstock | XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL | 78812.00 | yes |
-
-### alibaba (Alibaba - ADR)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | alibaba-group-holding-backpack-securities | BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp | 97257.00 | yes |
-| bstocks-ecosystem | alibaba-bstocks-tokenized-stock | - | 2191339.00 | yes |
-| dinari-ecosystem | alibaba-group-holding-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | alibaba-ondo-tokenized-stock | 1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo | 1040995.00 | yes |
-| reality-ecosystem | alibaba-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | alibaba-robinhood-tokenized-stock | - | 15034.67 | yes |
-| st0x-ecosystem | alibaba-st0x-tokenized-stock | - | 0.00 | no |
-
-### lumentum (Lumentum)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | lumentum-holdings-bstocks-tokenized-stock | - | 2981046.00 | yes |
-| coinbase-ecosystem | lumentum-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | lumentum-holdings-ondo-tokenized | YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo | 174149.00 | yes |
-| reality-ecosystem | lumentum-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | lumentum-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | lumentum-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | lumentum-holdings-inc-xstock | XsexQ9qqNbDkLE6XwCN9ceVhLo8Lxc7UheVR6eBkKyo | 0.00 | no |
+| xstocks-ecosystem | netflix-xstock | XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL | 0.00 | no |
 
 ### hims-hers-health (Hims & Hers Health)
 
@@ -796,15 +747,43 @@ Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | hims-hers-health-backpack-securities | HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx | 128873.04 | yes |
-| bstocks-ecosystem | hims-hers-bstocks-tokenized-stock | - | 239770.00 | yes |
-| coinbase-ecosystem | hims-hers-health-inc-coinbase-tokenized-stock | - | 1746348.00 | yes |
+| backpack-securities-ecosystem | hims-hers-health-backpack-securities | HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx | 115997.00 | yes |
+| bstocks-ecosystem | hims-hers-bstocks-tokenized-stock | - | 234559.00 | yes |
+| coinbase-ecosystem | hims-hers-health-inc-coinbase-tokenized-stock | - | 1722024.00 | yes |
 | dinari-ecosystem | hims-hers-health-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | hims-hers-health-ondo-tokenized-stock | bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo | 391205.00 | yes |
+| ondo-tokenized-assets | hims-hers-health-ondo-tokenized-stock | bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo | 296050.00 | yes |
 | reality-ecosystem | hims-hers-health-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | hims-hers-health-inc-robinhood-token | - | 530930.00 | yes |
+| robinhood-chain-stocks-ecosystem | hims-hers-health-inc-robinhood-token | - | 545793.00 | yes |
 | stove-ecosystem | hims-hers-health-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | hims-hers-xstock | XsprHSJzwz3qmHcEf7j7WcUk6hMUL4sPLuAdWaSY1oh | 0.00 | no |
+
+### lumentum (Lumentum)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| bstocks-ecosystem | lumentum-holdings-bstocks-tokenized-stock | - | 2620994.00 | yes |
+| coinbase-ecosystem | lumentum-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | lumentum-holdings-ondo-tokenized | YrquZHx3f6sXsnZZAQiVsyQfvHwLmn2XTkDiZ1uondo | 177921.00 | yes |
+| reality-ecosystem | lumentum-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | lumentum-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | lumentum-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | lumentum-holdings-inc-xstock | XsexQ9qqNbDkLE6XwCN9ceVhLo8Lxc7UheVR6eBkKyo | 0.00 | no |
+
+### alibaba (Alibaba - ADR)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | alibaba-group-holding-backpack-securities | BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp | 39053.00 | yes |
+| bstocks-ecosystem | alibaba-bstocks-tokenized-stock | - | 1758340.00 | yes |
+| dinari-ecosystem | alibaba-group-holding-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | alibaba-ondo-tokenized-stock | 1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo | 844401.00 | yes |
+| reality-ecosystem | alibaba-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | alibaba-robinhood-tokenized-stock | - | 13605.11 | yes |
+| st0x-ecosystem | alibaba-st0x-tokenized-stock | - | 0.00 | no |
 
 ### cerebras-systems (Cerebras Systems)
 
@@ -812,8 +791,8 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | cerebras-bstocks-tokenized-stock | - | 2528407.00 | yes |
-| ondo-tokenized-assets | cerebras-systems-ondo-tokenized | c7KEKjzaTQYpTrHM2db8yq3bikPpcXrHgBV8Qcgondo | 465278.00 | yes |
+| bstocks-ecosystem | cerebras-bstocks-tokenized-stock | - | 2380890.00 | yes |
+| ondo-tokenized-assets | cerebras-systems-ondo-tokenized | c7KEKjzaTQYpTrHM2db8yq3bikPpcXrHgBV8Qcgondo | 239522.00 | yes |
 | reality-ecosystem | cerebras-systems-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | cerebras-systems-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | cerebras-systems-stove-tokenized-stock | - | 0.00 | no |
@@ -825,13 +804,13 @@ Target: xstocks-ecosystem · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | mcdonald-s-corporation-coinbase-tokenized-stock | - | 33727.00 | yes |
+| coinbase-ecosystem | mcdonald-s-corporation-coinbase-tokenized-stock | - | 27445.00 | yes |
 | dinari-ecosystem | mcdonald-s-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | mcdonald-s-ondo-tokenized-stock | EUbJjmDt8JA222M91bVLZs211siZ2jzbFArH9N3ondo | 272811.00 | yes |
+| ondo-tokenized-assets | mcdonald-s-ondo-tokenized-stock | EUbJjmDt8JA222M91bVLZs211siZ2jzbFArH9N3ondo | 145998.00 | yes |
 | reality-ecosystem | mcdonald-s-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | mcdonald-s-corporation-robinhood-token | - | 0.00 | no |
 | st0x-ecosystem | mcdonald-s-st0x-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | mcdonald-s-xstock | XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2 | 2595147.00 | yes |
+| xstocks-ecosystem | mcdonald-s-xstock | XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2 | 2439589.00 | yes |
 
 ### iren (IREN)
 
@@ -839,26 +818,28 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | iren-limited-bstocks-tokenized-stock | - | 1238287.00 | yes |
+| bstocks-ecosystem | iren-limited-bstocks-tokenized-stock | - | 1204162.00 | yes |
 | dinari-ecosystem | iren-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | iren-ondo-tokenized-stock | 13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo | 1070486.00 | yes |
-| reality-ecosystem | iren-rstock | - | 351165.00 | yes |
+| ondo-tokenized-assets | iren-ondo-tokenized-stock | 13QHuepdhtJ3urNsV9i1hdL8nQoca2G7ZaLzb5FYondo | 1097876.00 | yes |
+| reality-ecosystem | iren-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | iren-limited-robinhood-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | iren-xstock | Xshh1dRsnxatP45yBfrzU9MrvrFCvxHQGTrWjgdA81E | 0.00 | no |
 
-### applied-optoelectronics (Applied Optoelectronics)
+### marvell-technology (Marvell Technology)
 
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | applied-optoelectronics-bstocks-tokenized-stock | - | 2016552.00 | yes |
-| coinbase-ecosystem | applied-optoelectronics-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | applied-optoelectronics-ondo-tokenized | YuFZvc8JCN3a6BUAqwnbY4AnhuVEXD4V7QnBTmwondo | 356527.00 | yes |
-| reality-ecosystem | applied-optoelectronics-rstock | - | 173079.00 | yes |
-| robinhood-chain-stocks-ecosystem | applied-optoelectronics-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | applied-optoelectronics-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | applied-optoelectronics-xstock | XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ | 0.00 | no |
+| anchored-ecosystem | marvell-technology-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | marvell-technology-backpack-securities | MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo | 30391.00 | yes |
+| bstocks-ecosystem | marvell-technology-bstocks-tokenized-stock | - | 1468747.00 | yes |
+| coinbase-ecosystem | marvell-technology-inc-coinbase-tokenized-stock | - | 259107.00 | yes |
+| ondo-tokenized-assets | marvell-technology-ondo-tokenized-stock | FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo | 514313.00 | yes |
+| reality-ecosystem | marvell-technology-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | marvell-technology-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | marvell-technology-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | marvell-xstock | XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA | 0.00 | no |
 
 ### ishares-silver-trust (iShares Silver Trust)
 
@@ -868,40 +849,24 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | ishares-silver-trust-astock | - | 0.00 | no |
 | dinari-ecosystem | ishares-silver-trust-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | ishares-silver-trust-ondo-tokenized-stock | iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo | 2033901.00 | yes |
-| reality-ecosystem | ishares-silver-trust-rstock | - | 84836.00 | yes |
-| robinhood-chain-stocks-ecosystem | ishares-silver-trust-robinhood-tokenized-stock | - | 421915.70 | yes |
+| ondo-tokenized-assets | ishares-silver-trust-ondo-tokenized-stock | iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo | 1816213.00 | yes |
+| reality-ecosystem | ishares-silver-trust-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | ishares-silver-trust-robinhood-tokenized-stock | - | 330527.00 | yes |
 | xstocks-ecosystem | ishares-silver-trust-xstock | XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm | 0.00 | no |
 
-### marvell-technology (Marvell Technology)
-
-Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | marvell-technology-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | marvell-technology-backpack-securities | MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo | 33665.00 | yes |
-| bstocks-ecosystem | marvell-technology-bstocks-tokenized-stock | - | 1609315.00 | yes |
-| coinbase-ecosystem | marvell-technology-inc-coinbase-tokenized-stock | - | 285083.00 | yes |
-| ondo-tokenized-assets | marvell-technology-ondo-tokenized-stock | FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo | 484559.57 | yes |
-| reality-ecosystem | marvell-technology-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | marvell-technology-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | marvell-technology-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | marvell-xstock | XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA | 0.00 | no |
-
-### taiwan-semiconductor-manufacturing (Taiwan Semiconductor Manufacturing - ADR)
+### applied-optoelectronics (Applied Optoelectronics)
 
 Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | tsmc-bstocks-tokenized-stock | - | 884872.00 | yes |
-| dinari-ecosystem | taiwan-semiconductor-manufacturing-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | taiwan-semiconductor-manufacturing-ondo-tokenized-stock | keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo | 682090.00 | yes |
-| reality-ecosystem | taiwan-semiconductor-rstock | - | 405065.00 | yes |
-| robinhood-chain-stocks-ecosystem | taiwan-semiconductor-manufacturing-robinhood-tokenized-stock | - | 385087.65 | yes |
-| st0x-ecosystem | taiwan-semiconductor-st0x-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | tsmc-xstock | XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV | 0.00 | no |
+| bstocks-ecosystem | applied-optoelectronics-bstocks-tokenized-stock | - | 1666513.00 | yes |
+| coinbase-ecosystem | applied-optoelectronics-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | applied-optoelectronics-ondo-tokenized | YuFZvc8JCN3a6BUAqwnbY4AnhuVEXD4V7QnBTmwondo | 230698.00 | yes |
+| reality-ecosystem | applied-optoelectronics-rstock | - | 220303.00 | yes |
+| robinhood-chain-stocks-ecosystem | applied-optoelectronics-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | applied-optoelectronics-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | applied-optoelectronics-xstock | XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ | 0.00 | no |
 
 ### asml-holding-nv (ASML Holding NV)
 
@@ -910,10 +875,10 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | asml-astock | - | 0.00 | no |
-| bstocks-ecosystem | asml-bstocks-tokenized-stock | - | 1644686.00 | yes |
+| bstocks-ecosystem | asml-bstocks-tokenized-stock | - | 1648376.00 | yes |
 | dinari-ecosystem | asml-holding-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | asml-holding-nv-ondo-tokenized-stock | 1eLZPRsn8bAKmoxsqDMH9Q2m2k7GMNp6RLSQGm8ondo | 505128.00 | yes |
-| reality-ecosystem | asml-holding-rstock | - | 11678.68 | yes |
+| ondo-tokenized-assets | asml-holding-nv-ondo-tokenized-stock | 1eLZPRsn8bAKmoxsqDMH9Q2m2k7GMNp6RLSQGm8ondo | 343603.00 | yes |
+| reality-ecosystem | asml-holding-rstock | - | 33836.00 | yes |
 | robinhood-chain-stocks-ecosystem | asml-holding-nv-robinhood-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | asml-xstock | XshuHQ6o6SVpUNawvnnTMxsZ4tacZsNgVCLorv7TkFq | 0.00 | no |
 
@@ -923,54 +888,55 @@ Target: backpack-securities-ecosystem · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | trump-media-technology-group-corp-common-stock-backpack-securities | DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF | 1429233.00 | yes |
-| bstocks-ecosystem | trump-media-technology-group-cord-bstocks-tokenized-stock | - | 625539.00 | yes |
+| backpack-securities-ecosystem | trump-media-technology-group-corp-common-stock-backpack-securities | DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF | 1369795.00 | yes |
+| bstocks-ecosystem | trump-media-technology-group-cord-bstocks-tokenized-stock | - | 527266.00 | yes |
 | coinbase-ecosystem | trump-media-technology-group-corp-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | trump-media-technology-group-dinari-tokenized-stock | - | 0.00 | no |
 | reality-ecosystem | trump-media-technology-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | trump-media-technology-group-corp-robinhood-token | - | 62089.00 | yes |
+| robinhood-chain-stocks-ecosystem | trump-media-technology-group-corp-robinhood-token | - | 60899.00 | yes |
 | xstocks-ecosystem | trump-media-technology-group-xstock | XscR1RVZydyrL6Wn7WqbW2k6EmkLuS8SqDzuyptwxoj | 0.00 | no |
 
-### proshares-ultrapro-short-qqq (ProShares UltraPro Short QQQ)
+### taiwan-semiconductor-manufacturing (Taiwan Semiconductor Manufacturing - ADR)
 
-Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | proshares-ultrapro-short-qqq-astock | - | 0.00 | no |
-| bstocks-ecosystem | proshares-ultrapro-short-qqq-bstocks-tokenized-stock | - | 1775046.00 | yes |
-| dinari-ecosystem | proshares-ultrapro-short-qqq-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | proshares-ultrapro-short-qqq-ondo-tokenized | D1tu7Fnm3cCpKyyPXrqm5GXShPqMj7a2SEjjq9fondo | 60185.00 | yes |
-| reality-ecosystem | proshares-ultrapro-short-qqq-etf-rstock | - | 0.00 | no |
-
-### amc-entertainment (AMC Entertainment)
-
-Target: backpack-securities-ecosystem · cohort of 7 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | amc-entertainment-backpack-securities | AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc | 323356.76 | yes |
-| bstocks-ecosystem | amc-entertainment-holdings-bstocks-tokenized-stock | - | 527977.00 | yes |
-| coinbase-ecosystem | amc-entertainment-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | amc-entertainment-holdings-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | amc-entertainment-ondo-tokenized-stocks | C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo | 0.00 | no |
-| reality-ecosystem | amc-entertainment-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | amc-entertainment-holdings-inc-robinhood-token | - | 911021.46 | yes |
+| bstocks-ecosystem | tsmc-bstocks-tokenized-stock | - | 753699.04 | yes |
+| dinari-ecosystem | taiwan-semiconductor-manufacturing-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | taiwan-semiconductor-manufacturing-ondo-tokenized-stock | keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo | 604934.00 | yes |
+| reality-ecosystem | taiwan-semiconductor-rstock | - | 198117.00 | yes |
+| robinhood-chain-stocks-ecosystem | taiwan-semiconductor-manufacturing-robinhood-tokenized-stock | - | 355943.72 | yes |
+| st0x-ecosystem | taiwan-semiconductor-st0x-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | tsmc-xstock | XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV | 0.00 | no |
 
-### ibm (IBM)
+### moderna (Moderna)
 
-Target: backpack-securities-ecosystem · cohort of 8 issuers, 3 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | international-business-machines-backpack-securities | BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk | 686527.00 | yes |
-| bstocks-ecosystem | ibm-bstocks-tokenized-stock | - | 422242.00 | yes |
-| dinari-ecosystem | international-business-machines-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | ibm-ondo-tokenized-stock | C8bZkgSxXkyT1RgxByp2teJ24hgimPLoyEYoNa9ondo | 494420.00 | yes |
-| reality-ecosystem | ibm-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | international-business-machines-corporation-robinhood-token | - | 11196.01 | yes |
-| stove-ecosystem | ibm-corp-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | international-business-machines-xstock | XspwhyYPdWVM8XBHZnpS9hgyag9MKjLRyE3tVfmCbSr | 0.00 | no |
+| anchored-ecosystem | moderna-inc-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | moderna-backpack-securities | MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT | 14913.29 | yes |
+| bstocks-ecosystem | moderna-bstocks-tokenized-stock | - | 1236516.00 | yes |
+| coinbase-ecosystem | moderna-inc-coinbase-tokenized-stock | - | 109381.00 | yes |
+| ondo-tokenized-assets | moderna-ondo-tokenized | 14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo | 140849.00 | yes |
+| reality-ecosystem | moderna-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | moderna-inc-robinhood-token | - | 178635.00 | yes |
+| stove-ecosystem | moderna-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | moderna-xstock | XsViHjyRbiSBskjizb1gszGTmZqtAH8TuqwJ7sB5AcP | 0.00 | no |
+
+### berkshire-hathaway (Berkshire Hathaway)
+
+Target: xstocks-ecosystem · cohort of 5 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| bstocks-ecosystem | berkshire-hathaway-bstocks-tokenized-stock | - | 729249.00 | yes |
+| coinbase-ecosystem | berkshire-hathaway-inc-class-b-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | berkshire-hathaway-class-b-dinari-tokenized-stock | - | 0.00 | no |
+| reality-ecosystem | berkshire-hathaway-b-rstock | - | 0.00 | no |
+| xstocks-ecosystem | berkshire-hathaway-xstock | Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x | 874498.07 | yes |
 
 ### united-states-oil-fund (United States Oil Fund)
 
@@ -981,37 +947,23 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 | anchored-ecosystem | us-oil-fund-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | united-states-oil-fund-lp-backpack-securities | USNv3NkKA27Dh4nsHJDPhW4VoEcTQmjoZyJt2dqdwFu | 0.00 | no |
 | dinari-ecosystem | united-states-oil-fund-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | united-states-oil-fund-ondo-tokenized | rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo | 300235.00 | yes |
+| ondo-tokenized-assets | united-states-oil-fund-ondo-tokenized | rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo | 92196.00 | yes |
 | reality-ecosystem | united-states-oil-fund-lp-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | united-states-oil-fund-robinhood-tokenized-stock | - | 1298612.80 | yes |
+| robinhood-chain-stocks-ecosystem | united-states-oil-fund-robinhood-tokenized-stock | - | 1441382.00 | yes |
 
-### coreweave (CoreWeave)
+### amc-entertainment (AMC Entertainment)
 
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | coreweave-bstocks-tokenized-stock | - | 1153711.00 | yes |
-| coinbase-ecosystem | coreweave-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | coreweave-ondo-tokenized | BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo | 368290.00 | yes |
-| reality-ecosystem | coreweave-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | coreweave-robinhood-tokenized-stock | - | 36201.00 | yes |
-| stove-ecosystem | coreweave-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | coreweave-xstock | Xs3trfdPXSZuxBJsgau6HRfu8SdrCirkwHpPNgSpJz9 | 0.00 | no |
-
-### costco (Costco)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
+Target: backpack-securities-ecosystem · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | costco-wholesale-backpack-securities | CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg | 23248.00 | yes |
-| dinari-ecosystem | costco-wholesale-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | costco-ondo-tokenized-stock | 6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo | 1448455.00 | yes |
-| reality-ecosystem | costco-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | costco-robinhood-tokenized-stock | - | 67069.00 | yes |
-| stove-ecosystem | costco-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | costco-xstock | XsiRaD8qZm1P3KViowDYFS8rZ8BYT2g7ZEeyztthRye | 0.00 | no |
+| backpack-securities-ecosystem | amc-entertainment-backpack-securities | AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc | 314569.58 | yes |
+| bstocks-ecosystem | amc-entertainment-holdings-bstocks-tokenized-stock | - | 322567.00 | yes |
+| coinbase-ecosystem | amc-entertainment-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | amc-entertainment-holdings-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | amc-entertainment-ondo-tokenized-stocks | C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo | 0.00 | no |
+| reality-ecosystem | amc-entertainment-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | amc-entertainment-holdings-inc-robinhood-token | - | 832171.01 | yes |
 
 ### usa-rare-earth (USA Rare Earth)
 
@@ -1019,11 +971,25 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | usa-rare-earth-bstocks-tokenized-stock | - | 1304720.00 | yes |
-| ondo-tokenized-assets | usa-rare-earth-ondo-tokenized | aA1dRckexLmQyppFoWmjKDFjrNFUsZeGzZ7L5xpondo | 150403.00 | yes |
+| bstocks-ecosystem | usa-rare-earth-bstocks-tokenized-stock | - | 1173886.00 | yes |
+| ondo-tokenized-assets | usa-rare-earth-ondo-tokenized | aA1dRckexLmQyppFoWmjKDFjrNFUsZeGzZ7L5xpondo | 151015.00 | yes |
 | reality-ecosystem | usa-rare-earth-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | usa-rare-earth-robinhood-tokenized-stock | - | 78602.00 | yes |
+| robinhood-chain-stocks-ecosystem | usa-rare-earth-robinhood-tokenized-stock | - | 76575.00 | yes |
 | xstocks-ecosystem | usa-rare-earth-inc-xstock | XsJJneENiaBPqqcdK1gMsfwi9cbw111azigzRYHoctX | 0.00 | no |
+
+### coreweave (CoreWeave)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| bstocks-ecosystem | coreweave-bstocks-tokenized-stock | - | 1044174.00 | yes |
+| coinbase-ecosystem | coreweave-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | coreweave-ondo-tokenized | BfPGpgNyxe6rjAru1EJarjSBAcCABuMF5L32v7nondo | 297795.00 | yes |
+| reality-ecosystem | coreweave-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | coreweave-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | coreweave-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | coreweave-xstock | Xs3trfdPXSZuxBJsgau6HRfu8SdrCirkwHpPNgSpJz9 | 0.00 | no |
 
 ### bloom-energy (Bloom Energy)
 
@@ -1031,11 +997,11 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | bloom-energy-bstocks-tokenized-stock | - | 889239.00 | yes |
-| coinbase-ecosystem | bloom-energy-corporation-coinbase-tokenized-stock | - | 116078.00 | yes |
-| ondo-tokenized-assets | bloom-energy-ondo-tokenized | bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo | 151807.00 | yes |
+| bstocks-ecosystem | bloom-energy-bstocks-tokenized-stock | - | 799226.00 | yes |
+| coinbase-ecosystem | bloom-energy-corporation-coinbase-tokenized-stock | - | 113124.00 | yes |
+| ondo-tokenized-assets | bloom-energy-ondo-tokenized | bBMTGF7atoCizHMT3KCeqJzqR2gXFSUXr53AEDgondo | 159917.00 | yes |
 | reality-ecosystem | bloom-energy-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | bloom-energy-robinhood-tokenized-stock | - | 363712.00 | yes |
+| robinhood-chain-stocks-ecosystem | bloom-energy-robinhood-tokenized-stock | - | 264969.00 | yes |
 | stove-ecosystem | bloom-energy-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | bloom-energy-xstock | XsmGSEqT6VXpVis3aVBDxaNwPgHNXbkjkVUCncsLkNB | 0.00 | no |
 
@@ -1046,52 +1012,9 @@ Target: republic-tokenized-pre-ipo-assets · cohort of 4 issuers, 3 Solana-deplo
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | ondo-tokenized-assets | openai-ondo-private-market-note | - | 0.00 | no |
-| prestocks-ecosystem | openai-prestocks-2 | PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF | 165204.00 | yes |
-| republic-tokenized-pre-ipo-assets | openai-republic-pre-ipo | 8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3 | 1221131.00 | yes |
-| tessera-tokenized-pre-ipo-assets | openai-tessera-pre-ipo | oPAiAikWTaFj9RYoRFD35ccfwhnMcB3ThgBZRHSkjTZ | 84677.00 | yes |
-
-### berkshire-hathaway (Berkshire Hathaway)
-
-Target: xstocks-ecosystem · cohort of 5 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | berkshire-hathaway-bstocks-tokenized-stock | - | 816043.00 | yes |
-| coinbase-ecosystem | berkshire-hathaway-inc-class-b-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | berkshire-hathaway-class-b-dinari-tokenized-stock | - | 0.00 | no |
-| reality-ecosystem | berkshire-hathaway-b-rstock | - | 0.00 | no |
-| xstocks-ecosystem | berkshire-hathaway-xstock | Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x | 645434.00 | yes |
-
-### eli-lilly (Eli Lilly)
-
-Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | eli-lilly-and-company-backpack-securities | LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD | 36174.27 | yes |
-| bstocks-ecosystem | eli-lilly-bstocks-tokenized-stock | - | 482579.00 | yes |
-| coinbase-ecosystem | eli-lilly-co-coinbase-tokenized-stock | - | 119346.00 | yes |
-| dinari-ecosystem | eli-lilly-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | eli-lilly-ondo-tokenized-stock | eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo | 650812.00 | yes |
-| reality-ecosystem | eli-lilly-and-co-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | eli-lilly-robinhood-tokenized-stock | - | 69867.00 | yes |
-| stove-ecosystem | eli-lilly-and-co-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | eli-lilly-xstock | Xsnuv4omNoHozR6EEW5mXkw8Nrny5rB3jVfLqi6gKMH | 24743.00 | yes |
-
-### gamestop (GameStop)
-
-Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | gamestop-astock | - | 0.00 | no |
-| bstocks-ecosystem | gamestop-bstocks-tokenized-stock | - | 495523.00 | yes |
-| coinbase-ecosystem | gamestop-corp-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | gamestop-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | gamestop-ondo-tokenized-stock | aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo | 356420.00 | yes |
-| reality-ecosystem | gamestop-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | gamestop-robinhood-tokenized-stock | - | 214328.00 | yes |
-| xstocks-ecosystem | gamestop-xstock | Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc | 279861.06 | yes |
+| prestocks-ecosystem | openai-prestocks-2 | PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF | 241699.00 | yes |
+| republic-tokenized-pre-ipo-assets | openai-republic-pre-ipo | 8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3 | 951389.00 | yes |
+| tessera-tokenized-pre-ipo-assets | openai-tessera-pre-ipo | oPAiAikWTaFj9RYoRFD35ccfwhnMcB3ThgBZRHSkjTZ | 83521.00 | yes |
 
 ### exxon-mobil (Exxon Mobil)
 
@@ -1100,7 +1023,7 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | dinari-ecosystem | exxon-mobil-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | exxon-mobil-ondo-tokenized-stocks | qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo | 1265145.00 | yes |
+| ondo-tokenized-assets | exxon-mobil-ondo-tokenized-stocks | qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo | 1249066.00 | yes |
 | reality-ecosystem | exxon-mobil-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | exxon-mobil-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | exxon-mobil-stove-tokenized-stock | - | 0.00 | no |
@@ -1112,9 +1035,9 @@ Target: backpack-securities-ecosystem · cohort of 4 issuers, 1 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | blackberry-backpack-securities | BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy | 15790.63 | yes |
-| bstocks-ecosystem | blackberry-bstocks-tokenized-stock | - | 1197058.00 | yes |
-| reality-ecosystem | blackberry-rstock | - | 14414.24 | yes |
+| backpack-securities-ecosystem | blackberry-backpack-securities | BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy | 13189.21 | yes |
+| bstocks-ecosystem | blackberry-bstocks-tokenized-stock | - | 1197819.00 | yes |
+| reality-ecosystem | blackberry-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | blackberry-limited-robinhood-token | - | 0.00 | no |
 
 ### vertiv (Vertiv)
@@ -1125,23 +1048,22 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | vertiv-astock | - | 0.00 | no |
 | coinbase-ecosystem | vertiv-holdings-co-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | vertiv-ondo-tokenized | MkN2TZSYTFBdMRLf9EVcfhstTwnazH8knd9hpepondo | 1113207.00 | yes |
-| reality-ecosystem | vertiv-holdings-rstock | - | 58904.00 | yes |
+| ondo-tokenized-assets | vertiv-ondo-tokenized | MkN2TZSYTFBdMRLf9EVcfhstTwnazH8knd9hpepondo | 1109164.00 | yes |
+| reality-ecosystem | vertiv-holdings-rstock | - | 45136.00 | yes |
 | robinhood-chain-stocks-ecosystem | vertiv-holdings-co-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | vertiv-holdings-co-xstock | XsLUiVEwYeoneKpgR1C2Q4DBUZhX4xDktSCfQqq8zmn | 0.00 | no |
 
-### coherent (Coherent)
+### shopify (Shopify)
 
-Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | coherent-backpack-securities | CoHRpXjDRHiZ1EJKi6z5ugwpF8tcoCdWfdtMYgXGcR5X | 0.00 | no |
-| bstocks-ecosystem | coherent-bstocks-tokenized-stock | - | 766289.00 | yes |
-| ondo-tokenized-assets | coherent-ondo-tokenized | BXMkru8ded26p71gJ3AMMwJmwZaYYfQjRo8vbZzondo | 374034.00 | yes |
-| reality-ecosystem | coherent-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | coherent-corp-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | coherent-xstock | XsipFyePxrgwZJrX4s26RJ25cqwpkfn6ec8JLy26w5b | 0.00 | no |
+| backpack-securities-ecosystem | shopify-backpack-securities | SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m | 13940.71 | yes |
+| dinari-ecosystem | shopify-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | shopify-ondo-tokenized-stock | ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo | 1079646.00 | yes |
+| reality-ecosystem | shopify-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | shopify-robinhood-tokenized-stock | - | 0.00 | no |
 
 ### western-digital (Western Digital)
 
@@ -1151,48 +1073,12 @@ Target: ondo-tokenized-assets · cohort of 8 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | western-digital-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | western-digital-backpack-securities | WDCAeonhdKy1STyAxvcFfmWsZknQTGnMPCz2Cw8tJzh | 0.00 | no |
-| bstocks-ecosystem | western-digital-bstocks-tokenized-stock | - | 769986.00 | yes |
+| bstocks-ecosystem | western-digital-bstocks-tokenized-stock | - | 605568.00 | yes |
 | coinbase-ecosystem | western-digital-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | western-digital-ondo-tokenized | FLqH2jB2DZPJP5nnVFAakRKaNTcDZtq71Pnpp6Aondo | 149841.00 | yes |
-| reality-ecosystem | western-digital-rstock | - | 189589.00 | yes |
+| ondo-tokenized-assets | western-digital-ondo-tokenized | FLqH2jB2DZPJP5nnVFAakRKaNTcDZtq71Pnpp6Aondo | 146448.00 | yes |
+| reality-ecosystem | western-digital-rstock | - | 339049.00 | yes |
 | robinhood-chain-stocks-ecosystem | western-digital-corporation-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | western-digital-xstock | XsmopJuh6C6uNFJa3KaVoYqEtrf3Y7M5LYwRLKLER3h | 0.00 | no |
-
-### shopify (Shopify)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | shopify-backpack-securities | SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m | 17494.34 | yes |
-| dinari-ecosystem | shopify-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | shopify-ondo-tokenized-stock | ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo | 1079780.00 | yes |
-| reality-ecosystem | shopify-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | shopify-robinhood-tokenized-stock | - | 0.00 | no |
-
-### mara-holdings (MARA Holdings)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | mara-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | mara-holdings-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | mara-holdings-ondo-tokenized-stock | ETCJUmuhs5aY62xgEVWCZ5JR8KPdeXUaJz3LuC5ondo | 1030763.00 | yes |
-| reality-ecosystem | mara-holdings-rstock | - | 0.00 | no |
-| xstocks-ecosystem | mara-xstock | XsguBZPkM9BDmxspmWe29EmrYZBv21ENcC27Pqh7grB | 0.00 | no |
-
-### pdd-holdings (PDD Holdings)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | pdd-holdings-bstocks-tokenized-stock | - | 560575.00 | yes |
-| coinbase-ecosystem | pdd-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | pdd-holdings-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | pdd-holdings-ondo-tokenized | PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo | 278762.00 | yes |
-| reality-ecosystem | pdd-holdings-rstock | - | 167860.00 | yes |
 
 ### strategy-pp-variable (Strategy PP Variable)
 
@@ -1202,25 +1088,94 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | backpack-securities-ecosystem | strategy-stretch-preferred-stock-backpack-securities | STRCfnmWSabEJzhJdT1zNYv1Aub82Zf1JqeyzCHCsPT | 0.00 | no |
 | dinari-ecosystem | strategy-stretch-preferred-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | strategy-stretch-preferred-ondo-tokenized | y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo | 695753.00 | yes |
+| ondo-tokenized-assets | strategy-stretch-preferred-ondo-tokenized | y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo | 726648.00 | yes |
 | reality-ecosystem | strategy-inc-var-rt-ser-a-perp-stretch-preferred-stk-rstock | - | 0.00 | no |
-| xstocks-ecosystem | strategy-pp-variable-xstock | Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH | 284414.00 | yes |
+| xstocks-ecosystem | strategy-pp-variable-xstock | Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH | 361883.00 | yes |
 
-### reddit (Reddit)
+### ibm (IBM)
+
+Target: ondo-tokenized-assets · cohort of 8 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | international-business-machines-backpack-securities | BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk | 307854.00 | yes |
+| bstocks-ecosystem | ibm-bstocks-tokenized-stock | - | 383582.00 | yes |
+| dinari-ecosystem | international-business-machines-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | ibm-ondo-tokenized-stock | C8bZkgSxXkyT1RgxByp2teJ24hgimPLoyEYoNa9ondo | 343653.00 | yes |
+| reality-ecosystem | ibm-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | international-business-machines-corporation-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | ibm-corp-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | international-business-machines-xstock | XspwhyYPdWVM8XBHZnpS9hgyag9MKjLRyE3tVfmCbSr | 0.00 | no |
+
+### eli-lilly (Eli Lilly)
 
 Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| anchored-ecosystem | reddit-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | reddit-backpack-securities | RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh | 95729.00 | yes |
-| bstocks-ecosystem | reddit-bstocks-tokenized-stock | - | 486009.00 | yes |
-| coinbase-ecosystem | reddit-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | reddit-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | reddit-ondo-tokenized-stock | HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo | 216159.00 | yes |
-| reality-ecosystem | reddit-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | reddit-robinhood-tokenized-stock | - | 131636.00 | yes |
-| xstocks-ecosystem | reddit-xstock | XsXEEJX7WoXfre8ZqYx1M1yXnEwd1Ww3YhvfESA2DzE | 0.00 | no |
+| backpack-securities-ecosystem | eli-lilly-and-company-backpack-securities | LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD | 22270.00 | yes |
+| bstocks-ecosystem | eli-lilly-bstocks-tokenized-stock | - | 322059.00 | yes |
+| coinbase-ecosystem | eli-lilly-co-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | eli-lilly-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | eli-lilly-ondo-tokenized-stock | eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo | 504473.24 | yes |
+| reality-ecosystem | eli-lilly-and-co-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | eli-lilly-robinhood-tokenized-stock | - | 64365.00 | yes |
+| stove-ecosystem | eli-lilly-and-co-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | eli-lilly-xstock | Xsnuv4omNoHozR6EEW5mXkw8Nrny5rB3jVfLqi6gKMH | 20440.00 | yes |
+
+### costco (Costco)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | costco-wholesale-backpack-securities | CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg | 0.00 | no |
+| dinari-ecosystem | costco-wholesale-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | costco-ondo-tokenized-stock | 6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo | 860002.00 | yes |
+| reality-ecosystem | costco-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | costco-robinhood-tokenized-stock | - | 33493.00 | yes |
+| stove-ecosystem | costco-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | costco-xstock | XsiRaD8qZm1P3KViowDYFS8rZ8BYT2g7ZEeyztthRye | 0.00 | no |
+
+### coherent (Coherent)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | coherent-backpack-securities | CoHRpXjDRHiZ1EJKi6z5ugwpF8tcoCdWfdtMYgXGcR5X | 0.00 | no |
+| bstocks-ecosystem | coherent-bstocks-tokenized-stock | - | 605520.00 | yes |
+| ondo-tokenized-assets | coherent-ondo-tokenized | BXMkru8ded26p71gJ3AMMwJmwZaYYfQjRo8vbZzondo | 282089.00 | yes |
+| reality-ecosystem | coherent-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | coherent-corp-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | coherent-xstock | XsipFyePxrgwZJrX4s26RJ25cqwpkfn6ec8JLy26w5b | 0.00 | no |
+
+### mara-holdings (MARA Holdings)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | mara-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | mara-holdings-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | mara-holdings-ondo-tokenized-stock | ETCJUmuhs5aY62xgEVWCZ5JR8KPdeXUaJz3LuC5ondo | 884281.00 | yes |
+| reality-ecosystem | mara-holdings-rstock | - | 0.00 | no |
+| xstocks-ecosystem | mara-xstock | XsguBZPkM9BDmxspmWe29EmrYZBv21ENcC27Pqh7grB | 0.00 | no |
+
+### gamestop (GameStop)
+
+Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | gamestop-astock | - | 0.00 | no |
+| bstocks-ecosystem | gamestop-bstocks-tokenized-stock | - | 143030.00 | yes |
+| coinbase-ecosystem | gamestop-corp-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | gamestop-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | gamestop-ondo-tokenized-stock | aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo | 307745.00 | yes |
+| reality-ecosystem | gamestop-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | gamestop-robinhood-tokenized-stock | - | 215587.00 | yes |
+| xstocks-ecosystem | gamestop-xstock | Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc | 185297.00 | yes |
 
 ### qualcomm (Qualcomm)
 
@@ -1228,26 +1183,26 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | qualcomm-bstocks-tokenized-stock | - | 541095.00 | yes |
+| bstocks-ecosystem | qualcomm-bstocks-tokenized-stock | - | 420691.00 | yes |
 | coinbase-ecosystem | qualcomm-incorporated-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | qualcomm-ondo-tokenized-stock | hrmX7MV5hifoaBVjnrdpz698yABxrbBNAcWtWo9ondo | 319564.00 | yes |
-| reality-ecosystem | qualcomm-rstock | - | 55754.00 | yes |
+| ondo-tokenized-assets | qualcomm-ondo-tokenized-stock | hrmX7MV5hifoaBVjnrdpz698yABxrbBNAcWtWo9ondo | 271045.00 | yes |
+| reality-ecosystem | qualcomm-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | qualcomm-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | qualcomm-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | qualcomm-xstock | XsUUG8bjFN2KvzLTpzavvEKdAjMAeLTZiTeAQJ9uhvB | 0.00 | no |
 
-### astera-labs (Astera Labs)
+### corning (Corning)
 
 Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | astera-labs-bstocks-tokenized-stock | - | 690727.00 | yes |
-| coinbase-ecosystem | astera-labs-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | astera-labs-ondo-tokenized | cskxd6aqyqJMYgLZmFYfYecWkjasRJDEtm1QVxsondo | 157171.00 | yes |
-| reality-ecosystem | astera-labs-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | astera-labs-inc-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | astera-labs-xstock | XsuJLDjTibUFnh1gNgnXeDSjQTVffnaWFKzUht5rVvc | 0.00 | no |
+| bstocks-ecosystem | corning-bstocks-tokenized-stock | - | 513805.00 | yes |
+| ondo-tokenized-assets | corning-ondo-tokenized | YQzNQh2YSFQ6nh91E8Ja71U6JuZDLap5jJCsELGondo | 147014.00 | yes |
+| reality-ecosystem | corning-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | corning-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | corning-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | corning-xstock | Xsg3UgvjxpUgV3WZx9Wt9deLx7qvKYp6ZLY6xMY2Dfq | 0.00 | no |
 
 ### dell (Dell)
 
@@ -1256,40 +1211,42 @@ Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | dell-technologies-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | dell-technologies-backpack-securities | DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy | 34927.69 | yes |
-| bstocks-ecosystem | dell-bstocks-tokenized-stock | - | 525171.00 | yes |
+| backpack-securities-ecosystem | dell-technologies-backpack-securities | DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy | 35253.50 | yes |
+| bstocks-ecosystem | dell-bstocks-tokenized-stock | - | 366807.00 | yes |
 | coinbase-ecosystem | dell-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | dell-technologies-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | dell-technologies-ondo-tokenized | cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon | 173015.00 | yes |
+| ondo-tokenized-assets | dell-technologies-ondo-tokenized | cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon | 177034.00 | yes |
 | reality-ecosystem | dell-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | dell-robinhood-tokenized-stock | - | 92936.00 | yes |
+| robinhood-chain-stocks-ecosystem | dell-robinhood-tokenized-stock | - | 73525.00 | yes |
 | xstocks-ecosystem | dell-technologies-inc-xstock | Xsu7Tc5J2fVUE4H5vYAiSr34cvLJeCsYPMjAYnayQn6 | 0.00 | no |
 
-### ishares-semiconductor-etf (iShares Semiconductor ETF)
+### pdd-holdings (PDD Holdings)
 
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | ishares-semiconductor-etf-bstocks-tokenized-etf | - | 269675.00 | yes |
-| dinari-ecosystem | ishares-semiconductor-etf-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | ishares-semiconductor-etf-ondo-tokenized | EN5pHc1LccUSojxb7kkyQi7v7iJN5RpDq6qz3DHondo | 34071.00 | yes |
-| reality-ecosystem | ishares-semiconductor-etf-rstock | - | 490598.00 | yes |
-| robinhood-chain-stocks-ecosystem | ishares-semiconductor-etf-robinhood-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | ishares-semiconductor-xstock | XsEsHeiNZf88sABxu74TPuXbQThdaQGdzPVZUBicjtQ | 0.00 | no |
-
-### corning (Corning)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | corning-bstocks-tokenized-stock | - | 647870.00 | yes |
-| ondo-tokenized-assets | corning-ondo-tokenized | YQzNQh2YSFQ6nh91E8Ja71U6JuZDLap5jJCsELGondo | 143057.00 | yes |
-| reality-ecosystem | corning-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | corning-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | corning-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | corning-xstock | Xsg3UgvjxpUgV3WZx9Wt9deLx7qvKYp6ZLY6xMY2Dfq | 0.00 | no |
+| bstocks-ecosystem | pdd-holdings-bstocks-tokenized-stock | - | 411859.53 | yes |
+| coinbase-ecosystem | pdd-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | pdd-holdings-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | pdd-holdings-ondo-tokenized | PnjETBCLC318DRejo9cMQKAmET9PvW8AEFGWMNtondo | 231385.00 | yes |
+| reality-ecosystem | pdd-holdings-rstock | - | 0.00 | no |
+
+### reddit (Reddit)
+
+Target: ondo-tokenized-assets · cohort of 9 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | reddit-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | reddit-backpack-securities | RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh | 73412.00 | yes |
+| bstocks-ecosystem | reddit-bstocks-tokenized-stock | - | 329711.00 | yes |
+| coinbase-ecosystem | reddit-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | reddit-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | reddit-ondo-tokenized-stock | HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo | 218552.00 | yes |
+| reality-ecosystem | reddit-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | reddit-robinhood-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | reddit-xstock | XsXEEJX7WoXfre8ZqYx1M1yXnEwd1Ww3YhvfESA2DzE | 0.00 | no |
 
 ### nokia (Nokia)
 
@@ -1297,34 +1254,23 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | nokia-bstocks-tokenized-stock | - | 631915.00 | yes |
+| bstocks-ecosystem | nokia-bstocks-tokenized-stock | - | 468928.00 | yes |
 | coinbase-ecosystem | nokia-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | nokia-ondo-tokenized | amE2ANm5dyG6RTkJHdtzvWcuR8ChBZCEm5Jiqwdondo | 147653.00 | yes |
+| ondo-tokenized-assets | nokia-ondo-tokenized | amE2ANm5dyG6RTkJHdtzvWcuR8ChBZCEm5Jiqwdondo | 150813.00 | yes |
 | reality-ecosystem | nokia-rstock | - | 0.00 | no |
 
-### jpmorgan-chase (JPMorgan Chase)
+### astera-labs (Astera Labs)
 
 Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | jpmorgan-chase-bstocks-tokenized-stock | - | 391637.12 | yes |
-| dinari-ecosystem | jpmorgan-chase-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | jpmorgan-chase-ondo-tokenized-stock | E5Gczsavxcomqf6Cw1sGCKLabL1xYD2FzKxVoB4ondo | 277241.00 | yes |
-| reality-ecosystem | jpmorgan-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | jpmorgan-chase-co-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | jpmorgan-chase-xstock | XsMAqkcKsUewDrzVkait4e5u4y8REgtyS7jWgCpLV2C | 0.00 | no |
-
-### credo-technology-group-holding (Credo Technology Group Holding)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | credo-technology-bstocks-tokenized-stock | - | 514509.00 | yes |
-| ondo-tokenized-assets | credo-technology-group-holding-ondo-tokenized | d4Rc6KvP3nQT8zC86Z31zM1DJCSfUD6y424cKnZondo | 152804.00 | yes |
-| reality-ecosystem | credo-technology-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | credo-technology-group-holding-ltd-ordinary-shares-robinhood-token | - | 0.00 | no |
+| bstocks-ecosystem | astera-labs-bstocks-tokenized-stock | - | 431433.00 | yes |
+| coinbase-ecosystem | astera-labs-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | astera-labs-ondo-tokenized | cskxd6aqyqJMYgLZmFYfYecWkjasRJDEtm1QVxsondo | 164763.00 | yes |
+| reality-ecosystem | astera-labs-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | astera-labs-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | astera-labs-xstock | XsuJLDjTibUFnh1gNgnXeDSjQTVffnaWFKzUht5rVvc | 0.00 | no |
 
 ### ast-spacemobile (AST SpaceMobile)
 
@@ -1332,13 +1278,65 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | ast-spacemobile-bstocks-tokenized-stock | - | 504075.00 | yes |
+| bstocks-ecosystem | ast-spacemobile-bstocks-tokenized-stock | - | 416049.00 | yes |
 | coinbase-ecosystem | ast-spacemobile-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | ast-spacemobile-ondo-tokenized | B6ry9goGNvVbhq7gWHzs3p6emJ1gLaMhu4By9TTondo | 151648.00 | yes |
+| ondo-tokenized-assets | ast-spacemobile-ondo-tokenized | B6ry9goGNvVbhq7gWHzs3p6emJ1gLaMhu4By9TTondo | 149476.00 | yes |
 | reality-ecosystem | ast-spacemobile-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | ast-spacemobile-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | ast-spacemobile-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | ast-spacemobile-xstock | XsR4LAtaBgTKTRUhiijY1ba13nx4bepeEcag2Pr4dZ1 | 0.00 | no |
+
+### credo-technology-group-holding (Credo Technology Group Holding)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| bstocks-ecosystem | credo-technology-bstocks-tokenized-stock | - | 384065.00 | yes |
+| ondo-tokenized-assets | credo-technology-group-holding-ondo-tokenized | d4Rc6KvP3nQT8zC86Z31zM1DJCSfUD6y424cKnZondo | 158892.00 | yes |
+| reality-ecosystem | credo-technology-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | credo-technology-group-holding-ltd-ordinary-shares-robinhood-token | - | 0.00 | no |
+
+### oklo (Oklo)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | oklo-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | oklo-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | oklo-ondo-tokenized | m6oDLvJT7rY7M1TxuLWP3pWmAPg2cCWDQR1NKiEondo | 494108.00 | yes |
+| reality-ecosystem | oklo-inc-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | oklo-inc-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | oklo-inc-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | oklo-xstock | XsJb1p4Ks6VFggq68JyMz7S3kdRfkqh4wA6EMyxi4DD | 0.00 | no |
+
+### arm-holdings-plc (Arm Holdings plc)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | arm-holdings-astock | - | 0.00 | no |
+| bstocks-ecosystem | arm-bstocks-tokenized-stock | - | 215746.00 | yes |
+| coinbase-ecosystem | arm-holdings-plc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | arm-holdings-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | arm-holdings-plc-ondo-tokenized-stock | 15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo | 264076.00 | yes |
+| reality-ecosystem | arm-holdings-rstock | - | 0.00 | no |
+| xstocks-ecosystem | arm-xstock | XswUFSYE5CWsZM3X3yo6e2pZvxcAzx912DonGvgUFka | 0.00 | no |
+
+### jpmorgan-chase (JPMorgan Chase)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| bstocks-ecosystem | jpmorgan-chase-bstocks-tokenized-stock | - | 235409.72 | yes |
+| dinari-ecosystem | jpmorgan-chase-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | jpmorgan-chase-ondo-tokenized-stock | E5Gczsavxcomqf6Cw1sGCKLabL1xYD2FzKxVoB4ondo | 234956.00 | yes |
+| reality-ecosystem | jpmorgan-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | jpmorgan-chase-co-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | jpmorgan-chase-xstock | XsMAqkcKsUewDrzVkait4e5u4y8REgtyS7jWgCpLV2C | 0.00 | no |
 
 ### paypal (PayPal)
 
@@ -1346,10 +1344,10 @@ Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | paypal-bstocks-tokenized-stock | - | 477815.00 | yes |
+| bstocks-ecosystem | paypal-bstocks-tokenized-stock | - | 318487.00 | yes |
 | coinbase-ecosystem | paypal-holdings-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | paypal-holdings-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | paypal-ondo-tokenized-stock | hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo | 146228.00 | yes |
+| ondo-tokenized-assets | paypal-ondo-tokenized-stock | hM7B3UQTTR81mS27SxDDPzBbjejmo8fnpFjzgv9ondo | 148127.00 | yes |
 | reality-ecosystem | paypal-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | paypal-holdings-inc-robinhood-token | - | 0.00 | no |
 | stove-ecosystem | paypal-stove-tokenized-stock | - | 0.00 | no |
@@ -1362,8 +1360,8 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | seagate-technology-astock | - | 0.00 | no |
-| bstocks-ecosystem | seagate-bstocks-tokenized-stock | - | 413626.00 | yes |
-| ondo-tokenized-assets | seagate-ondo-tokenized | EXtprP1wzrNo2bByrU9JyzqEg2hQMSCVJakeHHYondo | 141016.00 | yes |
+| bstocks-ecosystem | seagate-bstocks-tokenized-stock | - | 313185.00 | yes |
+| ondo-tokenized-assets | seagate-ondo-tokenized | EXtprP1wzrNo2bByrU9JyzqEg2hQMSCVJakeHHYondo | 139723.00 | yes |
 | reality-ecosystem | seagate-technology-rstock | - | 0.00 | no |
 | stove-ecosystem | seagate-technology-stove-tokenized-stock | - | 0.00 | no |
 
@@ -1373,185 +1371,13 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| bstocks-ecosystem | adobe-bstocks-tokenized-stock | - | 156703.00 | yes |
+| bstocks-ecosystem | adobe-bstocks-tokenized-stock | - | 158800.00 | yes |
 | coinbase-ecosystem | adobe-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | adobe-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | adobe-ondo-tokenized-stock | 12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo | 380274.00 | yes |
+| ondo-tokenized-assets | adobe-ondo-tokenized-stock | 12Rh6JhfW4X5fKP16bbUdb4pcVCKDHFB48x8GG33ondo | 291734.00 | yes |
 | reality-ecosystem | adobe-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | adobe-inc-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | adobe-xstock | XsDZMGEU8zadWFCkTtPBoPWYcUX3JHVmghnwf2Mve2q | 0.00 | no |
-
-### arm-holdings-plc (Arm Holdings plc)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | arm-holdings-astock | - | 0.00 | no |
-| bstocks-ecosystem | arm-bstocks-tokenized-stock | - | 236209.00 | yes |
-| coinbase-ecosystem | arm-holdings-plc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | arm-holdings-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | arm-holdings-plc-ondo-tokenized-stock | 15SsCZqCsM9fZGhTmP4rdJTPT9WGZKazDSsgeQ8ondo | 273964.00 | yes |
-| reality-ecosystem | arm-holdings-rstock | - | 0.00 | no |
-| xstocks-ecosystem | arm-xstock | XswUFSYE5CWsZM3X3yo6e2pZvxcAzx912DonGvgUFka | 0.00 | no |
-
-### ishares-gold-trust (iShares Gold Trust)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| dinari-ecosystem | ishares-gold-trust-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | ishares-gold-trust-ondo-tokenized-stock | M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo | 481359.00 | yes |
-| reality-ecosystem | ishares-gold-trust-rstock | - | 0.00 | no |
-| st0x-ecosystem | ishares-gold-trust-st0x-tokenized-etf | - | 0.00 | no |
-
-### oklo (Oklo)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | oklo-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | oklo-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | oklo-ondo-tokenized | m6oDLvJT7rY7M1TxuLWP3pWmAPg2cCWDQR1NKiEondo | 438868.00 | yes |
-| reality-ecosystem | oklo-inc-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | oklo-inc-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | oklo-inc-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | oklo-xstock | XsJb1p4Ks6VFggq68JyMz7S3kdRfkqh4wA6EMyxi4DD | 0.00 | no |
-
-### applied-materials (Applied Materials)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| bstocks-ecosystem | applied-materials-bstocks-tokenized-stock | - | 143984.00 | yes |
-| ondo-tokenized-assets | applied-materials-ondo-tokenized-stocks | 7eRX747PSbVtGVx3qD5UFdkNM2BfTy86ikUiCMhondo | 292540.00 | yes |
-| reality-ecosystem | applied-materials-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | applied-materials-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | applied-materials-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | applied-materials-inc-xstock | XsQZdaWUAGC4R3fgD2N1fupKvJfJq6YM51ccnsLUWFA | 0.00 | no |
-
-### super-micro-computer (Super Micro Computer)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | super-micro-computer-astock | - | 0.00 | no |
-| bstocks-ecosystem | super-micro-computer-bstocks-tokenized-stock | - | 159815.00 | yes |
-| ondo-tokenized-assets | super-micro-computer-ondo-tokenized-stock | jLca79XzcewRuBZyaJxVxuKpUHcEix1X4CP1RP9ondo | 274725.00 | yes |
-| reality-ecosystem | super-micro-computer-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | super-micro-computer-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | super-micro-computer-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | super-micro-computer-inc-xstock | XsMxAoJP47FQGLsVUvSS2QfBaHdNsd7DRU6nWRL8RSa | 0.00 | no |
-
-### ge-vernova (GE Vernova)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | ge-vernova-astock | - | 0.00 | no |
-| bstocks-ecosystem | ge-vernova-bstocks-tokenized-stock | - | 281743.00 | yes |
-| ondo-tokenized-assets | ge-vernova-ondo-tokenized | CgZSv89BL58ybWfWobANKEU8nV9jYfFw23G2DZEondo | 149442.00 | yes |
-| reality-ecosystem | ge-vernova-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | ge-vernova-inc-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | ge-vernova-inc-xstock | XswXzAsMV9kebQjCVtr1btvrQgQ7C4C9kKgH4QYAVzw | 0.00 | no |
-
-### salesforce (Salesforce)
-
-Target: ondo-tokenized-assets · cohort of 9 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | salesforce-astock | - | 0.00 | no |
-| bstocks-ecosystem | salesforce-bstocks-tokenized-stock | - | 99992.00 | yes |
-| coinbase-ecosystem | salesforce-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | salesforce-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | salesforce-ondo-tokenized-stock | 7D7ukbcnUNYt7Et5vtsDZhAy28MKu9pkHka1Hp9ondo | 289928.00 | yes |
-| reality-ecosystem | salesforce-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | salesforce-inc-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | salesforce-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | salesforce-xstock | XsczbcQ3zfcgAEt9qHQES8pxKAVG5rujPSHQEXi4kaN | 0.00 | no |
-
-### ondas-holdings (Ondas Holdings)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | ondas-inc-astock | - | 0.00 | no |
-| ondo-tokenized-assets | ondas-holdings-ondo-tokenized | 7qy1j4Mechfyr6uAST3djH4vk4kiEYC2cjEytXdondo | 374607.00 | yes |
-| reality-ecosystem | ondas-rstock | - | 0.00 | no |
-| xstocks-ecosystem | ondas-xstock | Xsgc9YTqdAH1GzDLBGQcScCMgkKsVBn4hBmqtNRospY | 0.00 | no |
-
-### uber (Uber)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | uber-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | uber-technologies-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | uber-ondo-tokenized-stock | KJNeFW3kk3ycPjXpC6cbuyckjeYHacc2ekhtAi5ondo | 372996.00 | yes |
-| reality-ecosystem | uber-technologies-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | uber-technologies-inc-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | uber-technologies-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | uber-xstock | XsAsZLF4MmsvS1sDxRMrUz7REjHfwbC9UAMXSRBqgEB | 0.00 | no |
-
-### roblox (Roblox)
-
-Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | roblox-backpack-securities | RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE | 320976.00 | yes |
-| coinbase-ecosystem | roblox-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | roblox-dinari-tokenized-stock | - | 0.00 | no |
-| reality-ecosystem | roblox-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | roblox-robinhood-tokenized-stock | - | 51672.98 | yes |
-| xstocks-ecosystem | roblox-xstock | Xss5RAku5EH6UViFdvW7ss9xQjwQLsrs2opPMhb3k43 | 0.00 | no |
-
-### d-wave-quantum (D-Wave Quantum)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | d-wave-quantum-astock | - | 0.00 | no |
-| coinbase-ecosystem | d-wave-quantum-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | d-wave-quantum-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | d-wave-quantum-ondo-tokenized-stock | hqJXutLF6f7DxStrWCrnZDfXzbNTZmvi3KheVi6ondo | 369474.00 | yes |
-| reality-ecosystem | d-wave-quantum-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | d-wave-quantum-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | d-wave-quantum-stove-tokenized-stock | - | 0.00 | no |
-
-### robostrategy (RoboStrategy)
-
-Target: backpack-securities-ecosystem · cohort of 6 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | robostrategy-inc-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | robostrategy-backpack-securities | BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T | 243587.00 | yes |
-| bstocks-ecosystem | robostrategy-bstocks-tokenized-stock | - | 124898.00 | yes |
-| ondo-tokenized-assets | robostrategy-ondo-tokenized | b8UDyp3Yx19rcdaBUNegoojyUdhPpiPQ46bFrtQQQon | 0.00 | no |
-| reality-ecosystem | robostrategy-rstock | - | 0.00 | no |
-| xstocks-ecosystem | robostrategy-xstock | Xsi8P9r7ZWDBBnBj9JTfnKWqyKNV19X2CQPWQsGdjnS | 0.00 | no |
-
-### mp-materials (MP Materials)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | mp-materials-corp-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | mp-materials-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | mp-materials-ondo-tokenized | XwFm5GiKPVTvPiEbQpdc6vJbFEpsUXRMf6TcSxnondo | 358554.00 | yes |
-| reality-ecosystem | mp-materials-rstock | - | 0.00 | no |
-| xstocks-ecosystem | mp-materials-xstock | XsFARXCfXKCdu6BxV2WACBt3Dk88nxLujoqPzyyBib9 | 0.00 | no |
 
 ### chevron (Chevron)
 
@@ -1561,23 +1387,91 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | coinbase-ecosystem | chevron-corporation-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | chevron-corp-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | chevron-ondo-tokenized-stock | 7tgKziACteG26VjV5xKufojKxwTgCFyTwmWUmz5ondo | 353579.00 | yes |
+| ondo-tokenized-assets | chevron-ondo-tokenized-stock | 7tgKziACteG26VjV5xKufojKxwTgCFyTwmWUmz5ondo | 435697.00 | yes |
 | reality-ecosystem | chevron-rstock | - | 0.00 | no |
 | stove-ecosystem | chevron-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | chevron-xstock | XsNNMt7WTNA2sV3jrb1NNfNgapxRF5i4i6GcnTRRHts | 0.00 | no |
 
-### snowflake (Snowflake)
+### ishares-gold-trust (iShares Gold Trust)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| dinari-ecosystem | ishares-gold-trust-dinari-tokenized-etf | - | 0.00 | no |
+| ondo-tokenized-assets | ishares-gold-trust-ondo-tokenized-stock | M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo | 405740.00 | yes |
+| reality-ecosystem | ishares-gold-trust-rstock | - | 0.00 | no |
+| st0x-ecosystem | ishares-gold-trust-st0x-tokenized-etf | - | 0.00 | no |
+
+### super-micro-computer (Super Micro Computer)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | super-micro-computer-astock | - | 0.00 | no |
+| bstocks-ecosystem | super-micro-computer-bstocks-tokenized-stock | - | 158699.00 | yes |
+| ondo-tokenized-assets | super-micro-computer-ondo-tokenized-stock | jLca79XzcewRuBZyaJxVxuKpUHcEix1X4CP1RP9ondo | 230880.00 | yes |
+| reality-ecosystem | super-micro-computer-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | super-micro-computer-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | super-micro-computer-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | super-micro-computer-inc-xstock | XsMxAoJP47FQGLsVUvSS2QfBaHdNsd7DRU6nWRL8RSa | 0.00 | no |
+
+### applied-materials (Applied Materials)
 
 Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | snowflake-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | snowflake-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | snowflake-ondo-tokenized-stock | JmFLCBwoNvcXy6B2VqABg6m784ubkXpaEx3p7S5ondo | 303216.00 | yes |
-| reality-ecosystem | snowflake-rstock | - | 48338.00 | yes |
-| robinhood-chain-stocks-ecosystem | snowflake-inc-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | snowflake-xstock | Xs3QCTNpPWTFYRQ9yPv9gsvWKNJGk45UQ1bb1w7xznc | 0.00 | no |
+| bstocks-ecosystem | applied-materials-bstocks-tokenized-stock | - | 128665.00 | yes |
+| ondo-tokenized-assets | applied-materials-ondo-tokenized-stocks | 7eRX747PSbVtGVx3qD5UFdkNM2BfTy86ikUiCMhondo | 248610.00 | yes |
+| reality-ecosystem | applied-materials-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | applied-materials-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | applied-materials-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | applied-materials-inc-xstock | XsQZdaWUAGC4R3fgD2N1fupKvJfJq6YM51ccnsLUWFA | 0.00 | no |
+
+### quantum-computing (Quantum Computing)
+
+Target: backpack-securities-ecosystem · cohort of 7 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | quantum-computing-inc-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | quantum-computing-backpack-securities | QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw | 358034.00 | yes |
+| coinbase-ecosystem | quantum-computing-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | quantum-computing-ondo-tokenized | E4YowrHx5wm4RtSjfuvTqtNH3Wf7NEj5tYZGD9Bondo | 0.00 | no |
+| reality-ecosystem | quantum-computing-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | quantum-computing-robinhood-tokenized-stock | - | 11010.78 | yes |
+| xstocks-ecosystem | quantum-computing-xstock | XsRJiWgqGJrDaidERfWfdZkaxdA4VPjVEqN6XFctpp3 | 0.00 | no |
+
+### roblox (Roblox)
+
+Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | roblox-backpack-securities | RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE | 312044.00 | yes |
+| coinbase-ecosystem | roblox-corporation-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | roblox-dinari-tokenized-stock | - | 0.00 | no |
+| reality-ecosystem | roblox-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | roblox-robinhood-tokenized-stock | - | 34872.00 | yes |
+| xstocks-ecosystem | roblox-xstock | Xss5RAku5EH6UViFdvW7ss9xQjwQLsrs2opPMhb3k43 | 0.00 | no |
+
+### salesforce (Salesforce)
+
+Target: ondo-tokenized-assets · cohort of 9 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | salesforce-astock | - | 0.00 | no |
+| bstocks-ecosystem | salesforce-bstocks-tokenized-stock | - | 96316.00 | yes |
+| coinbase-ecosystem | salesforce-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | salesforce-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | salesforce-ondo-tokenized-stock | 7D7ukbcnUNYt7Et5vtsDZhAy28MKu9pkHka1Hp9ondo | 237621.00 | yes |
+| reality-ecosystem | salesforce-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | salesforce-inc-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | salesforce-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | salesforce-xstock | XsczbcQ3zfcgAEt9qHQES8pxKAVG5rujPSHQEXi4kaN | 0.00 | no |
 
 ### cisco-systems (Cisco Systems)
 
@@ -1588,11 +1482,63 @@ Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
 | anchored-ecosystem | cisco-astock | - | 0.00 | no |
 | coinbase-ecosystem | cisco-systems-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | cisco-systems-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | cisco-systems-ondo-tokenized-stock | 7DWcZE1uVc8m2mf9pV8KNov28ET7HsvHkhrhgr9ondo | 323914.00 | yes |
+| ondo-tokenized-assets | cisco-systems-ondo-tokenized-stock | 7DWcZE1uVc8m2mf9pV8KNov28ET7HsvHkhrhgr9ondo | 312097.00 | yes |
 | reality-ecosystem | cisco-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | cisco-systems-inc-robinhood-token | - | 0.00 | no |
 | stove-ecosystem | cisco-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | cisco-xstock | Xsr3pdLQyXvDJBFgpR5nexCEZwXvigb8wbPYp4YoNFf | 0.00 | no |
+| xstocks-ecosystem | cisco-xstock | Xsr3pdLQyXvDJBFgpR5nexCEZwXvigb8wbPYp4YoNFf | 21308.00 | yes |
+
+### ge-vernova (GE Vernova)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | ge-vernova-astock | - | 0.00 | no |
+| bstocks-ecosystem | ge-vernova-bstocks-tokenized-stock | - | 172021.00 | yes |
+| ondo-tokenized-assets | ge-vernova-ondo-tokenized | CgZSv89BL58ybWfWobANKEU8nV9jYfFw23G2DZEondo | 155247.00 | yes |
+| reality-ecosystem | ge-vernova-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | ge-vernova-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | ge-vernova-inc-xstock | XswXzAsMV9kebQjCVtr1btvrQgQ7C4C9kKgH4QYAVzw | 0.00 | no |
+
+### ondas-holdings (Ondas Holdings)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | ondas-inc-astock | - | 0.00 | no |
+| ondo-tokenized-assets | ondas-holdings-ondo-tokenized | 7qy1j4Mechfyr6uAST3djH4vk4kiEYC2cjEytXdondo | 293564.00 | yes |
+| reality-ecosystem | ondas-rstock | - | 0.00 | no |
+| xstocks-ecosystem | ondas-xstock | Xsgc9YTqdAH1GzDLBGQcScCMgkKsVBn4hBmqtNRospY | 0.00 | no |
+
+### d-wave-quantum (D-Wave Quantum)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | d-wave-quantum-astock | - | 0.00 | no |
+| coinbase-ecosystem | d-wave-quantum-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | d-wave-quantum-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | d-wave-quantum-ondo-tokenized-stock | hqJXutLF6f7DxStrWCrnZDfXzbNTZmvi3KheVi6ondo | 289175.00 | yes |
+| reality-ecosystem | d-wave-quantum-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | d-wave-quantum-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | d-wave-quantum-stove-tokenized-stock | - | 0.00 | no |
+
+### uber (Uber)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | uber-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | uber-technologies-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | uber-ondo-tokenized-stock | KJNeFW3kk3ycPjXpC6cbuyckjeYHacc2ekhtAi5ondo | 282732.00 | yes |
+| reality-ecosystem | uber-technologies-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | uber-technologies-inc-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | uber-technologies-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | uber-xstock | XsAsZLF4MmsvS1sDxRMrUz7REjHfwbC9UAMXSRBqgEB | 0.00 | no |
 
 ### walmart (Walmart)
 
@@ -1603,7 +1549,7 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 | anchored-ecosystem | walmart-astock | - | 0.00 | no |
 | coinbase-ecosystem | walmart-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | walmart-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | walmart-ondo-tokenized-stock | LZddqAqKqJW9oMZSjTxCUmbmzBRQtv9gMkD9hZ3ondo | 323641.00 | yes |
+| ondo-tokenized-assets | walmart-ondo-tokenized-stock | LZddqAqKqJW9oMZSjTxCUmbmzBRQtv9gMkD9hZ3ondo | 261100.00 | yes |
 | reality-ecosystem | walmart-rstock | - | 0.00 | no |
 | stove-ecosystem | walmart-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | walmart-xstock | Xs151QeqTCiuKtinzfRATnUESM2xTU6V9Wy8Vy538ci | 0.00 | no |
@@ -1615,34 +1561,22 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 3 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | backpack-securities-ecosystem | global-x-copper-miners-etf-backpack-securities | CzLTZppPdZtTjyq3WGpHLstoc3GLhu7zH5Zg6xUa6Gv5 | 0.00 | no |
-| ondo-tokenized-assets | global-x-copper-miners-etf-ondo-tokenized-etf | X7j77hTmjZJbepkXXBcsEapM8qNgdfihkFj6CZ5ondo | 313815.00 | yes |
+| ondo-tokenized-assets | global-x-copper-miners-etf-ondo-tokenized-etf | X7j77hTmjZJbepkXXBcsEapM8qNgdfihkFj6CZ5ondo | 246692.00 | yes |
 | reality-ecosystem | global-x-copper-miners-etf-rstock | - | 0.00 | no |
 | xstocks-ecosystem | global-x-copper-miners-xstock | XsybfiKkD4UmjkAGT2uR8X2sq9AWFtvGJM2KTffoALZ | 0.00 | no |
 
-### mastercard (Mastercard)
+### snowflake (Snowflake)
 
-Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | mastercard-backpack-securities | MAmmpuFSY2QkdyFFe8YJmZ1rtJTYVx4B3cNCFxsPo2w | 0.00 | no |
-| dinari-ecosystem | mastercard-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | mastercard-ondo-tokenized-stock | EsVHcyRxXFJCLMiuYLWhoDygrNe1BJGpYeZ17X7ondo | 290791.00 | yes |
-| reality-ecosystem | mastercard-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | mastercard-incorporated-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | mastercard-xstock | XsApJFV9MAktqnAc6jqzsHVujxkGm9xcSUffaBoYLKC | 20847.00 | yes |
-
-### unitedhealth (UnitedHealth)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | unitedhealth-group-incorporated-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | unitedhealth-ondo-tokenized-stock | kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo | 290208.00 | yes |
-| reality-ecosystem | unitedhealth-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | unitedhealth-group-incorporated-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | unitedhealth-xstock | XszvaiXGPwvk2nwb3o9C1CX4K6zH8sez11E6uyup6fe | 16412.52 | yes |
+| coinbase-ecosystem | snowflake-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | snowflake-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | snowflake-ondo-tokenized-stock | JmFLCBwoNvcXy6B2VqABg6m784ubkXpaEx3p7S5ondo | 244964.00 | yes |
+| reality-ecosystem | snowflake-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | snowflake-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | snowflake-xstock | Xs3QCTNpPWTFYRQ9yPv9gsvWKNJGk45UQ1bb1w7xznc | 0.00 | no |
 
 ### arista-networks (Arista Networks)
 
@@ -1652,23 +1586,37 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | anchored-ecosystem | arista-networks-astock | - | 0.00 | no |
 | coinbase-ecosystem | arista-networks-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | arista-networks-ondo-tokenized-stocks | Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo | 293318.00 | yes |
+| ondo-tokenized-assets | arista-networks-ondo-tokenized-stocks | Cq6QtvHpXbJWtFaiMhUDtHy8YVZ95gcD1oZ1cohondo | 244560.00 | yes |
 | reality-ecosystem | arista-networks-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | arista-networks-robinhood-token | - | 0.00 | no |
 | stove-ecosystem | arista-networks-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | arista-networks-inc-xstock | XsrsM2RgtYxXqxmy4iWgxQJUkkHG1U5wzi74sVNUW8m | 0.00 | no |
 
-### novo-nordisk (Novo Nordisk)
+### robostrategy (RoboStrategy)
 
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+Target: backpack-securities-ecosystem · cohort of 6 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | novo-nordisk-a-s-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | novo-nordisk-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | novo-nordisk-ondo-tokenized-stock | GeV7S8vjP8qdYZpdGv2Xi6e7MUMCk8NAAp2z7g5ondo | 289341.00 | yes |
-| reality-ecosystem | novo-nordisk-a-s-rstock | - | 0.00 | no |
-| xstocks-ecosystem | novo-nordisk-xstock | XsfAzPzYrYjd4Dpa9BU3cusBsvWfVB9gBcyGC87S57n | 0.00 | no |
+| anchored-ecosystem | robostrategy-inc-astock | - | 0.00 | no |
+| backpack-securities-ecosystem | robostrategy-backpack-securities | BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T | 244447.00 | yes |
+| bstocks-ecosystem | robostrategy-bstocks-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | robostrategy-ondo-tokenized | b8UDyp3Yx19rcdaBUNegoojyUdhPpiPQ46bFrtQQQon | 0.00 | no |
+| reality-ecosystem | robostrategy-rstock | - | 0.00 | no |
+| xstocks-ecosystem | robostrategy-xstock | Xsi8P9r7ZWDBBnBj9JTfnKWqyKNV19X2CQPWQsGdjnS | 0.00 | no |
+
+### mastercard (Mastercard)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| backpack-securities-ecosystem | mastercard-backpack-securities | MAmmpuFSY2QkdyFFe8YJmZ1rtJTYVx4B3cNCFxsPo2w | 0.00 | no |
+| dinari-ecosystem | mastercard-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | mastercard-ondo-tokenized-stock | EsVHcyRxXFJCLMiuYLWhoDygrNe1BJGpYeZ17X7ondo | 241305.00 | yes |
+| reality-ecosystem | mastercard-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | mastercard-incorporated-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | mastercard-xstock | XsApJFV9MAktqnAc6jqzsHVujxkGm9xcSUffaBoYLKC | 0.00 | no |
 
 ### rivian-automotive (Rivian Automotive)
 
@@ -1678,11 +1626,36 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
 |---|---|---|---|---|
 | backpack-securities-ecosystem | rivian-automotive-backpack-securities | RcZmt84VMJv9bDhKqmw1uWDahYrUT468VwAChTnfD8p | 0.00 | no |
 | coinbase-ecosystem | rivian-automotive-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | rivian-automotive-ondo-tokenized | AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo | 284052.00 | yes |
+| ondo-tokenized-assets | rivian-automotive-ondo-tokenized | AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo | 237193.00 | yes |
 | reality-ecosystem | rivian-automotive-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | rivian-automotive-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | rivian-automotive-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | rivian-automotive-xstock | XsoxDMY8s3ZV7zD4Yd87wAvURyxA8VXkd7w6HNuQkzj | 0.00 | no |
+
+### novo-nordisk (Novo Nordisk)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | novo-nordisk-a-s-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | novo-nordisk-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | novo-nordisk-ondo-tokenized-stock | GeV7S8vjP8qdYZpdGv2Xi6e7MUMCk8NAAp2z7g5ondo | 235562.00 | yes |
+| reality-ecosystem | novo-nordisk-a-s-rstock | - | 0.00 | no |
+| xstocks-ecosystem | novo-nordisk-xstock | XsfAzPzYrYjd4Dpa9BU3cusBsvWfVB9gBcyGC87S57n | 0.00 | no |
+
+### lam-research (Lam Research)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | lam-research-corporation-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | lam-research-ondo-tokenized | wFJoeEYpKg9oRhyJy6BWTT3J95gmXBLvoeikDQNondo | 227826.00 | yes |
+| reality-ecosystem | lam-research-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | lam-research-corporation-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | lam-research-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | lam-research-corporation-xstock | XsSN912SN4Whn2xn59vWZHt1uLbw9WnoNGp5MigmHFf | 0.00 | no |
 
 ### boeing (Boeing)
 
@@ -1693,38 +1666,10 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
 | backpack-securities-ecosystem | the-boeing-company-backpack-securities | BArimz1PcKZr8PcPh3tcZ2dg4S7FJLk3cw6R5F8GsHKg | 0.00 | no |
 | coinbase-ecosystem | the-boeing-company-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | boeing-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | boeing-ondo-tokenized-stock | 1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo | 269935.00 | yes |
+| ondo-tokenized-assets | boeing-ondo-tokenized-stock | 1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo | 223840.00 | yes |
 | reality-ecosystem | boeing-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | boeing-robinhood-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | boeing-xstock | XsBcnKnZMsPaerLiUQ4eMFy4Fjysot4RugYXYDjiqCP | 0.00 | no |
-
-### lam-research (Lam Research)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | lam-research-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | lam-research-ondo-tokenized | wFJoeEYpKg9oRhyJy6BWTT3J95gmXBLvoeikDQNondo | 266972.00 | yes |
-| reality-ecosystem | lam-research-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | lam-research-corporation-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | lam-research-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | lam-research-corporation-xstock | XsSN912SN4Whn2xn59vWZHt1uLbw9WnoNGp5MigmHFf | 0.00 | no |
-
-### ionq (IonQ)
-
-Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | ionq-astock | - | 0.00 | no |
-| coinbase-ecosystem | ionq-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | ionq-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | ionq-ondo-tokenized | DDZQijTbaSd3Kas1r1bgCnHPayk8vTP8SfZWp5Tondo | 157079.55 | yes |
-| reality-ecosystem | ionq-rstock | - | 103327.00 | yes |
-| robinhood-chain-stocks-ecosystem | ionq-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | ionq-inc-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | ionq-xstock | XsqFgFeprZEpayi92MTQGheZiNFmTi2TRJRmrHjCzMx | 0.00 | no |
 
 ### vistra (Vistra)
 
@@ -1733,9 +1678,9 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | vistra-astock | - | 0.00 | no |
-| bstocks-ecosystem | vistra-corp-bstocks-tokenized-stock | - | 80269.00 | yes |
+| bstocks-ecosystem | vistra-corp-bstocks-tokenized-stock | - | 70962.00 | yes |
 | coinbase-ecosystem | vistra-corp-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | vistra-ondo-tokenized | h6MW8GFpfzxFa1JNn6hZNnBF3t4fj9SHAXKy6LXondo | 145907.00 | yes |
+| ondo-tokenized-assets | vistra-ondo-tokenized | h6MW8GFpfzxFa1JNn6hZNnBF3t4fj9SHAXKy6LXondo | 144949.00 | yes |
 | reality-ecosystem | vistra-energy-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | vistra-corp-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | vistra-xstock | Xs936JPaWKEXmpu54DZ149GETV7PmsnTqnMWxgcPNAj | 0.00 | no |
@@ -1748,35 +1693,10 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | coinbase-ecosystem | the-coca-cola-company-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | coca-cola-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | coca-cola-ondo-tokenized-stock | e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo | 137244.00 | yes |
-| reality-ecosystem | coca-cola-rstock | - | 14901.24 | yes |
+| ondo-tokenized-assets | coca-cola-ondo-tokenized-stock | e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo | 130018.00 | yes |
+| reality-ecosystem | coca-cola-rstock | - | 15205.05 | yes |
 | stove-ecosystem | coca-cola-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | coca-cola-xstock | XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ | 65777.24 | yes |
-
-### cloudflare (Cloudflare)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| ondo-tokenized-assets | cloudflare-ondo-tokenized | ZtAY65FCh3YB9H1wkbjRxxY5nXt9VfuTTz3Mzbuondo | 155992.00 | yes |
-| reality-ecosystem | cloudflare-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | cloudflare-inc-robinhood-token | - | 44744.74 | yes |
-| xstocks-ecosystem | cloudflare-xstock | XsR3LAMkzuPP8DnfYaiB2grTWqkBVy286gjJVErK1bi | 0.00 | no |
-
-### quantum-computing (Quantum Computing)
-
-Target: backpack-securities-ecosystem · cohort of 7 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | quantum-computing-inc-astock | - | 0.00 | no |
-| backpack-securities-ecosystem | quantum-computing-backpack-securities | QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw | 186107.00 | yes |
-| coinbase-ecosystem | quantum-computing-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | quantum-computing-ondo-tokenized | E4YowrHx5wm4RtSjfuvTqtNH3Wf7NEj5tYZGD9Bondo | 0.00 | no |
-| reality-ecosystem | quantum-computing-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | quantum-computing-robinhood-tokenized-stock | - | 11437.92 | yes |
-| xstocks-ecosystem | quantum-computing-xstock | XsRJiWgqGJrDaidERfWfdZkaxdA4VPjVEqN6XFctpp3 | 0.00 | no |
+| xstocks-ecosystem | coca-cola-xstock | XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ | 56625.75 | yes |
 
 ### nike (Nike)
 
@@ -1784,60 +1704,13 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 3 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | nike-backpack-securities | NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg | 27623.00 | yes |
+| backpack-securities-ecosystem | nike-backpack-securities | NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg | 27364.00 | yes |
 | dinari-ecosystem | nike-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | nike-ondo-tokenized-stock | g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo | 150253.00 | yes |
+| ondo-tokenized-assets | nike-ondo-tokenized-stock | g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo | 146725.00 | yes |
 | reality-ecosystem | nike-rstock | - | 0.00 | no |
 | st0x-ecosystem | nike-st0x-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | nike-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | nike-xstock | XsGYpMvKbVt6ViHqRd7cF3s746dAMFBQWcC49hB9VVP | 0.00 | no |
-
-### intuitive-machines (Intuitive Machines)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | intuitive-machines-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | intuitive-machines-ondo-tokenized | DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo | 145861.00 | yes |
-| reality-ecosystem | intuitive-machines-rstock | - | 12838.31 | yes |
-| robinhood-chain-stocks-ecosystem | intuitive-machines-robinhood-tokenized-stock | - | 0.00 | no |
-
-### disney (Disney)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | the-walt-disney-company-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | walt-disney-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | disney-ondo-tokenized-stock | mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo | 157317.00 | yes |
-| reality-ecosystem | disney-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | the-walt-disney-company-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | disney-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | the-walt-disney-xstock | Xsg93jDV656ULQ5u9yT2x5DS9b4xGD8aDCtfESSW6Bb | 0.00 | no |
-
-### freeport-mcmoran (Freeport-McMoRan)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| ondo-tokenized-assets | freeport-mcmoran-ondo-tokenized | CY8ttw5rYCT6fFBJwqXofefqa7Ji9E8zfLmhRLmondo | 157207.00 | yes |
-| reality-ecosystem | freeport-mcmoran-rstock | - | 0.00 | no |
-| stove-ecosystem | freeport-mcmoran-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | freeport-mcmoran-xstock | XsT9Z9BYM5Bp2JAuKVgw1XLdENGyvQwC5C2gAuzeKyY | 0.00 | no |
-
-### blackrock-inc (Blackrock)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| dinari-ecosystem | blackrock-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | blackrock-inc-ondo-tokenized-stock | 5H1VpMzRuoNtRbPTRCz35ETtEUtnkt8hJuQb9v7ondo | 156211.00 | yes |
-| reality-ecosystem | blackrock-rstock | - | 0.00 | no |
-| xstocks-ecosystem | blackrock-xstock | Xs5ywCCaayf3TFdxFxuJCr25XMoqY6vdfJKkSHE4D6r | 0.00 | no |
 
 ### bank-of-america (Bank of America)
 
@@ -1847,21 +1720,57 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | coinbase-ecosystem | bank-of-america-corporation-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | bank-of-america-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | bank-of-america-ondo-tokenized-stocks | Wk8gC6iTNp8dqd4ghkJ3h1giiUnyhykwHh7tYWjondo | 154559.00 | yes |
+| ondo-tokenized-assets | bank-of-america-ondo-tokenized-stocks | Wk8gC6iTNp8dqd4ghkJ3h1giiUnyhykwHh7tYWjondo | 161314.00 | yes |
 | reality-ecosystem | bank-of-america-rstock | - | 0.00 | no |
 | stove-ecosystem | bank-of-america-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | bank-of-america-xstock | XswsQk4duEQmCbGzfqUUWYmi7pV7xpJ9eEmLHXCaEQP | 0.00 | no |
 
-### equinix (Equinix)
+### freeport-mcmoran (Freeport-McMoRan)
 
 Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| dinari-ecosystem | equinix-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | equinix-ondo-tokenized-stock | aheEdmuryJU8ymy8LjYheZH5i2BW1UMsfuWQKD2ondo | 154314.00 | yes |
-| reality-ecosystem | equinix-rstock | - | 0.00 | no |
-| xstocks-ecosystem | equinix-xstock | XsBo6pg8N9kk7YnL69NnBBSZBWDkF1gHWjTAXpYuAVo | 0.00 | no |
+| ondo-tokenized-assets | freeport-mcmoran-ondo-tokenized | CY8ttw5rYCT6fFBJwqXofefqa7Ji9E8zfLmhRLmondo | 160867.00 | yes |
+| reality-ecosystem | freeport-mcmoran-rstock | - | 0.00 | no |
+| stove-ecosystem | freeport-mcmoran-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | freeport-mcmoran-xstock | XsT9Z9BYM5Bp2JAuKVgw1XLdENGyvQwC5C2gAuzeKyY | 0.00 | no |
+
+### disney (Disney)
+
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | the-walt-disney-company-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | walt-disney-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | disney-ondo-tokenized-stock | mJf1xT3suXtkXBCfZcE9oUUuyxkvSgqYBWiX7v1ondo | 158655.00 | yes |
+| reality-ecosystem | disney-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | the-walt-disney-company-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | disney-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | the-walt-disney-xstock | Xsg93jDV656ULQ5u9yT2x5DS9b4xGD8aDCtfESSW6Bb | 0.00 | no |
+
+### blackrock-inc (Blackrock)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| dinari-ecosystem | blackrock-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | blackrock-inc-ondo-tokenized-stock | 5H1VpMzRuoNtRbPTRCz35ETtEUtnkt8hJuQb9v7ondo | 158342.00 | yes |
+| reality-ecosystem | blackrock-rstock | - | 0.00 | no |
+| xstocks-ecosystem | blackrock-xstock | Xs5ywCCaayf3TFdxFxuJCr25XMoqY6vdfJKkSHE4D6r | 0.00 | no |
+
+### teradyne (Teradyne)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| ondo-tokenized-assets | teradyne-ondo-tokenized | ahvtJqt6pkzjnYTMaCKrvjPQszSKyWraiXKvuWKondo | 155883.00 | yes |
+| reality-ecosystem | teradyne-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | teradyne-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | teradyne-inc-xstock | Xsbe4fwmjVQEWEPkzfyxqNdPUUK7X9dKfTJrZdDbNgx | 0.00 | no |
 
 ### caterpillar (Caterpillar)
 
@@ -1871,21 +1780,31 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | coinbase-ecosystem | caterpillar-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | caterpillar-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | caterpillar-ondo-tokenized-stock | AErxJJxGbc9cZzZoZepN62BNfg5RXns8tmEc3Zpondo | 153281.00 | yes |
+| ondo-tokenized-assets | caterpillar-ondo-tokenized-stock | AErxJJxGbc9cZzZoZepN62BNfg5RXns8tmEc3Zpondo | 155328.00 | yes |
 | reality-ecosystem | cat-rstock | - | 0.00 | no |
 | xstocks-ecosystem | caterpillar-xstock | XsRvd1meWQ9kW1SrZPa1jokQqmBoPWWjd6wGTgdp5E6 | 0.00 | no |
 
-### airbnb (Airbnb)
+### cloudflare (Cloudflare)
 
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | airbnb-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | airbnb-ondo-tokenized-stock | 128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo | 151486.00 | yes |
-| reality-ecosystem | airbnb-rstock | - | 0.00 | no |
-| stove-ecosystem | airbnb-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | airbnb-xstock | XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN | 0.00 | no |
+| ondo-tokenized-assets | cloudflare-ondo-tokenized | ZtAY65FCh3YB9H1wkbjRxxY5nXt9VfuTTz3Mzbuondo | 154616.00 | yes |
+| reality-ecosystem | cloudflare-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | cloudflare-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | cloudflare-xstock | XsR3LAMkzuPP8DnfYaiB2grTWqkBVy286gjJVErK1bi | 0.00 | no |
+
+### equinix (Equinix)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| dinari-ecosystem | equinix-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | equinix-ondo-tokenized-stock | aheEdmuryJU8ymy8LjYheZH5i2BW1UMsfuWQKD2ondo | 154067.00 | yes |
+| reality-ecosystem | equinix-rstock | - | 0.00 | no |
+| xstocks-ecosystem | equinix-xstock | XsBo6pg8N9kk7YnL69NnBBSZBWDkF1gHWjTAXpYuAVo | 0.00 | no |
 
 ### intuitive-surgical (Intuitive Surgical)
 
@@ -1894,44 +1813,21 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | intuitive-surgical-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | intuitive-surgical-ondo-tokenized-stock | 1MGRpPrkhEsCm2GCWD3rsvEU77xTTLAzfKXeFgFondo | 151191.00 | yes |
+| ondo-tokenized-assets | intuitive-surgical-ondo-tokenized-stock | 1MGRpPrkhEsCm2GCWD3rsvEU77xTTLAzfKXeFgFondo | 153373.00 | yes |
 | reality-ecosystem | intuitive-surgical-rstock | - | 0.00 | no |
 | xstocks-ecosystem | intuitive-surgical-xstock | XsgBcHP3frsQGHr5EoDdoPZMANk52Y4JPg5BYx98NwL | 0.00 | no |
 
-### aehr-test-systems (Aehr Test Systems)
+### airbnb (Airbnb)
 
-Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | aehr-test-systems-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | aehr-test-systems-ondo-tokenized | ZWUSgDGQTQPGJyipzgJKcPhxgZzSBi4q6dqQbgCondo | 149214.00 | yes |
-| reality-ecosystem | aehr-test-systems-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | aehr-test-systems-robinhood-token | - | 0.00 | no |
-
-### planet-labs (Planet Labs)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | planet-labs-pbc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | planet-labs-ondo-tokenized | aq2zXUHqx7Zk6HSJH2GYsNajQJZj9f3dV7gAzfuondo | 149201.00 | yes |
-| reality-ecosystem | planet-labs-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | planet-labs-pbc-robinhood-token | - | 0.00 | no |
-
-### chipotle (Chipotle)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | chipotle-mexican-grill-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | chipotle-ondo-tokenized-stock | 5owVsVFSHACQuippFYdLp3qWRobp2EGcwxMmsr6ondo | 148868.00 | yes |
-| reality-ecosystem | chipotle-mexican-grill-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | chipotle-mexican-grill-inc-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | chipotle-mexican-grill-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | chipotle-mexican-grill-xstock | XsR1ktNCRYDoDNxhaSxF6NX2HyT4ACSQBgPRLpXTWmm | 0.00 | no |
+| coinbase-ecosystem | airbnb-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | airbnb-ondo-tokenized-stock | 128qNYovdGv2YqayErcJgU7gDwbNVX1VuoxbtWz8ondo | 151762.00 | yes |
+| reality-ecosystem | airbnb-rstock | - | 0.00 | no |
+| stove-ecosystem | airbnb-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | airbnb-xstock | XscSc1zjbVizEnhCzzehJ9fzztm3WRKdn9pjmriKDuN | 0.00 | no |
 
 ### american-airlines-group (American Airlines Group)
 
@@ -1940,9 +1836,20 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | american-airlines-group-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | american-airlines-group-ondo-tokenized-stocks | 9wYZetvT8J2ptfsRca5gzLBGvcUug38mp9yT3xaondo | 148603.00 | yes |
+| ondo-tokenized-assets | american-airlines-group-ondo-tokenized-stocks | 9wYZetvT8J2ptfsRca5gzLBGvcUug38mp9yT3xaondo | 151402.00 | yes |
 | reality-ecosystem | american-airlines-rstock | - | 0.00 | no |
 | stove-ecosystem | american-airlines-stove-tokenized-stock | - | 0.00 | no |
+
+### planet-labs (Planet Labs)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | planet-labs-pbc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | planet-labs-ondo-tokenized | aq2zXUHqx7Zk6HSJH2GYsNajQJZj9f3dV7gAzfuondo | 151266.00 | yes |
+| reality-ecosystem | planet-labs-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | planet-labs-pbc-robinhood-token | - | 0.00 | no |
 
 ### analog-devices (Analog Devices)
 
@@ -1951,20 +1858,34 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | analog-devices-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | analog-devices-ondo-tokenized-stocks | LmTMwmZLNZszn3qpjmnbhfP12U4qWDivaEBwSBSondo | 148511.00 | yes |
+| ondo-tokenized-assets | analog-devices-ondo-tokenized-stocks | LmTMwmZLNZszn3qpjmnbhfP12U4qWDivaEBwSBSondo | 150095.00 | yes |
 | reality-ecosystem | analog-devices-rstock | - | 0.00 | no |
 | xstocks-ecosystem | analog-devices-xstock | Xs3CytsvJshAYy1TQjq2o2yVWCyEGinNpvkB6f3Qs31 | 0.00 | no |
 
-### amgen (Amgen)
+### riot-platforms (Riot Platforms)
 
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | amgen-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | amgen-ondo-tokenized-stocks | SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo | 147433.00 | yes |
-| reality-ecosystem | amgen-rstock | - | 0.00 | no |
-| xstocks-ecosystem | amgen-xstock | XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe | 0.00 | no |
+| coinbase-ecosystem | riot-platforms-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | riot-platforms-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | riot-platforms-ondo-tokenized-stock | i6f3DvZBuLpnGSqS8x6WPeStJ7jNe5KewD6afD5ondo | 149951.00 | yes |
+| reality-ecosystem | riot-platforms-rstock | - | 0.00 | no |
+| stove-ecosystem | riot-platforms-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | riot-platforms-xstock | Xs31mE5EiqjSHEaiX9QDKCN6NvSGCqpJ6f1FNq2wri5 | 0.00 | no |
+
+### ciena (Ciena)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | ciena-astock | - | 0.00 | no |
+| ondo-tokenized-assets | ciena-ondo-tokenized | cY3kDrNWP6DUZcWSQmA6Y4Nf7q5qS5kZ8zF9iLnondo | 149629.00 | yes |
+| reality-ecosystem | ciena-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | ciena-corporation-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | ciena-xstock | XsE5qZhg6oL1ypWwtwXPQtW1EpFSvRmLXk9ceX9TtZx | 0.00 | no |
 
 ### global-x-uranium-etf (Global X Uranium ETF)
 
@@ -1975,7 +1896,7 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
 | anchored-ecosystem | global-x-uranium-astock | - | 0.00 | no |
 | backpack-securities-ecosystem | global-x-uranium-etf-backpack-securities | URARfsinxCRw4JpvQhuT4CxavdZXZEMjv9ZwWmWpwag | 0.00 | no |
 | dinari-ecosystem | global-x-uranium-etf-dinari-tokenized-etf | - | 0.00 | no |
-| ondo-tokenized-assets | global-x-uranium-etf-ondo-tokenized | EvzskrQ3vUUkiMGG1DzfSDyG6H2WCMy3v9G8fzzondo | 147428.00 | yes |
+| ondo-tokenized-assets | global-x-uranium-etf-ondo-tokenized | EvzskrQ3vUUkiMGG1DzfSDyG6H2WCMy3v9G8fzzondo | 149546.00 | yes |
 | reality-ecosystem | global-x-uranium-etf-rstock | - | 0.00 | no |
 | xstocks-ecosystem | global-x-uranium-etf-xstock | Xsq9sEQjYiUTSZ55RrbHAzVfz8HotwFGrqgxkgiv4LB | 0.00 | no |
 
@@ -1986,45 +1907,25 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | anchored-ecosystem | palo-alto-networks-inc-astock | - | 0.00 | no |
-| ondo-tokenized-assets | palo-alto-networks-ondo-tokenized-stock | M7hVQomhw4Q2D2op3HvBrZjHu9SryjNvD5haEZ1ondo | 147010.00 | yes |
+| ondo-tokenized-assets | palo-alto-networks-ondo-tokenized-stock | M7hVQomhw4Q2D2op3HvBrZjHu9SryjNvD5haEZ1ondo | 149126.00 | yes |
 | reality-ecosystem | palo-alto-networks-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | palo-alto-networks-inc-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | palo-alto-networks-xstock | XsQ6NfzzLH8nspjrB9X8R2K64Zz7Tnxqu12juDiMPMW | 0.00 | no |
 
-### constellation-energy (Constellation Energy)
+### ionq (IonQ)
 
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| ondo-tokenized-assets | constellation-energy-ondo-tokenized-stock | 7NWHifsBnn9DimUeNnsHdEXkTZhXmJTiXxcCngBondo | 146692.00 | yes |
-| reality-ecosystem | constellation-energy-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | constellation-energy-corporation-robinhood-token | - | 0.00 | no |
-| st0x-ecosystem | constellation-energy-st0x-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | constellation-energy-corporation-xstock | Xssu2cDLdZXZYrq17frTVrb3meumRCAzEf7pXyxoWVN | 0.00 | no |
-
-### american-express (American Express)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 8 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| dinari-ecosystem | american-express-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | american-express-ondo-tokenized-stock | 1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo | 146520.00 | yes |
-| reality-ecosystem | american-express-rstock | - | 0.00 | no |
-| xstocks-ecosystem | american-express-xstock | XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB | 0.00 | no |
-
-### ciena (Ciena)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | ciena-astock | - | 0.00 | no |
-| ondo-tokenized-assets | ciena-ondo-tokenized | cY3kDrNWP6DUZcWSQmA6Y4Nf7q5qS5kZ8zF9iLnondo | 145389.00 | yes |
-| reality-ecosystem | ciena-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | ciena-corporation-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | ciena-xstock | XsE5qZhg6oL1ypWwtwXPQtW1EpFSvRmLXk9ceX9TtZx | 0.00 | no |
+| anchored-ecosystem | ionq-astock | - | 0.00 | no |
+| coinbase-ecosystem | ionq-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | ionq-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | ionq-ondo-tokenized | DDZQijTbaSd3Kas1r1bgCnHPayk8vTP8SfZWp5Tondo | 148974.00 | yes |
+| reality-ecosystem | ionq-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | ionq-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | ionq-inc-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | ionq-xstock | XsqFgFeprZEpayi92MTQGheZiNFmTi2TRJRmrHjCzMx | 0.00 | no |
 
 ### intuit (Intuit)
 
@@ -2033,23 +1934,103 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | intuit-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | intuit-ondo-tokenized-stock | CozoH5HBTyyeYSQxHcWpGzd4Sq5XBaKzBzvTtN3ondo | 145307.00 | yes |
+| ondo-tokenized-assets | intuit-ondo-tokenized-stock | CozoH5HBTyyeYSQxHcWpGzd4Sq5XBaKzBzvTtN3ondo | 148107.00 | yes |
 | reality-ecosystem | intuit-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | intuit-robinhood-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | intuit-xstock | XsfodJMz7SyMNsSgATVDcbuMiQDqQoAiRTL1xuyHNUn | 0.00 | no |
 
-### riot-platforms (Riot Platforms)
+### american-express (American Express)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| dinari-ecosystem | american-express-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | american-express-ondo-tokenized-stock | 1WxT6NdK7uqpfXuKpALxL2n3f7Rq61XXeHA8UM4ondo | 147749.00 | yes |
+| reality-ecosystem | american-express-rstock | - | 0.00 | no |
+| xstocks-ecosystem | american-express-xstock | XstYR6KGqZFchAuhHoEe4mL8W2kL9aqGW1EDBKRrmGB | 0.00 | no |
+
+### soundhound-ai (SoundHound AI)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| anchored-ecosystem | soundhound-ai-inc-astock | - | 0.00 | no |
+| coinbase-ecosystem | soundhound-ai-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | soundhound-ai-ondo-tokenized | vE2qArmjto6VfeMngyGAnzp2ipLYeXsxiARDnnXondo | 147491.00 | yes |
+| reality-ecosystem | soundhound-ai-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | soundhound-ai-inc-robinhood-token | - | 0.00 | no |
+
+### constellation-energy (Constellation Energy)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| ondo-tokenized-assets | constellation-energy-ondo-tokenized-stock | 7NWHifsBnn9DimUeNnsHdEXkTZhXmJTiXxcCngBondo | 147403.00 | yes |
+| reality-ecosystem | constellation-energy-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | constellation-energy-corporation-robinhood-token | - | 0.00 | no |
+| st0x-ecosystem | constellation-energy-st0x-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | constellation-energy-corporation-xstock | Xssu2cDLdZXZYrq17frTVrb3meumRCAzEf7pXyxoWVN | 0.00 | no |
+
+### amgen (Amgen)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | amgen-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | amgen-ondo-tokenized-stocks | SS6AEWhzRrxhL2cXzKKjhFt3rCzmHHGKmFyugDTondo | 147164.00 | yes |
+| reality-ecosystem | amgen-rstock | - | 0.00 | no |
+| xstocks-ecosystem | amgen-xstock | XsgKwBMbv8LDzEYRgbKtyqsub6QB56PQVzgTGbiGaNe | 0.00 | no |
+
+### intuitive-machines (Intuitive Machines)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | intuitive-machines-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | intuitive-machines-ondo-tokenized | DiDWPZ7vQXfpaeQ8BX68XuDYeiQLv7diDxdeUpaondo | 146858.00 | yes |
+| reality-ecosystem | intuitive-machines-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | intuitive-machines-robinhood-tokenized-stock | - | 0.00 | no |
+
+### amkor-technology (Amkor Technology)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | amkor-technology-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | amkor-technology-ondo-tokenized | nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo | 146567.00 | yes |
+| reality-ecosystem | amkor-technology-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | amkor-technology-inc-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | amkor-technology-xstock | Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3 | 0.00 | no |
+
+### aehr-test-systems (Aehr Test Systems)
+
+Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | aehr-test-systems-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | aehr-test-systems-ondo-tokenized | ZWUSgDGQTQPGJyipzgJKcPhxgZzSBi4q6dqQbgCondo | 146527.00 | yes |
+| reality-ecosystem | aehr-test-systems-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | aehr-test-systems-robinhood-token | - | 0.00 | no |
+
+### chipotle (Chipotle)
 
 Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | riot-platforms-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | riot-platforms-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | riot-platforms-ondo-tokenized-stock | i6f3DvZBuLpnGSqS8x6WPeStJ7jNe5KewD6afD5ondo | 144694.00 | yes |
-| reality-ecosystem | riot-platforms-rstock | - | 0.00 | no |
-| stove-ecosystem | riot-platforms-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | riot-platforms-xstock | Xs31mE5EiqjSHEaiX9QDKCN6NvSGCqpJ6f1FNq2wri5 | 0.00 | no |
+| coinbase-ecosystem | chipotle-mexican-grill-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | chipotle-ondo-tokenized-stock | 5owVsVFSHACQuippFYdLp3qWRobp2EGcwxMmsr6ondo | 146238.00 | yes |
+| reality-ecosystem | chipotle-mexican-grill-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | chipotle-mexican-grill-inc-robinhood-token | - | 0.00 | no |
+| stove-ecosystem | chipotle-mexican-grill-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | chipotle-mexican-grill-xstock | XsR1ktNCRYDoDNxhaSxF6NX2HyT4ACSQBgPRLpXTWmm | 0.00 | no |
 
 ### applied-digital (Applied Digital)
 
@@ -2059,7 +2040,7 @@ Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 |---|---|---|---|---|
 | coinbase-ecosystem | applied-digital-corporation-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | applied-digital-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | applied-digital-ondo-tokenized | B6WqvLGXdGqpw7qgxeb5EGiRZEYo2apWpQybjYuondo | 144083.00 | yes |
+| ondo-tokenized-assets | applied-digital-ondo-tokenized | B6WqvLGXdGqpw7qgxeb5EGiRZEYo2apWpQybjYuondo | 146001.00 | yes |
 | reality-ecosystem | applied-digital-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | applied-digital-robinhood-tokenized-stock | - | 0.00 | no |
 | stove-ecosystem | applied-digital-stove-tokenized-stock | - | 0.00 | no |
@@ -2072,34 +2053,24 @@ Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | general-electric-company-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | general-electric-ondo-tokenized-stock | aTBfDuLRqYHBiG82bHA7DzwjSDTFre2dRtGH3S5ondo | 143942.00 | yes |
+| ondo-tokenized-assets | general-electric-ondo-tokenized-stock | aTBfDuLRqYHBiG82bHA7DzwjSDTFre2dRtGH3S5ondo | 145089.00 | yes |
 | reality-ecosystem | ge-aerospace-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | ge-aerospace-robinhood-token | - | 0.00 | no |
 | xstocks-ecosystem | ge-aerospace-xstock | XsfsBjSZoXXKJsxoSt8TyLYsjhBAKFaDPZTCQbFRirP | 0.00 | no |
 
-### soundhound-ai (SoundHound AI)
+### servicenow (ServiceNow)
 
-Target: ondo-tokenized-assets · cohort of 5 issuers, 1 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | soundhound-ai-inc-astock | - | 0.00 | no |
-| coinbase-ecosystem | soundhound-ai-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | soundhound-ai-ondo-tokenized | vE2qArmjto6VfeMngyGAnzp2ipLYeXsxiARDnnXondo | 143869.00 | yes |
-| reality-ecosystem | soundhound-ai-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | soundhound-ai-inc-robinhood-token | - | 0.00 | no |
-
-### amkor-technology (Amkor Technology)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | amkor-technology-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | amkor-technology-ondo-tokenized | nvvoP8gFyY2aZp6Cxu9Qq4MQqGrMebjtCxWrYfbondo | 143729.00 | yes |
-| reality-ecosystem | amkor-technology-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | amkor-technology-inc-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | amkor-technology-xstock | Xsqbg1tmAvNT5332hhX4hMSznqf2NJ1tz2cNWmAkRD3 | 0.00 | no |
+| anchored-ecosystem | servicenow-astock | - | 0.00 | no |
+| coinbase-ecosystem | servicenow-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | servicenow-ondo-tokenized-stock | G7pTVoSECz5RQWubEnTP7AC83KHUsSyoiqYR1R2ondo | 143998.00 | yes |
+| reality-ecosystem | servicenow-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | servicenow-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | servicenow-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | servicenow-xstock | XsBnEFd2EtpwBRNVfN8qLZcVUnuqXRaGCSEEFChLfxL | 0.00 | no |
 
 ### texas-instruments (Texas Instruments)
 
@@ -2107,21 +2078,58 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| ondo-tokenized-assets | texas-instruments-ondo-tokenized | 81xLFvCzFaUM3KDxSHC75pXu3RPCeSeCbmGBY8aondo | 143605.00 | yes |
+| ondo-tokenized-assets | texas-instruments-ondo-tokenized | 81xLFvCzFaUM3KDxSHC75pXu3RPCeSeCbmGBY8aondo | 143545.00 | yes |
 | reality-ecosystem | texas-instruments-rstock | - | 0.00 | no |
 | stove-ecosystem | texas-instruments-stove-tokenized-stock | - | 0.00 | no |
 | xstocks-ecosystem | texas-instruments-xstock | XsU4fHhJEFcrwNh4RYuHmWdaoCfsrWKEm4UEs3zTJwH | 0.00 | no |
 
-### teradyne (Teradyne)
+### sharplink-gaming-inc (SharpLink Gaming)
 
 Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| ondo-tokenized-assets | teradyne-ondo-tokenized | ahvtJqt6pkzjnYTMaCKrvjPQszSKyWraiXKvuWKondo | 143022.00 | yes |
-| reality-ecosystem | teradyne-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | teradyne-inc-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | teradyne-inc-xstock | Xsbe4fwmjVQEWEPkzfyxqNdPUUK7X9dKfTJrZdDbNgx | 0.00 | no |
+| dinari-ecosystem | sharplink-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | sharplink-gaming-inc-ondo-tokenized-stock | iLDu2jjp2i3Uqc2Vm7K7GLiUj3hR4Un49MtD7c4ondo | 143188.00 | yes |
+| reality-ecosystem | sharplink-rstock | - | 0.00 | no |
+| xstocks-ecosystem | sharplink-gaming-xstock | XsEoih2x6nZuUjFwzGoba6MFmtzCkzW2c4YAm6baQbq | 0.00 | no |
+
+### sofi-technologies (SoFi Technologies)
+
+Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | sofi-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | sofi-technologies-ondo-tokenized-stock | mqL8yXQpeSvc7NgrAtLLPtRvUiWyLoG5RWLv16iondo | 142137.00 | yes |
+| reality-ecosystem | sofi-technologies-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | sofi-technologies-robinhood-tokenized-stock | - | 0.00 | no |
+| stove-ecosystem | sofi-technologies-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | sofi-technologies-xstock | Xsipo31rLh5EqPMR2cArn6kVPAD83C6rxbmCrT9Wu5u | 0.00 | no |
+
+### nuscale-power (NuScale Power)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | nuscale-power-corporation-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | nuscale-power-ondo-tokenized | bGy2covWNf5qyzoNdV1pWXuLmFi6Dq927o7JXzWondo | 141995.00 | yes |
+| reality-ecosystem | nuscale-power-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | nuscale-power-corporation-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | nuscale-power-corporation-xstock | XsrwdnwLHjVnyy7fgE2Pdwjp3czEm73jPjkSC5xzUBw | 0.00 | no |
+
+### coupang (Coupang)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | coupang-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | coupang-ondo-tokenized-stocks | NKyzy31w2J7odLb2CW3Ft4fpKXkW3LBt1pvpkVLondo | 141341.00 | yes |
+| reality-ecosystem | coupang-rstock | - | 0.00 | no |
+| stove-ecosystem | coupang-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | coupang-xstock | XsoVbMATH8hMemisZZvGCc9YEkve3Yiirr2VtinKTuw | 0.00 | no |
 
 ### rigetti-computing (Rigetti Computing)
 
@@ -2132,59 +2140,9 @@ Target: ondo-tokenized-assets · cohort of 6 issuers, 1 Solana-deployed.
 | anchored-ecosystem | rigetti-computing-astock | - | 0.00 | no |
 | coinbase-ecosystem | rigetti-computing-inc-coinbase-tokenized-stock | - | 0.00 | no |
 | dinari-ecosystem | rigetti-computing-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | rigetti-computing-ondo-tokenized | dwEPNKQab3iwRmjGvZPXhAmws1W5NsQGwuXwi8oondo | 141833.00 | yes |
+| ondo-tokenized-assets | rigetti-computing-ondo-tokenized | dwEPNKQab3iwRmjGvZPXhAmws1W5NsQGwuXwi8oondo | 140836.00 | yes |
 | reality-ecosystem | rigetti-computing-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | rigetti-computing-robinhood-tokenized-stock | - | 0.00 | no |
-
-### sofi-technologies (SoFi Technologies)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | sofi-technologies-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | sofi-technologies-ondo-tokenized-stock | mqL8yXQpeSvc7NgrAtLLPtRvUiWyLoG5RWLv16iondo | 140719.00 | yes |
-| reality-ecosystem | sofi-technologies-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | sofi-technologies-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | sofi-technologies-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | sofi-technologies-xstock | Xsipo31rLh5EqPMR2cArn6kVPAD83C6rxbmCrT9Wu5u | 0.00 | no |
-
-### sharplink-gaming-inc (SharpLink Gaming)
-
-Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| dinari-ecosystem | sharplink-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | sharplink-gaming-inc-ondo-tokenized-stock | iLDu2jjp2i3Uqc2Vm7K7GLiUj3hR4Un49MtD7c4ondo | 140667.00 | yes |
-| reality-ecosystem | sharplink-rstock | - | 0.00 | no |
-| xstocks-ecosystem | sharplink-gaming-xstock | XsEoih2x6nZuUjFwzGoba6MFmtzCkzW2c4YAm6baQbq | 0.00 | no |
-
-### servicenow (ServiceNow)
-
-Target: ondo-tokenized-assets · cohort of 7 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| anchored-ecosystem | servicenow-astock | - | 0.00 | no |
-| coinbase-ecosystem | servicenow-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | servicenow-ondo-tokenized-stock | G7pTVoSECz5RQWubEnTP7AC83KHUsSyoiqYR1R2ondo | 140495.00 | yes |
-| reality-ecosystem | servicenow-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | servicenow-robinhood-tokenized-stock | - | 0.00 | no |
-| stove-ecosystem | servicenow-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | servicenow-xstock | XsBnEFd2EtpwBRNVfN8qLZcVUnuqXRaGCSEEFChLfxL | 0.00 | no |
-
-### coupang (Coupang)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| coinbase-ecosystem | coupang-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | coupang-ondo-tokenized-stocks | NKyzy31w2J7odLb2CW3Ft4fpKXkW3LBt1pvpkVLondo | 139295.00 | yes |
-| reality-ecosystem | coupang-rstock | - | 0.00 | no |
-| stove-ecosystem | coupang-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | coupang-xstock | XsoVbMATH8hMemisZZvGCc9YEkve3Yiirr2VtinKTuw | 0.00 | no |
 
 ### redwire (Redwire)
 
@@ -2193,33 +2151,21 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 1 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | coinbase-ecosystem | redwire-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | redwire-ondo-tokenized | E6KSaqjvqe2HiUpbEweRxLK4RimQddigm95H9Jaondo | 139149.00 | yes |
+| ondo-tokenized-assets | redwire-ondo-tokenized | E6KSaqjvqe2HiUpbEweRxLK4RimQddigm95H9Jaondo | 140629.00 | yes |
 | reality-ecosystem | redwire-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | redwire-robinhood-tokenized-stock | - | 0.00 | no |
 
-### nuscale-power (NuScale Power)
+### mp-materials (MP Materials)
 
 Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | nuscale-power-corporation-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | nuscale-power-ondo-tokenized | bGy2covWNf5qyzoNdV1pWXuLmFi6Dq927o7JXzWondo | 138089.00 | yes |
-| reality-ecosystem | nuscale-power-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | nuscale-power-corporation-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | nuscale-power-corporation-xstock | XsrwdnwLHjVnyy7fgE2Pdwjp3czEm73jPjkSC5xzUBw | 0.00 | no |
-
-### procter-gamble (Procter & Gamble)
-
-Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| dinari-ecosystem | procter-gamble-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | procter-gamble-ondo-tokenized-stock | GZ8v4NdSG7CTRZqHMgNsTPRULeVi8CpdWd9wZY8ondo | 122184.00 | yes |
-| reality-ecosystem | procter-gamble-rstock | - | 0.00 | no |
-| stove-ecosystem | procter-gamble-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | procter-gamble-xstock | XsYdjDjNUygZ7yGKfQaB6TxLh2gC6RRjzLtLAGJrhzV | 13855.22 | yes |
+| coinbase-ecosystem | mp-materials-corp-coinbase-tokenized-stock | - | 0.00 | no |
+| dinari-ecosystem | mp-materials-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | mp-materials-ondo-tokenized | XwFm5GiKPVTvPiEbQpdc6vJbFEpsUXRMf6TcSxnondo | 136485.00 | yes |
+| reality-ecosystem | mp-materials-rstock | - | 0.00 | no |
+| xstocks-ecosystem | mp-materials-xstock | XsFARXCfXKCdu6BxV2WACBt3Dk88nxLujoqPzyyBib9 | 0.00 | no |
 
 ### starbucks (Starbucks)
 
@@ -2228,9 +2174,33 @@ Target: ondo-tokenized-assets · cohort of 4 issuers, 2 Solana-deployed.
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
 | dinari-ecosystem | starbucks-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | starbucks-ondo-tokenized-stock | iPFqjcZQTNMNXA4kbShbMhfAVD8yr8Uq9UtXMV6ondo | 122771.00 | yes |
+| ondo-tokenized-assets | starbucks-ondo-tokenized-stock | iPFqjcZQTNMNXA4kbShbMhfAVD8yr8Uq9UtXMV6ondo | 121074.00 | yes |
 | reality-ecosystem | starbucks-rstock | - | 0.00 | no |
 | xstocks-ecosystem | starbucks-xstock | Xs9gd8SGbYQn9kkUYQayn46BdqQbvvUshEF6ZpRAzM7 | 0.00 | no |
+
+### unitedhealth (UnitedHealth)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | unitedhealth-group-incorporated-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | unitedhealth-ondo-tokenized-stock | kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo | 99830.00 | yes |
+| reality-ecosystem | unitedhealth-rstock | - | 0.00 | no |
+| robinhood-chain-stocks-ecosystem | unitedhealth-group-incorporated-robinhood-token | - | 0.00 | no |
+| xstocks-ecosystem | unitedhealth-xstock | XszvaiXGPwvk2nwb3o9C1CX4K6zH8sez11E6uyup6fe | 0.00 | no |
+
+### pepsico (PepsiCo)
+
+Target: ondo-tokenized-assets · cohort of 5 issuers, 2 Solana-deployed.
+
+| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
+|---|---|---|---|---|
+| coinbase-ecosystem | pepsico-inc-coinbase-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | pepsico-ondo-tokenized-stock | gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo | 84334.00 | yes |
+| reality-ecosystem | pepsico-rstock | - | 0.00 | no |
+| stove-ecosystem | pepsico-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | pepsico-xstock | Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF | 0.00 | no |
 
 ### pfizer (Pfizer)
 
@@ -2245,35 +2215,7 @@ Target: xstocks-ecosystem · cohort of 8 issuers, 3 Solana-deployed.
 | reality-ecosystem | pfizer-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | pfizer-inc-robinhood-token | - | 0.00 | no |
 | stove-ecosystem | pfizer-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | pfizer-xstock | XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw | 109973.00 | yes |
-
-### lockheed (Lockheed)
-
-Target: ondo-tokenized-assets · cohort of 6 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | lockheed-martin-backpack-securities | LMT3i1BHgixFqPUgcyteJhnEz2dpy9i3cYy4pi9BoeV | 0.00 | no |
-| dinari-ecosystem | lockheed-martin-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | lockheed-ondo-tokenized-stock | EoReHwUnGGekbXFHLj5rbCVKiwWqu32GrETMfw4ondo | 90380.00 | yes |
-| reality-ecosystem | lockheed-martin-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | lockheed-martin-corp-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | lockheed-martin-xstock | XssULacY8D3z3a8HoQuLid8wdJHcZLGpSST9MkNFzox | 0.00 | no |
-
-### terawulf (Terawulf)
-
-Target: backpack-securities-ecosystem · cohort of 8 issuers, 3 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| backpack-securities-ecosystem | terawulf-backpack-securities | WULFeyfrj1VJKD9HhRTcW8R4g5HefUA11HDEdBv2WxD | 27350.00 | yes |
-| coinbase-ecosystem | terawulf-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | terawulf-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | terawulf-ondo-tokenized | exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo | 0.00 | no |
-| reality-ecosystem | terawulf-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | terawulf-inc-robinhood-token | - | 0.00 | no |
-| stove-ecosystem | terawulf-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | terawulf-xstock | XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ | 0.00 | no |
+| xstocks-ecosystem | pfizer-xstock | XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw | 68618.00 | yes |
 
 ### vanguard-total-stock-market-etf (Vanguard Total Stock Market ETF)
 
@@ -2284,64 +2226,52 @@ Target: xstocks-ecosystem · cohort of 4 issuers, 2 Solana-deployed.
 | ondo-tokenized-assets | vanguard-total-stock-market-etf-ondo-tokenized | jCCU4GwukjNxAXJowG2S4KCrr5g6YyUB61WHYvGondo | 0.00 | no |
 | reality-ecosystem | vanguard-total-stock-market-etf-rstock | - | 0.00 | no |
 | robinhood-chain-stocks-ecosystem | vanguard-morningstar-total-stock-market-etf-robinhood-token | - | 0.00 | no |
-| xstocks-ecosystem | vanguard-xstock | XsssYEQjzxBCFgvYFFNuhJFBeHNdLWYeUSP8F45cDr9 | 17322.83 | yes |
+| xstocks-ecosystem | vanguard-xstock | XsssYEQjzxBCFgvYFFNuhJFBeHNdLWYeUSP8F45cDr9 | 14820.02 | yes |
 
-### home-depot (Home Depot)
-
-Target: xstocks-ecosystem · cohort of 4 issuers, 2 Solana-deployed.
-
-| Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
-|---|---|---|---|---|
-| dinari-ecosystem | home-depot-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | home-depot-ondo-tokenized-stock | MtEXKVN3Pcggy8MPA3eJr15H6SK3RXheScqj9qtondo | 0.00 | no |
-| reality-ecosystem | home-depot-rstock | - | 0.00 | no |
-| xstocks-ecosystem | home-depot-xstock | XszjVtyhowGjSC5odCqBpW1CtXXwXjYokymrk7fGKD3 | 15389.89 | yes |
-
-### pepsico (PepsiCo)
+### abbott (Abbott)
 
 Target: xstocks-ecosystem · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| coinbase-ecosystem | pepsico-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | pepsico-ondo-tokenized-stock | gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo | 0.00 | no |
-| reality-ecosystem | pepsico-rstock | - | 0.00 | no |
-| stove-ecosystem | pepsico-stove-tokenized-stock | - | 0.00 | no |
-| xstocks-ecosystem | pepsico-xstock | Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF | 14808.79 | yes |
+| dinari-ecosystem | abbott-laboratories-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | abbott-ondo-tokenized-stock | 129gRoHKhVg7CvPMrqVsEB4uYZo6zV4yDZX6NBg9ondo | 0.00 | no |
+| reality-ecosystem | abbott-laboratories-rstock | - | 0.00 | no |
+| stove-ecosystem | abbott-laboratories-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | abbott-xstock | XsHtf5RpxsQ7jeJ9ivNewouZKJHbPxhPoEy6yYvULr7 | 14166.79 | yes |
 
-### snap (Snap)
+### procter-gamble (Procter & Gamble)
 
-Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
+Target: xstocks-ecosystem · cohort of 5 issuers, 2 Solana-deployed.
 
 | Issuer | Coin id | Solana address | Qualified volume (USD) | Floors passed |
 |---|---|---|---|---|
-| backpack-securities-ecosystem | snap-backpack-securities | SNAPcESrvnH8yUdgeMF6xm1hym9b6hW6s8YeqeHdZFz | 11827.82 | yes |
-| coinbase-ecosystem | snap-inc-coinbase-tokenized-stock | - | 0.00 | no |
-| dinari-ecosystem | snap-dinari-tokenized-stock | - | 0.00 | no |
-| ondo-tokenized-assets | snap-ondo-tokenized | a2cXfonVgQ6cKB4Lm8YZsPry39VZSA562bwmRSiondo | 0.00 | no |
-| reality-ecosystem | snap-inc-rstock | - | 0.00 | no |
-| robinhood-chain-stocks-ecosystem | snap-inc-robinhood-token | - | 0.00 | no |
+| dinari-ecosystem | procter-gamble-dinari-tokenized-stock | - | 0.00 | no |
+| ondo-tokenized-assets | procter-gamble-ondo-tokenized-stock | GZ8v4NdSG7CTRZqHMgNsTPRULeVi8CpdWd9wZY8ondo | 0.00 | no |
+| reality-ecosystem | procter-gamble-rstock | - | 0.00 | no |
+| stove-ecosystem | procter-gamble-stove-tokenized-stock | - | 0.00 | no |
+| xstocks-ecosystem | procter-gamble-xstock | XsYdjDjNUygZ7yGKfQaB6TxLh2gC6RRjzLtLAGJrhzV | 11148.67 | yes |
 
 ## Shortlisted but ineligible
 
 | RWA | Issuers | Solana issuers | Reason |
 |---|---|---|---|
+| proshares-ultrapro-short-qqq | 5 | 1 | SOLANA_TARGET_REQUIRED |
 | hewlett-packard-enterprise | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | mongodb | 5 | 1 | SOLANA_TARGET_REQUIRED |
 | zoom | 5 | 1 | SOLANA_TARGET_REQUIRED |
 | wendy-s | 7 | 3 | SOLANA_TARGET_REQUIRED |
+| vaneck-semiconductor-etf | 6 | 0 | SOLANA_TARGET_REQUIRED |
+| ishares-semiconductor-etf | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | applovin | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | crowdstrike | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | rocket-lab | 10 | 3 | SOLANA_TARGET_REQUIRED |
 | fluence-energy | 6 | 2 | SOLANA_TARGET_REQUIRED |
-| goldman-sachs | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | ishares-bitcoin-trust | 4 | 1 | SOLANA_TARGET_REQUIRED |
-| ishares-0-3-month-treasury-bond-etf | 5 | 2 | SOLANA_TARGET_REQUIRED |
+| goldman-sachs | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | galaxy-digital | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | ishares-russell-2000-etf | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | mercadolibre | 4 | 1 | SOLANA_TARGET_REQUIRED |
-| figma-ord-shs | 6 | 2 | SOLANA_TARGET_REQUIRED |
-| abbott | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | abbvie | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | abrdn-physical-palladium-shares-etf | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | abrdn-physical-platinum-shares-etf | 4 | 2 | SOLANA_TARGET_REQUIRED |
@@ -2365,6 +2295,7 @@ Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
 | digitalOcean-holdings | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | doordash | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | fidelity-national-information-services | 4 | 1 | SOLANA_TARGET_REQUIRED |
+| figma-ord-shs | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | figure-technology-solutions | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | firefly-aerospace | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | fiserv | 4 | 1 | SOLANA_TARGET_REQUIRED |
@@ -2374,9 +2305,11 @@ Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
 | grindr | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | halliburton | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | hertz-global-holdings | 4 | 2 | SOLANA_TARGET_REQUIRED |
+| home-depot | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | hp | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | huntington-ingalls-industries | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | hut-8 | 4 | 1 | SOLANA_TARGET_REQUIRED |
+| ishares-0-3-month-treasury-bond-etf | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | ishares-20-year-treasury-bond-etf | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | ishares-us-aerospace-and-defense-etf | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | jabil | 4 | 2 | SOLANA_TARGET_REQUIRED |
@@ -2384,6 +2317,7 @@ Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
 | johnson-johnson | 7 | 3 | SOLANA_TARGET_REQUIRED |
 | kla | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | kratos-defense-and-security-solutions | 4 | 1 | SOLANA_TARGET_REQUIRED |
+| lockheed | 6 | 3 | SOLANA_TARGET_REQUIRED |
 | lululemon | 5 | 2 | SOLANA_TARGET_REQUIRED |
 | macom-technology-solutions-holdings | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | merck | 5 | 2 | SOLANA_TARGET_REQUIRED |
@@ -2398,10 +2332,12 @@ Target: backpack-securities-ecosystem · cohort of 6 issuers, 2 Solana-deployed.
 | pinterest | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | quanta-services | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | rockwell-automation | 4 | 2 | SOLANA_TARGET_REQUIRED |
+| snap | 6 | 2 | SOLANA_TARGET_REQUIRED |
 | southwest-airlines | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | steel-dynamics | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | strive | 4 | 1 | SOLANA_TARGET_REQUIRED |
 | strive-preferred | 4 | 2 | SOLANA_TARGET_REQUIRED |
+| terawulf | 8 | 3 | SOLANA_TARGET_REQUIRED |
 | ups | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | verizon | 4 | 2 | SOLANA_TARGET_REQUIRED |
 | vertex-pharmaceuticals | 4 | 2 | SOLANA_TARGET_REQUIRED |
@@ -3545,7 +3481,7 @@ Failed the ≥ 4 issuers / ≥ 1 Solana address pre-filter from cohort details a
 | pnc-financial-services | stock | 2 | 1 | INSUFFICIENT_ISSUERS |
 | poet-technologies | stock | 2 | 0 | INSUFFICIENT_ISSUERS |
 | polymarket-pre-ipo | stock | 1 | 1 | INSUFFICIENT_ISSUERS |
-| pop-mart-international | stock | 1 | 0 | INSUFFICIENT_ISSUERS |
+| pop-mart-international | stock | 1 | 1 | INSUFFICIENT_ISSUERS |
 | popular | stock | 2 | 1 | INSUFFICIENT_ISSUERS |
 | posco-holdings-inc | stock | 1 | 0 | INSUFFICIENT_ISSUERS |
 | postal-savings-bank-of-china | stock | 1 | 1 | INSUFFICIENT_ISSUERS |
@@ -3951,7 +3887,6 @@ Failed the ≥ 4 issuers / ≥ 1 Solana address pre-filter from cohort details a
 | vaneck-gold-miners-etf | etf | 3 | 1 | INSUFFICIENT_ISSUERS |
 | vaneck-oil-services-etf | etf | 2 | 1 | INSUFFICIENT_ISSUERS |
 | vaneck-rare-earth-and-strategic-metals-etf | etf | 3 | 1 | INSUFFICIENT_ISSUERS |
-| vaneck-semiconductor-etf | etf | 6 | 0 | SOLANA_TARGET_REQUIRED |
 | vaneck-steel-etf | etf | 1 | 0 | INSUFFICIENT_ISSUERS |
 | vaneck-uranium-and-nuclear | etf | 1 | 1 | INSUFFICIENT_ISSUERS |
 | vanguard-dividend-appreciation-etf | etf | 1 | 0 | INSUFFICIENT_ISSUERS |
@@ -4055,7 +3990,7 @@ Failed the ≥ 4 issuers / ≥ 1 Solana address pre-filter from cohort details a
 | xanadu-quantum | stock | 2 | 0 | INSUFFICIENT_ISSUERS |
 | xcel-energy | stock | 2 | 1 | INSUFFICIENT_ISSUERS |
 | xerox-holdings | stock | 2 | 1 | INSUFFICIENT_ISSUERS |
-| xiaomi | stock | 1 | 0 | INSUFFICIENT_ISSUERS |
+| xiaomi | stock | 1 | 1 | INSUFFICIENT_ISSUERS |
 | xmax-inc | stock | 1 | 0 | INSUFFICIENT_ISSUERS |
 | xos | stock | 1 | 0 | INSUFFICIENT_ISSUERS |
 | xp | stock | 0 | 0 | INSUFFICIENT_ISSUERS |

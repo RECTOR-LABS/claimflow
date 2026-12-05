@@ -38,6 +38,10 @@ export type SourceCall = typeof schema.sourceCalls.$inferSelect;
 export type SourceCallInsert = typeof schema.sourceCalls.$inferInsert;
 export type EvidenceBundle = typeof schema.evidenceBundles.$inferSelect;
 export type EvidenceBundleInsert = typeof schema.evidenceBundles.$inferInsert;
+export type Issuer = typeof schema.issuers.$inferSelect;
+export type IssuerInsert = typeof schema.issuers.$inferInsert;
+export type CorporateActionCheck = typeof schema.corporateActionChecks.$inferSelect;
+export type CorporateActionCheckInsert = typeof schema.corporateActionChecks.$inferInsert;
 
 /**
  * What a caller writes to the watchlist (SPEC-BE §7): a `WatchlistRow`
@@ -137,6 +141,8 @@ export type SourceCallRepo = {
   append(call: SourceCallInsert): Promise<void>;
   /** Calls older than `days` not linked to a publication (retention). */
   nonPublicationOlderThan(days: number): Promise<SourceCall[]>;
+  /** The §4.5 manifest of one run's claim (evidence bundles). */
+  byClaimId(claimId: string): Promise<SourceCall[]>;
 };
 
 export type EvidenceRepo = {
@@ -151,6 +157,20 @@ export type PathsRepo = {
   last(n: number, cohortHash: string): Promise<PersistenceSnapshot[]>;
 };
 
+/** Issuer reference data (§7): terms-review state read by the pipeline's
+ * pre-freeze exclusion; written by the editor terms-review route. */
+export type IssuerRepo = {
+  put(issuer: IssuerInsert): Promise<void>;
+  byId(id: string): Promise<Issuer | null>;
+};
+
+/** Corporate-action checks (§6, §7): the pipeline's suppression and
+ * structural-break input; written by the discovery/multiplier probe. */
+export type CorporateActionRepo = {
+  put(check: CorporateActionCheckInsert): Promise<void>;
+  latestByIssuerId(issuerId: string): Promise<CorporateActionCheck | null>;
+};
+
 export type Repos = {
   watchlist: WatchlistRepo;
   cohorts: CohortRepo;
@@ -163,6 +183,8 @@ export type Repos = {
   sourceCalls: SourceCallRepo;
   evidence: EvidenceRepo;
   paths: PathsRepo;
+  issuers: IssuerRepo;
+  corporateActions: CorporateActionRepo;
 };
 
 /**

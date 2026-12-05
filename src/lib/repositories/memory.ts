@@ -14,10 +14,14 @@ import {
   type ClaimInsert,
   type Cohort,
   type CohortInsert,
+  type CorporateActionCheck,
+  type CorporateActionCheckInsert,
   type Edition,
   type EditionInsert,
   type EvidenceBundle,
   type EvidenceBundleInsert,
+  type Issuer,
+  type IssuerInsert,
   type PersistenceSnapshot,
   type Publication,
   type PublicationInsert,
@@ -76,6 +80,8 @@ export function createMemoryRepos(): Repos {
   const sourceCallRows: SourceCall[] = [];
   const bundles: EvidenceBundle[] = [];
   const pathsByCohort = new Map<string, PersistenceSnapshot[]>();
+  const issuersById = new Map<string, IssuerInsert>();
+  const actionChecksByIssuer = new Map<string, CorporateActionCheck[]>();
 
   const watchlistRepo: WatchlistRepo = {
     async upsert(entry) {
@@ -223,6 +229,9 @@ export function createMemoryRepos(): Repos {
         .filter((row) => row.claimId === null && row.fetchedAt < cutoff)
         .map(clone);
     },
+    async byClaimId(claimId: string) {
+      return sourceCallRows.filter((row) => row.claimId === claimId).map(clone);
+    },
   } satisfies Repos["sourceCalls"];
 
   const evidenceRepo = {
@@ -264,6 +273,41 @@ export function createMemoryRepos(): Repos {
     },
   } satisfies Repos["paths"];
 
+  const issuersRepo = {
+    async put(issuer: IssuerInsert) {
+      issuersById.set(issuer.id, clone(issuer));
+    },
+    async byId(id: string) {
+      const row = issuersById.get(id);
+      return row === undefined ? null : (clone(row) as Issuer);
+    },
+  } satisfies Repos["issuers"];
+
+  const corporateActionsRepo = {
+    async put(check: CorporateActionCheckInsert) {
+      const { id, ...rest } = check;
+      const list = actionChecksByIssuer.get(check.issuerId) ?? [];
+      list.push(
+        clone({
+          ...rest,
+          currentMultiplier: rest.currentMultiplier ?? null,
+          pendingMultiplier: rest.pendingMultiplier ?? null,
+          activationDateTime: rest.activationDateTime ?? null,
+          id: id ?? randomUUID(),
+        }),
+      );
+      actionChecksByIssuer.set(check.issuerId, list);
+    },
+    async latestByIssuerId(issuerId: string) {
+      const list = actionChecksByIssuer.get(issuerId) ?? [];
+      let latest: CorporateActionCheck | undefined;
+      for (const row of list) {
+        if (latest === undefined || row.fetchedAt > latest.fetchedAt) latest = row;
+      }
+      return latest === undefined ? null : clone(latest);
+    },
+  } satisfies Repos["corporateActions"];
+
   return {
     watchlist: watchlistRepo,
     cohorts: cohortsRepo,
@@ -276,6 +320,8 @@ export function createMemoryRepos(): Repos {
     sourceCalls: sourceCallsRepo,
     evidence: evidenceRepo,
     paths: pathsRepo,
+    issuers: issuersRepo,
+    corporateActions: corporateActionsRepo,
   };
 }
 

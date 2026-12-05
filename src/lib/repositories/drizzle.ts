@@ -273,6 +273,13 @@ export function createDrizzleRepos(db: NeonDB): Repos {
         )
         .orderBy(asc(schema.sourceCalls.fetchedAt));
     },
+    async byClaimId(claimId) {
+      return db
+        .select()
+        .from(schema.sourceCalls)
+        .where(eq(schema.sourceCalls.claimId, claimId))
+        .orderBy(asc(schema.sourceCalls.fetchedAt));
+    },
   };
 
   const evidence: EvidenceRepo = {
@@ -338,6 +345,49 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     },
   };
 
+  const issuers: Repos["issuers"] = {
+    async put(issuer) {
+      await db
+        .insert(schema.issuers)
+        .values(issuer)
+        .onConflictDoUpdate({
+          target: schema.issuers.id,
+          set: {
+            name: sql`excluded.name`,
+            termsUrl: sql`excluded.terms_url`,
+            termsReviewedAt: sql`excluded.terms_reviewed_at`,
+            termsReviewStatus: sql`excluded.terms_review_status`,
+            reviewer: sql`excluded.reviewer`,
+            brandColor: sql`excluded.brand_color`,
+            darkBrandColor: sql`excluded.dark_brand_color`,
+          },
+        });
+    },
+    async byId(id) {
+      const [row] = await db
+        .select()
+        .from(schema.issuers)
+        .where(eq(schema.issuers.id, id))
+        .limit(1);
+      return row ?? null;
+    },
+  };
+
+  const corporateActions: Repos["corporateActions"] = {
+    async put(check) {
+      await db.insert(schema.corporateActionChecks).values(check);
+    },
+    async latestByIssuerId(issuerId) {
+      const [row] = await db
+        .select()
+        .from(schema.corporateActionChecks)
+        .where(eq(schema.corporateActionChecks.issuerId, issuerId))
+        .orderBy(desc(schema.corporateActionChecks.fetchedAt))
+        .limit(1);
+      return row ?? null;
+    },
+  };
+
   return {
     watchlist,
     cohorts,
@@ -350,6 +400,8 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     sourceCalls,
     evidence,
     paths,
+    issuers,
+    corporateActions,
   };
 }
 

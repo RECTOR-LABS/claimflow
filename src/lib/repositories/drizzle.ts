@@ -90,13 +90,14 @@ export function createDrizzleRepos(db: NeonDB): Repos {
         .orderBy(asc(schema.watchlistEntries.slot));
       return rows.map(toWatchlistRow);
     },
-    async setStatus(rwaId, status, blockedReason, at) {
+    async setStatus(rwaId, status, blockedReason, at, candidateZ) {
       assertStatusPair(status, blockedReason);
       const updated = await db
         .update(schema.watchlistEntries)
         .set({
           status,
           blockedReason: blockedReason ?? null,
+          candidateZ: candidateZ ?? null,
           ...(at !== undefined ? { lastCycleAt: at } : {}),
           updatedAt: nowIso(),
         })
@@ -240,6 +241,9 @@ export function createDrizzleRepos(db: NeonDB): Repos {
             responseHash: sql`excluded.response_hash`,
           },
         });
+    },
+    async delete(key) {
+      await db.delete(schema.providerCache).where(eq(schema.providerCache.key, key));
     },
   };
 

@@ -92,7 +92,7 @@ export function createMemoryRepos(): Repos {
       const rows = [...watchlist.values()].sort((a, b) => a.slot - b.slot);
       return rows.map(toWatchlistRow);
     },
-    async setStatus(rwaId, status, blockedReason, at) {
+    async setStatus(rwaId, status, blockedReason, at, candidateZ) {
       assertStatusPair(status, blockedReason);
       const existing = watchlist.get(rwaId);
       if (existing === undefined) {
@@ -101,6 +101,8 @@ export function createMemoryRepos(): Repos {
       existing.status = status;
       existing.blockedReason = blockedReason;
       if (at !== undefined) existing.lastCycleAt = at;
+      if (candidateZ === undefined) delete existing.candidateZ;
+      else existing.candidateZ = candidateZ;
       existing.updatedAt = nowIso();
     },
   };
@@ -193,6 +195,9 @@ export function createMemoryRepos(): Repos {
     },
     async put(entry: CacheEntry) {
       cacheEntries.set(entry.key, clone(entry));
+    },
+    async delete(key: string) {
+      cacheEntries.delete(key);
     },
   } satisfies Repos["cache"];
 

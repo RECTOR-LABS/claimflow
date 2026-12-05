@@ -234,6 +234,12 @@ const MAX_BACKOFF_MS = 8_000;
 const MAX_ATTEMPTS = 3;
 const PROVIDER = "coingecko";
 
+/**
+ * The `/key` cache entry (§4.3: 15 min + after each run). The watchlist
+ * cycle drops it before the after-run poll so the read is fresh.
+ */
+export const KEY_CACHE_KEY = "cg:key";
+
 /** Never retried (§4.4): client errors and Cloudflare access blocks. */
 const NEVER_RETRY_STATUSES: ReadonlySet<number> = new Set([
   400,
@@ -323,7 +329,7 @@ export class CoinGeckoClient {
   private readonly baseUrl: string;
   private readonly limiter: RateLimiter;
   private readonly cache: CacheRepo;
-  private readonly usage: UsagePort;
+  private usage: UsagePort;
   private readonly fetchImpl: FetchLike;
 
   constructor(options: CoinGeckoClientOptions) {
@@ -428,10 +434,20 @@ export class CoinGeckoClient {
     return this.fetchCached({
       endpoint: "/key",
       url: `${this.baseUrl}/key`,
-      cacheKey: "cg:key",
+      cacheKey: KEY_CACHE_KEY,
       ttlMs: CACHE_TTL_MS.key,
       schema: CgKeySchema,
     });
+  }
+
+  /**
+   * Re-binds the budget hook (§4.4). The watchlist cycle injects its own
+   * recorder so every member call inside the cycle is billed against the
+   * per-member and per-cycle ceilings, whatever port the client was built
+   * with.
+   */
+  setUsage(usage: UsagePort): void {
+    this.usage = usage;
   }
 
   private async fetchCached<S extends z.ZodType>(

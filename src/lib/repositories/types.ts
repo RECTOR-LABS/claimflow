@@ -91,13 +91,16 @@ export type WatchlistRepo = {
   /**
    * Set one row's exact state. `at`, when given, is recorded as the row's
    * `lastCycleAt`; a `blocked` state requires its `blockedReason`, and a
-   * reason is only ever stored on a blocked row.
+   * reason is only ever stored on a blocked row. `candidateZ` is written
+   * when given and cleared otherwise — it surfaces only on a
+   * `claim-detected` row.
    */
   setStatus(
     rwaId: string,
     status: WatchlistRowStatus,
     blockedReason?: WatchlistRow["blockedReason"],
     at?: string,
+    candidateZ?: number,
   ): Promise<void>;
 };
 
@@ -130,6 +133,11 @@ export type AuditRepo = {
 export type CacheRepo = {
   get(key: string): Promise<CacheEntry | null>;
   put(entry: CacheEntry): Promise<void>;
+  /**
+   * Drops one entry outright — the watchlist cycle's after-run `/key`
+   * poll bypasses the 15-min TTL this way (§4.3: polled after each run).
+   */
+  delete(key: string): Promise<void>;
 };
 
 export type UsageRepo = {

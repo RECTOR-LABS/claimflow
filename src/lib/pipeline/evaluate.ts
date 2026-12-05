@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { BudgetExceededError } from "@/lib/budget/usage";
+import { BudgetExceededError, type UsageRecorder } from "@/lib/budget/usage";
 import { classifyVenue } from "@/lib/cohort/venues";
 import { MIN_COHORT_ISSUERS } from "@/lib/cohort/select";
 import { FORMULA_VERSION, freezeCohort } from "@/lib/cohort/freeze";
@@ -84,6 +84,13 @@ export type EvalDeps = {
   /** The allowlisted `SOLANA_RPC_URL`; falls back to the env value. */
   rpcUrl?: string;
   jupiterApiKey?: string;
+  /**
+   * The cycle's usage recorder (§4.4): the recorder the client bills, so
+   * member calls count against the per-member and per-cycle ceilings.
+   * Absent — standalone evaluation (§5.1 judge path, direct tests) — the
+   * run is unbudgeted and the caller owns its own wiring.
+   */
+  usage?: UsageRecorder;
 };
 
 /**
@@ -123,6 +130,11 @@ export type EvaluationOutcome = {
   /** Set when a budget ceiling crossed mid-run: the member is skipped
    * whole, never partially evaluated (§4.4). */
   skippedWhole?: boolean;
+  /**
+   * The target's aggregate qualified 24 h USD volume at evaluation time
+   * (§9.5 tiebreak input); set on a VERIFIED outcome.
+   */
+  cohortQualifiedVolumeUsd?: number;
 };
 
 /** One frozen cohort issuer and its chosen token. */
@@ -1069,5 +1081,13 @@ async function evaluateResolvedMember(
   });
   linkClaim(claimId);
 
-  return { rwaId, status: "VERIFIED", claim };
+  return {
+    rwaId,
+    status: "VERIFIED",
+    claim,
+    cohortQualifiedVolumeUsd: qualifiedTickers.reduce(
+      (total, ticker) => total + ticker.converted_volume.usd,
+      0,
+    ),
+  };
 }

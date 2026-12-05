@@ -51,8 +51,9 @@ export type UsageRecorderOptions = {
 
 export class UsageRecorder {
   private readonly repo: UsageRepo;
-  private readonly perMember: number;
-  private readonly perCycle: number;
+  /** External-call ceilings (§4.4) — the cycle's reserve check reads them. */
+  readonly perMember: number;
+  readonly perCycle: number;
   private readonly keyRemaining: number | null;
   private cycleId: string | null = null;
   private activeMember: string | null = null;
@@ -88,6 +89,14 @@ export class UsageRecorder {
     }
     this.activeMember = rwaId;
     if (!this.memberCounts.has(rwaId)) this.memberCounts.set(rwaId, 0);
+  }
+
+  /**
+   * Closes the active member: subsequent `count` calls bill to the cycle
+   * alone (the shared after-run `/key` read), never to the last member.
+   */
+  endMember(): void {
+    this.activeMember = null;
   }
 
   /**

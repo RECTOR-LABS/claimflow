@@ -160,6 +160,11 @@ describe("DayOneGateStatus", () => {
     expect(
       screen.getByRole("heading", { name: /No ratified cohort yet/ }),
     ).toBeTruthy();
+    // honest label: the copy names both possible causes, never asserts
+    // "gates not cleared" as fact when the cohort read may have failed
+    expect(
+      screen.getByText(/may not all have cleared, or the cohort service may be unreachable/),
+    ).toBeTruthy();
     // the G1–G8 gate checklist renders as named rows
     for (const gate of ["G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]) {
       expect(screen.getByText(gate)).toBeTruthy();
@@ -272,6 +277,11 @@ describe("RwaPage", () => {
     });
     render(await RwaPage({ params: Promise.resolve({ id: "wrapped-bitcoin" }) }));
     expect(screen.getByText(/No ratified cohort yet/)).toBeTruthy();
+    // the collapsed cohort-error path keeps the honest label: it never
+    // claims the gates failed when the fetch itself may have failed
+    expect(
+      screen.getByText(/may not all have cleared, or the cohort service may be unreachable/),
+    ).toBeTruthy();
     expect(screen.getByText("G3")).toBeTruthy();
   });
 

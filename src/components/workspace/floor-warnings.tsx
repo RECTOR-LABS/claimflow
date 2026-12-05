@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { CohortResponseSchema } from "@/lib/api/contracts";
-import { formatUsd } from "@/lib/format";
+import { formatFloorThreshold, formatUsd } from "@/lib/format";
 
 // The floor warnings block (SPEC-FE §5): every data-quality floor with its
 // threshold and observed value inline — limits visible, never hidden. A
@@ -8,14 +8,6 @@ import { formatUsd } from "@/lib/format";
 // dash.
 
 type Floor = z.infer<typeof CohortResponseSchema>["floors"][number];
-
-function thresholdDisplay(floor: Floor): string {
-  const symbol = floor.key.startsWith("min") ? "≥" : "≤";
-  if (floor.key === "minVolumeUsd") {
-    return `${symbol} $${floor.threshold.toLocaleString("en-US")}`;
-  }
-  return `${symbol} ${floor.threshold}`;
-}
 
 function observedDisplay(floor: Floor, observed: number): string {
   if (floor.key.startsWith("minVolume")) return formatUsd(observed);
@@ -50,7 +42,7 @@ export function FloorWarnings({
             <li key={floor.key} className="flex flex-wrap justify-between gap-x-4">
               <span className="text-foreground-subtle">{floor.label}</span>
               <span className="tabular-nums text-foreground">
-                {thresholdDisplay(floor)}
+                {formatFloorThreshold(floor.threshold, floor.key)}
               </span>
               <span className="tabular-nums text-foreground-subtle">
                 {value !== undefined

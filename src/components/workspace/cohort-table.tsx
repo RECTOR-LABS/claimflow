@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/table";
 import type { z } from "zod";
 import type { CohortResponseSchema } from "@/lib/api/contracts";
+import { formatFloorThreshold } from "@/lib/format";
 import { STATUS_VALUES, statusMessage, type Status } from "@/lib/status";
 
 // The frozen cohort review table (SPEC-FE §2, workspace) — the pinned
@@ -37,7 +38,7 @@ export function DayOneGateStatus({ className }: { className?: string } = {}) {
     <div className={className}>
       <EmptyScreen
         title="No ratified cohort yet"
-        body="This workspace has no frozen cohort: the Day-1 gates below have not all cleared, so there is nothing to evaluate. No evidence is presented before ratification."
+        body="No frozen cohort is available for this workspace yet: the Day-1 gates below may not all have cleared, or the cohort service may be unreachable. No evidence is presented before ratification."
       />
       <div className="mt-4 rounded-2xl border border-border-subtle bg-muted/40 p-4">
         <h3 className="font-display text-base text-foreground-emphasis">
@@ -100,13 +101,6 @@ export function InsufficientCohortNotice({
       )}
     </section>
   );
-}
-
-function thresholdDisplay(floor: Cohort["floors"][number]): string {
-  if (floor.key.startsWith("min")) {
-    return `≥ ${floor.key === "minVolumeUsd" ? `$${floor.threshold.toLocaleString("en-US")}` : floor.threshold}`;
-  }
-  return `≤ ${floor.threshold}`;
 }
 
 export function CohortTable({
@@ -179,7 +173,7 @@ export function CohortTable({
       <p className="mt-2 text-sm tabular-nums text-foreground-subtle">
         {cohort.floors.map((floor) => (
           <span key={floor.key} className="mr-3 whitespace-nowrap">
-            {floor.label}: <span>{thresholdDisplay(floor)}</span>
+            {floor.label}: <span>{formatFloorThreshold(floor.threshold, floor.key)}</span>
           </span>
         ))}
       </p>

@@ -1,6 +1,8 @@
 import type { z } from "zod";
 import type { EvaluationResponseSchema } from "@/lib/api/contracts";
 import { formatAge, formatRobustScore } from "@/lib/format";
+import { EXCESS_GATE } from "@/lib/formula/constants";
+import { PERSISTENCE_SNAPSHOTS } from "@/lib/formula/score";
 import { StatusState } from "@/components/states/status-state";
 
 // The workspace evaluation status (SPEC-FE §2/§3): the closed §9.2 status
@@ -54,7 +56,8 @@ export function EvaluationStatus({
         <div className="flex justify-between gap-4">
           <dt className="text-foreground-muted">Persistence chain</dt>
           <dd className="tabular-nums text-foreground">
-            {evaluation.persistenceStatus.count} of 3 same-sign snapshots
+            {evaluation.persistenceStatus.count} of {PERSISTENCE_SNAPSHOTS}{" "}
+            same-sign snapshots
             {evaluation.persistenceStatus.ok
               ? ": chain established"
               : evaluation.persistenceStatus.resetReason !== undefined
@@ -67,7 +70,8 @@ export function EvaluationStatus({
             <dt className="text-foreground-muted">Score (robust score, not a probability)</dt>
             <dd className="tabular-nums text-foreground">
               |z| = {formatRobustScore(evaluation.score.robustScore)} · excess{" "}
-              {(evaluation.score.excessDivergence * 100).toFixed(2)}% (25 bp gate)
+              {(evaluation.score.excessDivergence * 100).toFixed(2)}% (
+              {Math.round(EXCESS_GATE * 10_000)} bp gate)
             </dd>
           </div>
         ) : null}

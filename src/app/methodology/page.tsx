@@ -7,19 +7,30 @@ import {
   GRADE_A_BUCKETS,
 } from "@/lib/formula/constants";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
-import { formatPct } from "@/lib/format";
+import { VENUE_FLOORS } from "@/lib/cohort/venues";
+import { formatFloorThreshold, formatPct } from "@/lib/format";
 
 // The static methodology reference (SPEC-FE §2, /methodology): the formula
 // with its exact constants, units, cohort rules, gates, thresholds, and the
 // editorial vocabulary policy — versioned with FORMULA_VERSION. No data
-// fetching; the numbers are the pinned constants themselves.
+// fetching; every number renders from the pinned constant modules, never
+// re-authored here.
+
+const EXCESS_BP = Math.round(EXCESS_GATE * 10_000);
 
 const VENUE_FLOOR_ROWS: ReadonlyArray<{ rule: string; limit: string }> = [
-  { rule: "Qualified venue 24 h converted volume (USD)", limit: "≥ $10,000" },
-  { rule: "Bid-ask spread", limit: "≤ 2%" },
+  ...(
+    [
+      { key: "minVolumeUsd", rule: "Qualified venue 24 h converted volume (USD)" },
+      { key: "maxSpreadPct", rule: "Bid-ask spread (%)" },
+      { key: "maxTradeAgeMin", rule: "Last trade age (min)" },
+      { key: "maxFetchAgeMin", rule: "Venue fetch age (min)" },
+    ] as const
+  ).map(({ key, rule }) => ({
+    rule,
+    limit: formatFloorThreshold(VENUE_FLOORS[key], key),
+  })),
   { rule: "Venue staleness (is_stale / is_anomaly)", limit: "false" },
-  { rule: "Last trade age", limit: "≤ 15 min" },
-  { rule: "Venue fetch age", limit: "≤ 5 min" },
 ];
 
 const PROHIBITED_TERMS = [
@@ -88,8 +99,10 @@ export default function MethodologyPage() {
               |z| ≥ {Z_GATE}
             </span>{" "}
             AND excess divergence{" "}
-            <span className="tabular-nums">≥ 25 bp</span> (
-            {formatPct(EXCESS_GATE)}).
+            <span className="tabular-nums">
+              ≥ {EXCESS_BP} bp
+            </span>{" "}
+            ({formatPct(EXCESS_GATE)}).
           </li>
           <li>
             Persistence: 3 consecutive same-sign snapshots at least 5 minutes
@@ -193,9 +206,11 @@ export default function MethodologyPage() {
 
       <footer className="mt-10 border-t border-border-subtle pt-4">
         <p className="text-xs text-foreground-subtle">
-          Formula version <span className="font-mono tabular-nums">{FORMULA_VERSION}</span>{" "}
-          constants pinned: ε = 0.0001, MAD scale 1.4826, |z| ≥ 3, excess ≥
-          25 bp, ≥ 100 buckets (144 for grade A).
+          Formula version{" "}
+          <span className="font-mono tabular-nums">{FORMULA_VERSION}</span>{" "}
+          constants pinned: ε = {EPSILON}, MAD scale {MAD_SCALE}, |z| ≥{" "}
+          {Z_GATE}, excess ≥ {EXCESS_BP} bp, ≥ {MIN_BUCKETS} buckets (
+          {GRADE_A_BUCKETS} for grade A).
         </p>
       </footer>
     </main>

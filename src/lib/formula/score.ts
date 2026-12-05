@@ -7,7 +7,7 @@ import { EPSILON, MAD_SCALE } from "@/lib/formula/constants";
 import { median } from "@/lib/formula/median";
 
 /** Consecutive same-sign snapshots required before persistence passes. */
-const PERSISTENCE_SNAPSHOTS = 3;
+export const PERSISTENCE_SNAPSHOTS = 3;
 
 /** Default minimum spacing between persistence snapshots (5 minutes). */
 const DEFAULT_MIN_GAP_MS = 300_000;

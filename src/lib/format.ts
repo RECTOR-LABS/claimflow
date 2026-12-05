@@ -38,3 +38,18 @@ export function formatAge(fromIso: string, toIso: string): string {
   if (elapsed < DAY_MS) return `${Math.floor(elapsed / HOUR_MS)} h ago`;
   return `${Math.floor(elapsed / DAY_MS)} d ago`;
 }
+
+/**
+ * Display form for one data-quality floor threshold (SPEC-BE §4.1): the
+ * direction comes from the floors' `min*`/`max*` key convention, so every
+ * surface renders the same symbol for the same floor. Volume floors render
+ * in USD; every other floor renders as a bare number with its unit named in
+ * the surrounding label.
+ */
+export function formatFloorThreshold(threshold: number, key: string): string {
+  const symbol = key.startsWith("min") ? "≥" : "≤";
+  if (key === "minVolumeUsd") {
+    return `${symbol} $${threshold.toLocaleString("en-US")}`;
+  }
+  return `${symbol} ${threshold}`;
+}

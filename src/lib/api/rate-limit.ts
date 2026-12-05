@@ -1,5 +1,3 @@
-import { optionalEnv } from "@/lib/env";
-
 // Public route rate limiting (plan Task 16, SPEC-BE §11.1 "Public endpoints
 // are rate-limited"): one in-memory token bucket per client IP. Serverless
 // scope — each warm instance budgets its own bucket, so the real ceiling is
@@ -83,14 +81,4 @@ export function rateLimit(req: Request, opts: { perMin: number }): Response | nu
   bucket.tokens = refilled - 1;
   bucket.updatedAt = now;
   return null;
-}
-
-/**
- * The per-minute ceiling for public routes: `PUBLIC_RATE_LIMIT_PER_MIN`,
- * overridable by `PUBLIC_RATE_LIMIT_PER_MIN` for load testing.
- */
-export function publicRateLimit(): { perMin: number } {
-  const raw = optionalEnv("PUBLIC_RATE_LIMIT_PER_MIN");
-  const parsed = raw === undefined ? undefined : Number.parseInt(raw, 10);
-  return { perMin: Number.isInteger(parsed) && parsed! > 0 ? parsed! : PUBLIC_RATE_LIMIT_PER_MIN };
 }

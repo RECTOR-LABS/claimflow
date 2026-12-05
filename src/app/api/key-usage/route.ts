@@ -3,7 +3,7 @@ import { KEY_CACHE_KEY } from "@/lib/cg/client";
 import { CgKeySchema } from "@/lib/cg/schemas-onchain";
 import { UsageRecorder } from "@/lib/budget/usage";
 import { readLatestEditionDraft } from "@/lib/pipeline/weekly";
-import { rateLimit, publicRateLimit } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiOk } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 
@@ -17,7 +17,7 @@ export async function GET(
   _ctx: unknown,
   deps: ApiDeps = apiDeps(),
 ): Promise<Response> {
-  const limited = rateLimit(req, publicRateLimit());
+  const limited = rateLimit(req, { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
   if (limited !== null) return limited;
 
   const requested = new URL(req.url).searchParams.get("cycle");

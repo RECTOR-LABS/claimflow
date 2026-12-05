@@ -1,5 +1,5 @@
 import { WatchlistResponseSchema } from "@/lib/api/contracts";
-import { rateLimit, publicRateLimit } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiOk } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 
@@ -12,7 +12,7 @@ export async function GET(
   _ctx: unknown,
   deps: ApiDeps = apiDeps(),
 ): Promise<Response> {
-  const limited = rateLimit(req, publicRateLimit());
+  const limited = rateLimit(req, { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
   if (limited !== null) return limited;
   const rows = await deps.repos.watchlist.all();
   return apiOk(WatchlistResponseSchema, { rows });

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CohortFloorSchema, CohortResponseSchema } from "@/lib/api/contracts";
 import { GRADE_A_BUCKETS, MIN_BUCKETS } from "@/lib/formula/constants";
-import { rateLimit, publicRateLimit } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiError, apiOk } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 import { VENUE_FLOORS } from "@/lib/cohort/venues";
@@ -26,7 +26,7 @@ export async function GET(
   ctx: { params: Promise<{ id: string }> },
   deps: ApiDeps = apiDeps(),
 ): Promise<Response> {
-  const limited = rateLimit(req, publicRateLimit());
+  const limited = rateLimit(req, { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
   if (limited !== null) return limited;
 
   const { id } = await ctx.params;

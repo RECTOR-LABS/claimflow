@@ -4,7 +4,7 @@ import {
   EditionClaimSchema,
   EditionResponseSchema,
 } from "@/lib/api/contracts";
-import { rateLimit, publicRateLimit } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiError, apiOk } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 
@@ -27,7 +27,7 @@ export async function GET(
   ctx: { params: Promise<{ week: string }> },
   deps: ApiDeps = apiDeps(),
 ): Promise<Response> {
-  const limited = rateLimit(req, publicRateLimit());
+  const limited = rateLimit(req, { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
   if (limited !== null) return limited;
 
   const { week } = await ctx.params;

@@ -1,5 +1,5 @@
 import { EvaluationResponseSchema } from "@/lib/api/contracts";
-import { rateLimit, publicRateLimit } from "@/lib/api/rate-limit";
+import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiError, apiOk } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 import { commonIssuerId } from "@/lib/persistence/run";
@@ -20,7 +20,7 @@ export async function GET(
   ctx: { params: Promise<{ id: string }> },
   deps: ApiDeps = apiDeps(),
 ): Promise<Response> {
-  const limited = rateLimit(req, publicRateLimit());
+  const limited = rateLimit(req, { perMin: PUBLIC_RATE_LIMIT_PER_MIN });
   if (limited !== null) return limited;
 
   const { id } = await ctx.params;
@@ -30,9 +30,9 @@ export async function GET(
     deps.repos.claims.recent(""),
   ]);
   const row = rows.find((candidate) => candidate.rwaId === id);
+  // recent() returns claims oldest-first, so the newest is last.
   const claim = claims
     .filter((candidate) => candidate.canonicalId === id)
-    .sort((a, b) => a.completedAt.localeCompare(b.completedAt))
     .at(-1);
   if (cohort === null && row === undefined && claim === undefined) {
     return apiError("NOT_FOUND", "No evaluation for this RWA yet.");

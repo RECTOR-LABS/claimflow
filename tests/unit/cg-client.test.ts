@@ -124,7 +124,7 @@ describe("cache semantics", () => {
     expect(first.meta.cacheStatus).toBe("LIVE");
 
     // Beyond the pinned 75 s /coins/markets TTL the client refetches; the
-    // refetch fails (non-transient network rejection) and the cached entry
+    // refetch fails (transient network rejection) and the cached entry
     // is served as inspectable STALE_CACHE.
     await vi.advanceTimersByTimeAsync(76_000);
     failing = true;
@@ -132,6 +132,61 @@ describe("cache semantics", () => {
     expect(second.meta.cacheStatus).toBe("STALE_CACHE");
     expect(second.data).toEqual(first.data);
     expect(second.meta.fetchedAt).toBe(first.meta.fetchedAt);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("RATE_LIMITED exhaustion is never masked by a stale cache", async () => {
+    fakeTimers();
+    let failing = false;
+    const fetchMock = vi.fn(async () => {
+      if (failing) {
+        return cgResponse(429, { status: { error_code: 429 } }, {
+          "retry-after": "1",
+        });
+      }
+      return cgResponse(200, marketsPayload());
+    });
+    const { client } = makeClient(fetchMock);
+
+    const first = await client.markets(["rwa-one"]);
+    expect(first.meta.cacheStatus).toBe("LIVE");
+
+    // Exhaustion stops the whole evaluation (§4.4): even with a cached
+    // entry available, 429 exhaustion propagates instead of serving stale.
+    await vi.advanceTimersByTimeAsync(76_000);
+    failing = true;
+    const outcomePromise = client
+      .markets(["rwa-one"])
+      .then(() => null)
+      .catch((error) => error);
+    await vi.runAllTimersAsync();
+    const outcome = await outcomePromise;
+
+    expect(outcome).toBeInstanceOf(UpstreamError);
+    expect(outcome.kind).toBe("RATE_LIMITED");
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("CONFIG access errors are never masked by a stale cache", async () => {
+    fakeTimers();
+    let failing = false;
+    const fetchMock = vi.fn(async () => {
+      if (failing) return cgResponse(401, { status: { error_code: 401 } });
+      return cgResponse(200, marketsPayload());
+    });
+    const { client } = makeClient(fetchMock);
+
+    await client.markets(["rwa-one"]);
+
+    await vi.advanceTimersByTimeAsync(76_000);
+    failing = true;
+    const outcome = await client
+      .markets(["rwa-one"])
+      .then(() => null)
+      .catch((error) => error);
+
+    expect(outcome).toBeInstanceOf(UpstreamError);
+    expect(outcome.kind).toBe("CONFIG");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

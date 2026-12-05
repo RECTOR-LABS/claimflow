@@ -39,9 +39,13 @@ import {
 // transient 429/5xx, exponential backoff with full jitter, ≤ 3 attempts;
 // 400/401/403/1020 (and every other non-transient status) never retry.
 // Cache semantics (§4.3): within TTL → CACHED; beyond TTL → refetch, on
-// success LIVE, on upstream failure the stale entry is served as
-// STALE_CACHE (inspectable; never creates a new live claim). SCHEMA_DRIFT
-// and budget aborts are never masked by a stale serve.
+// success LIVE, on transient upstream failure (5xx exhaustion, network
+// error) the stale entry is served as STALE_CACHE (inspectable; never
+// creates a new live claim). RATE_LIMITED exhaustion always propagates —
+// it stops the whole evaluation (§4.4) — and CONFIG always propagates too
+// (§4.4: surface the sanitized access error; a revoked key is never masked
+// endpoint-by-endpoint). SCHEMA_DRIFT and budget aborts are never masked
+// by a stale serve.
 
 export type CoinsMarkets = z.infer<typeof CoinsMarketsSchema>;
 
@@ -460,11 +464,17 @@ export class CoinGeckoClient {
         },
       };
     } catch (error: unknown) {
-      // A stale serve absorbs only upstream transport failure after the
-      // retry budget. SCHEMA_DRIFT always propagates (§9.2: it stops
-      // evaluation for that endpoint version), and so does any budget
-      // abort from the usage port.
-      if (cached !== null && error instanceof UpstreamError) {
+      // A stale serve absorbs only transient upstream unavailability
+      // (UPSTREAM_UNAVAILABLE: 5xx exhaustion or network failure).
+      // RATE_LIMITED always propagates — exhaustion stops the whole
+      // evaluation (§4.4) — and CONFIG always propagates: a revoked key or
+      // access block is never masked behind stale serves. SCHEMA_DRIFT and
+      // any budget abort from the usage port propagate as well.
+      if (
+        cached !== null &&
+        error instanceof UpstreamError &&
+        error.kind === "UPSTREAM_UNAVAILABLE"
+      ) {
         await this.cache.put({ ...cached, cacheStatus: "STALE_CACHE" });
         return this.servedEntry<z.output<S>>(cached, "STALE_CACHE");
       }

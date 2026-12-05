@@ -29,6 +29,8 @@ const RwaTokenSchema = z.looseObject({
       volume_24h: z.number().nullable(),
       open_interest_24h: z.number().nullable(),
     })
+    // Presentation metadata; live payloads send null for some candidates.
+    .nullable()
     .optional(),
 });
 
@@ -37,12 +39,19 @@ export const RwaDetailSchema = z.looseObject({
   symbol: z.string(),
   name: z.string(),
   asset_type: AssetTypeSchema,
-  image: z.looseObject({
-    thumb: z.string().optional(),
-    small: z.string().optional(),
-    large: z.string().optional(),
-  }),
-  web_slug: z.string(),
+  // Presentation metadata below is tolerated in any shape — live payloads
+  // send null (image URLs, last_updated on data-less candidates) and none of
+  // it is load-bearing (SPEC-BE §4.1); the dossier consumes only
+  // symbol/name/asset_type and tokens[].
+  image: z
+    .looseObject({
+      thumb: z.string().nullable().optional(),
+      small: z.string().nullable().optional(),
+      large: z.string().nullable().optional(),
+    })
+    .nullable()
+    .optional(),
+  web_slug: z.string().nullable().optional(),
   tokens: z.array(RwaTokenSchema),
   // Aggregated onchain tokenized market — never the underlying spot market.
   tokenized_market_data: z
@@ -56,13 +65,14 @@ export const RwaDetailSchema = z.looseObject({
       price_change_percentage_24h: z.number().nullable(),
       market_cap_change_24h: z.number().nullable(),
       market_cap_change_percentage_24h: z.number().nullable(),
-      last_updated: z.string(),
+      last_updated: z.string().nullable(),
     })
+    .nullable()
     .optional(),
-  last_updated: z.string(),
+  last_updated: z.string().nullable().optional(),
 });
 
-const MarketRowSchema = z.looseObject({
+export const MarketRowSchema = z.looseObject({
   id: z.string(),
   symbol: z.string(),
   name: z.string(),
@@ -81,7 +91,10 @@ export const MarketChartSchema = z.looseObject({
   total_volumes: z.array(PricePointSchema),
 });
 
-const TickerSchema = z.looseObject({
+// Exported so gate scripts can parse ticker items individually and exclude
+// individual data-less entries (the runtime pipeline keeps the strict
+// page-level contract).
+export const TickerSchema = z.looseObject({
   base: z.string(),
   target: z.string(),
   market: z.looseObject({

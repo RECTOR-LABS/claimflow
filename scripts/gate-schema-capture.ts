@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   CoinsMarketsSchema,
@@ -9,6 +9,7 @@ import {
   RwasTickersSchema,
   type RwaList,
 } from "../src/lib/cg/schemas";
+import { loadDotEnv } from "./lib/dotenv";
 
 // Gate G2 — live CoinGecko endpoint schema capture (Day-1 gate step).
 // Calls the five load-bearing endpoints once each (≥ 3 s spacing, far under
@@ -37,25 +38,6 @@ function requireEnv(name: string): string {
   const value = process.env[name];
   if (value === undefined || value === "") throw new MissingEnvError(name);
   return value;
-}
-
-// Plain tsx runs outside Next, which is what normally loads .env. Parse it
-// silently (values are never logged) and only fill unset variables.
-function loadDotEnv(path: string): void {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, "utf8").split("\n")) {
-    const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/.exec(line);
-    if (!match) continue;
-    const key = match[1];
-    let value = match[2].trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    if (process.env[key] === undefined && value !== "") process.env[key] = value;
-  }
 }
 
 function sleep(ms: number): Promise<void> {

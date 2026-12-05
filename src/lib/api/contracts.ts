@@ -151,6 +151,22 @@ export const EvaluationResponseSchema = z.object({
 
 // ——— GET /api/claims/{claimId} ———
 
+/** The card's §4 verification row inputs (Task 22): the independent-check
+ * evidence composed from the claim's pinned evidence bundle — the quote
+ * check's difference vs tolerance, the recorded RPC slots, the decimals
+ * agreement, and the venue-data fetch instant. Omitted when no pinned
+ * bundle carries the checks; never invented. */
+export const ClaimVerificationSchema = z.object({
+  quoteDifference: z.number(),
+  quoteTolerance: z.number(),
+  rpcSlots: z.array(z.number().int()).min(1),
+  decimalsAgree: z.boolean(),
+  /** The venue-data fetch instant the freshness age renders against. */
+  venueDataAsOf: IsoDateTime,
+});
+
+export type ClaimVerification = z.infer<typeof ClaimVerificationSchema>;
+
 export const ClaimResponseSchema = z.object({
   claimId: z.string(),
   canonicalId: z.string(),
@@ -178,7 +194,13 @@ export const ClaimResponseSchema = z.object({
   claimSentence: z.string(),
   /** The public pinned-bundle URL (middleware rewrites it onto the API). */
   evidenceUrl: z.string(),
+  /** The §4 verification row inputs, composed from the pinned evidence
+   * bundle; omitted when the bundle carries no recorded checks. */
+  verification: ClaimVerificationSchema.optional(),
 });
+
+/** The claim card's payload (plan Task 22). */
+export type ClaimPayload = z.infer<typeof ClaimResponseSchema>;
 
 // ——— GET /api/publications/{claimId} ———
 

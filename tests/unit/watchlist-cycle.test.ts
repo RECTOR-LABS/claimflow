@@ -108,6 +108,39 @@ describe("watchlist cycle", () => {
     expect(recorder.cycleCount()).toBeLessThanOrEqual(40);
   });
 
+  it("a member's own budget crossing stays a per-member skip", async () => {
+    const fixture = buildCycleFixture({ memberCount: 2 });
+    // A 5-call member ceiling crosses mid-evaluation (6th call) for every
+    // member: each outcome is RATE_LIMITED with skippedWhole — the cycle
+    // keeps dispatching the next member instead of stopping watchlist-wide
+    // (the reserve check governs the cycle, not the member crossing).
+    fixture.deps.usage = new UsageRecorder(fixture.repos.usage, { perMember: 5 });
+    const result = await runOver(fixture, "cycle-own-budget");
+
+    const [first, second] = fixture.members;
+    // The cycle continued: the next member was still dispatched against
+    // its own evaluation, and nothing swept the rows watchlist-wide.
+    expect(fixture.fetchMock.calls.some((call) => call.includes(second!.rwaId))).toBe(true);
+    expect(result.skipped).toEqual([
+      { rwaId: first!.rwaId, reason: "RATE_LIMITED" },
+      { rwaId: second!.rwaId, reason: "RATE_LIMITED" },
+    ]);
+    expect(result.rows.map((row) => row.status)).toEqual(["blocked", "blocked"]);
+    for (const row of result.rows) {
+      expect(row.blockedReason).toBe("RATE_LIMITED");
+      // Each member ran, so its row carries the cycle's timestamp.
+      expect(row.lastCycleAt).toBeDefined();
+    }
+    expect(result.candidates).toHaveLength(0);
+    expect(result.editionDraft?.kind).toBe("no-claim");
+    expect(result.editionDraft?.rejections).toEqual([
+      { rwaId: first!.rwaId, reason: "RATE_LIMITED" },
+      { rwaId: second!.rwaId, reason: "RATE_LIMITED" },
+    ]);
+    // No watchlist-wide stop: no cycle.stopped audit.
+    expect(audits(fixture, "cycle.stopped")).toEqual([]);
+  });
+
   it("cycle freezes the cohort lazily when none exists", async () => {
     const fixture = buildCycleFixture({ memberCount: 1, freeze: [false] });
     const member = fixture.members[0]!;

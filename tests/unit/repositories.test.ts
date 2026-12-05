@@ -1,11 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { withLease as withDbLease } from "@/lib/repositories/drizzle";
 import { withLease } from "@/lib/repositories/memory";
 import {
   createRepos,
   LEASE_MAX_WAIT_MS,
   SingleFlightBusyError,
   type ClaimInsert,
+  type NeonDB,
   type PersistenceSnapshot,
   type WatchlistEntry,
 } from "@/lib/repositories/types";
@@ -326,6 +328,56 @@ describe("lease single-flight", () => {
       pollMs: 5,
     });
     expect(after).toBe("d");
+  });
+});
+
+describe("withLease (drizzle, stub db)", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "setInterval",
+        "clearInterval",
+        "Date",
+      ],
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("renewal survives a transient update failure", async () => {
+    // withLease only ever calls db.execute, in a deterministic order: claim,
+    // then one renewal per TTL/2 tick while fn runs, then the release. A
+    // scripted stub locks in the contract the memory twin cannot reach:
+    // one failed renewal UPDATE must not stop the schedule.
+    const steps: (() => unknown)[] = [
+      () => [{ holder: "h" }], // claim succeeds
+      () => Promise.reject(new Error("cold start")), // renewal tick 1 fails
+      () => ({ count: 1 }), // tick 2 renews
+      () => ({ count: 1 }), // tick 3 renews — schedule still alive
+      () => [], // release
+    ];
+    let step = 0;
+    const stubDb = {
+      async execute() {
+        const outcome = steps[step] ?? (() => []);
+        step += 1;
+        return outcome();
+      },
+    } as unknown as NeonDB; // test seam: withLease only calls db.execute
+
+    const held = Promise.withResolvers<void>();
+    const holder = withDbLease(stubDb, "lease:renew", 200, () => held.promise);
+    // TTL 200 → renewal every 100 virtual ms: tick 1 fails, ticks 2 and 3
+    // must still run.
+    await vi.advanceTimersByTimeAsync(320);
+    expect(step).toBe(4);
+
+    held.resolve();
+    await holder;
+    expect(step).toBe(5); // release ran; fn's outcome was never lost
   });
 });
 

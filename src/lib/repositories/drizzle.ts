@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, isNull, lt, sql } from "drizzle-orm";
+import { withColdStartRetry } from "../db";
 import * as schema from "../db/schema";
 import {
   assertStatusPair,
@@ -409,23 +410,26 @@ export async function withLease<T>(
   }
   const renewTimer = setInterval(
     () => {
-      void db
-        .execute(
+      void withColdStartRetry(() =>
+        db.execute(
           sql`
         UPDATE "singleflight_leases"
         SET "expires_at" = ${new Date(now() + ttlMs).toISOString()}
         WHERE "key" = ${key} AND "holder" = ${holder}
       `,
-        )
+        ),
+      )
         .then((renewed) => {
-          // Row gone or taken over: stop renewing.
+          // Row gone or taken over: the lease is provably lost — stop renewing.
           if (renewed.count === 0) {
             clearInterval(renewTimer);
           }
         })
-        .catch(() => {
-          clearInterval(renewTimer);
-        });
+        // A transient failure must not kill renewal: stopping here would let
+        // the lease expire under a still-running fn and let another worker
+        // into the critical section. The next TTL/2 tick retries; a lease we
+        // genuinely cannot renew expires and self-heals for the next claimant.
+        .catch(() => {});
     },
     Math.max(1, Math.floor(ttlMs / LEASE_RENEW_DIVISOR)),
   );
@@ -433,10 +437,16 @@ export async function withLease<T>(
     return await fn();
   } finally {
     clearInterval(renewTimer);
-    // Release deletes only this holder's row.
-    await db.execute(sql`
-      DELETE FROM "singleflight_leases"
-      WHERE "key" = ${key} AND "holder" = ${holder}
-    `);
+    // Best-effort release: a failed delete self-heals at expiry, and the
+    // holder-scoped WHERE means it can never drop another holder's lease.
+    // fn's outcome must not be lost to a cleanup blip.
+    await db
+      .execute(
+        sql`
+        DELETE FROM "singleflight_leases"
+        WHERE "key" = ${key} AND "holder" = ${holder}
+      `,
+      )
+      .catch(() => {});
   }
 }

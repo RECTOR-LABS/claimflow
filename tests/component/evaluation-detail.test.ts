@@ -94,7 +94,9 @@ afterEach(() => {
 
 describe("DivergenceChart", () => {
   it("chart series resolve to chart tokens — no raw colors", () => {
-    const { container } = render(createElement(DivergenceChart, { points: points() }));
+    const { container } = render(
+      createElement(DivergenceChart, { points: points(), targetIssuerId: "issuer-a" }),
+    );
     const styleEl = container.querySelector("[data-chart] style");
     expect(styleEl).not.toBeNull();
     const css = styleEl!.textContent ?? "";
@@ -102,6 +104,22 @@ describe("DivergenceChart", () => {
     expect(css).toContain("--color-peer: var(--chart-2)");
     // The injected series palette must carry no raw color value.
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}|oklch|rgb\(/);
+  });
+  it("a multi-issuer series with no target issuer renders no chart series", () => {
+    // The evaluation contract does not expose the target issuer id; until
+    // it does, a multi-issuer series must render nothing rather than a
+    // last-writer-wins splice labeled "Target divergence".
+    render(createElement(DivergenceChart, { points: points() }));
+    expect(document.querySelector("[data-chart]")).toBeNull();
+  });
+
+  it("a single-issuer series renders the chart without an explicit target", () => {
+    render(
+      createElement(DivergenceChart, {
+        points: points().filter((p) => p.issuerId === "issuer-a"),
+      }),
+    );
+    expect(document.querySelector("[data-chart]")).not.toBeNull();
   });
 });
 
@@ -147,6 +165,7 @@ describe("EvaluationDetail", () => {
         evaluation: evaluation(),
         sourceCalls: calls,
         currentCohortHash: "abc123",
+        targetIssuerId: "issuer-a",
       }),
     );
     expect(document.querySelector("[data-chart]")).not.toBeNull();

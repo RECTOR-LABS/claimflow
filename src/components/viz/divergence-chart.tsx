@@ -47,6 +47,18 @@ export function buildChartRows(
   points: readonly PathPoint[],
   targetIssuerId?: string,
 ): ChartRow[] {
+  // Fail closed: the chart is labeled "Target divergence", so an
+  // unselected series spanning several issuers would plot a fabricated
+  // splice — when no target is given and the points carry more than one
+  // issuer, render nothing rather than a mislabeled series. (The
+  // EvaluationResponse contract does not yet expose the target issuer
+  // id; the mounting page cannot pass one until it does.)
+  if (
+    targetIssuerId === undefined &&
+    new Set(points.map((p) => p.issuerId)).size > 1
+  ) {
+    return [];
+  }
   const byBucket = new Map<number, PathPoint>();
   for (const point of points) {
     if (targetIssuerId !== undefined && point.issuerId !== targetIssuerId) {

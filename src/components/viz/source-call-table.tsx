@@ -54,7 +54,9 @@ export function SourceCallTable({
       </TableHeader>
       <TableBody>
         {calls.map((call) => (
-          <TableRow key={`${call.provider}${call.endpoint}${call.fetchedAt}`}>
+          <TableRow
+            key={`${call.provider}${call.endpoint}${call.fetchedAt}${call.responseHash}`}
+          >
             <TableCell className="text-foreground">
               <span className="text-foreground-muted">{call.provider}</span>{" "}
               {call.endpoint}

@@ -174,6 +174,16 @@ describe("EvaluationDetail", () => {
     expect(screen.getByText("3.4")).toBeTruthy();
     // peer paths: one row per issuer's latest bucket
     expect(screen.getByTestId("peer-path-table")).toBeTruthy();
+    // brief-mandated regression: peer-path value cells are tabular-nums
+    // and right-aligned (every cell but the leading issuer label)
+    const peerCells = screen
+      .getByTestId("peer-path-table")
+      .querySelectorAll("tbody td:nth-child(n + 2)");
+    expect(peerCells.length).toBeGreaterThan(0);
+    for (const cell of peerCells) {
+      expect(cell.className).toContain("tabular-nums");
+      expect(cell.className).toContain("text-right");
+    }
     expect(screen.getByText("issuer-a")).toBeTruthy();
     expect(screen.getByText("issuer-b")).toBeTruthy();
     expect(screen.getByText("/coins/markets")).toBeTruthy();

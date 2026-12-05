@@ -11,7 +11,9 @@ import {
 import type { EvaluationResponseSchema } from "@/lib/api/contracts";
 import {
   ChartContainer,
+  ChartLegend,
   ChartLegendContent,
+  ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
@@ -107,6 +109,9 @@ export function DivergenceChart({
           axisLine={false}
           tickMargin={8}
           minTickGap={32}
+          tickFormatter={(bucketMs: number) =>
+            new Date(bucketMs).toISOString().slice(11, 16)
+          }
         />
         <YAxis
           tickLine={false}
@@ -114,14 +119,19 @@ export function DivergenceChart({
           tickFormatter={(value: number) => formatPct(value)}
           width={56}
         />
-        <ChartTooltipContent
-          formatter={(value, name) => (
-            <span className="tabular-nums">
-              {name}: {formatPct(Number(value))}
-            </span>
-          )}
+        <ChartTooltip
+          cursor={false}
+          content={
+            <ChartTooltipContent
+              formatter={(value, name) => (
+                <span className="tabular-nums">
+                  {name}: {formatPct(Number(value))}
+                </span>
+              )}
+            />
+          }
         />
-        <ChartLegendContent />
+        <ChartLegend content={<ChartLegendContent />} />
         <Area
           dataKey="peer"
           type="monotone"

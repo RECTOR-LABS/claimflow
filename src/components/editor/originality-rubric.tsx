@@ -126,7 +126,7 @@ export function OriginalityRubric({
               {SCORES.map((score) => (
                 <Label
                   key={score}
-                  className="flex cursor-pointer items-center gap-2 rounded-md border border-border-subtle px-3 py-1.5 text-sm font-normal transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-[:data-checked=true]:border-border-emphasis has-[:data-checked=true]:bg-muted"
+                  className="flex cursor-pointer items-center gap-2 rounded-md border border-border-subtle px-3 py-1.5 text-sm font-normal transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-data-checked:border-border-emphasis has-data-checked:bg-muted"
                 >
                   <RadioGroupItem
                     value={String(score)}

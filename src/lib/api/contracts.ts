@@ -202,6 +202,124 @@ export const ClaimResponseSchema = z.object({
 /** The claim card's payload (plan Task 22). */
 export type ClaimPayload = z.infer<typeof ClaimResponseSchema>;
 
+// ——— GET /api/evidence/{claimId} ———
+
+/** `evidence-schema@1` on the wire (SPEC-BE §12, src/lib/evidence/bundle.ts).
+ * The route serves the stored bundle verbatim; this contract is what the FE
+ * validates before rendering, so the inspector never draws unvalidated data. */
+const EvidenceSignSchema = z.enum(["positive", "negative"]);
+
+const EvidencePersistenceEntrySchema = z.object({
+  snapshotAt: IsoDateTime,
+  divergence: z.number(),
+  /** Math.sign of the divergence at snapshot time (−1, 0, 1 on the wire;
+   * typed `number` to mirror `EvidencePersistenceSnapshot`). */
+  sign: z.number(),
+});
+
+const EvidenceSourceCallSchema = z.object({
+  provider: z.string(),
+  endpoint: z.string(),
+  sanitizedParams: z.record(z.string(), z.unknown()),
+  requestId: z.string(),
+  fetchedAt: IsoDateTime,
+  httpStatus: z.number().int(),
+  responseHash: z.string(),
+  cacheStatus: CacheStatusSchema,
+  rateHeaders: z.record(z.string(), z.string()).nullable(),
+});
+
+const EvidenceQuoteCheckSchema = z.object({
+  outUsdValue: z.number(),
+  priceImpact: z.number(),
+  feeBps: z.number(),
+  routePlanSummary: z.string(),
+  quoteFetchedAt: IsoDateTime,
+  tolerance: z.number(),
+  difference: z.number(),
+});
+
+const EvidenceMintCheckSchema = z.object({
+  mint: z.string(),
+  ownerProgram: z.string().nullable(),
+  decimals: z.number().nullable(),
+  supplyRaw: z.string().nullable(),
+  supplyUi: z.string().nullable(),
+  accountSlot: z.number().nullable(),
+  supplySlot: z.number().nullable(),
+  rpcUrlLabel: z.string(),
+  status: z.enum(["OK", "MINT_VERIFICATION_FAILED", "UNIT_UNVERIFIED"]),
+});
+
+const EvidenceCorporateActionSchema = z.object({
+  issuerId: z.string(),
+  currentMultiplier: z.number().nullable(),
+  pendingMultiplier: z.number().nullable(),
+  activationDateTime: z.string().nullable(),
+  sourceUrl: z.string(),
+  fetchedAt: IsoDateTime,
+  status: z.string(),
+  notes: z.string(),
+});
+
+export const EvidenceBundleResponseSchema = z.object({
+  schemaVersion: z.literal("1"),
+  bundleHash: z.string(),
+  previousBundleHash: z.string().optional(),
+  claim: z.object({
+    claimId: z.string(),
+    formulaVersion: z.string(),
+    cohortHash: z.string(),
+    baseHour: z.number(),
+    asOf: IsoDateTime,
+    completedAt: IsoDateTime,
+    sign: EvidenceSignSchema,
+  }),
+  cohort: z.object({
+    canonicalId: z.string(),
+    targetIssuerId: z.string(),
+    issuerTokenIds: z.array(
+      z.object({
+        coinId: z.string(),
+        issuerId: z.string(),
+        solanaAddress: z.string().optional(),
+      }),
+    ),
+    exclusions: z.array(z.object({ issuerId: z.string(), reason: z.string() })),
+  }),
+  buckets: z.object({
+    bucketMs: z.array(z.number()),
+    prices: z.record(z.string(), z.array(z.number())),
+  }),
+  computed: z.object({
+    currentDivergence: z.number(),
+    medianDivergence: z.number(),
+    mad: z.number(),
+    robustScore: z.number(),
+    excessDivergence: z.number(),
+    persistence: z.array(EvidencePersistenceEntrySchema),
+  }),
+  sourceCalls: z.array(EvidenceSourceCallSchema),
+  quoteCheck: EvidenceQuoteCheckSchema,
+  mintCheck: EvidenceMintCheckSchema,
+  corporateAction: z.array(EvidenceCorporateActionSchema),
+  revision: z
+    .object({
+      revisionPossibleBucketMs: z.array(z.number()),
+      priorVersions: z.array(
+        z.object({
+          version: z.number(),
+          bundleHash: z.string(),
+          publishedAt: IsoDateTime,
+        }),
+      ),
+    })
+    .optional(),
+});
+
+/** The evidence inspector's payload (plan Task 31). */
+export type EvidenceBundlePayload = z.infer<typeof EvidenceBundleResponseSchema>;
+
 // ——— GET /api/publications/{claimId} ———
 
 export const PublicationsResponseSchema = z.object({

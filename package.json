@@ -13,7 +13,9 @@
     ]
   },
   "scripts": {
+    "predev": "pnpm tsx scripts/build-embed-assets.ts",
     "dev": "next dev --turbopack",
+    "prebuild": "pnpm tsx scripts/build-embed-assets.ts",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",

@@ -81,7 +81,36 @@ export const MarketRowSchema = z.looseObject({
   last_updated: z.string(),
 });
 
-export const CoinsMarketsSchema = z.array(MarketRowSchema);
+// CoinGecko answers an ids-filtered markets call with a row whose every
+// market metric is null for coins that have no market data (delisted or
+// not-yet-priced tokens) instead of omitting them. A fully null row carries
+// no load-bearing value — it is the endpoint's per-coin "no data" shape, not
+// a contract change — so it is dropped and the caller sees the coin as
+// row-less, exactly like a coin the endpoint omitted (the dossier already
+// ranks row-less tokens below any token with fresh volume). A PARTIALLY null
+// row stays and fails validation (SCHEMA_DRIFT), and a payload whose rows
+// are ALL fully null fails too: an ids-filtered call made because the caller
+// expects data must never silently read as empty.
+function isDataLessMarketRow(row: unknown): boolean {
+  if (typeof row !== "object" || row === null) return false;
+  const record = row as Record<string, unknown>;
+  return (
+    record.current_price === null &&
+    record.total_volume === null &&
+    record.last_updated === null
+  );
+}
+
+function dropDataLessMarketRows(raw: unknown): unknown {
+  if (!Array.isArray(raw) || raw.length === 0) return raw;
+  const kept = raw.filter((row) => !isDataLessMarketRow(row));
+  return kept.length > 0 ? kept : raw;
+}
+
+export const CoinsMarketsSchema = z.preprocess(
+  dropDataLessMarketRows,
+  z.array(MarketRowSchema),
+);
 
 const PricePointSchema = z.tuple([z.number(), z.number()]);
 
@@ -105,9 +134,10 @@ export const TickerSchema = z.looseObject({
   }),
   last: z.number(),
   volume: z.number(),
-  // 2% orderbook depth; present only when depth=true.
-  cost_to_move_up_usd: z.number().optional(),
-  cost_to_move_down_usd: z.number().optional(),
+  // 2% orderbook depth; null for venues that report no depth even with
+  // depth=true. Never read downstream — recorded only.
+  cost_to_move_up_usd: z.number().nullish(),
+  cost_to_move_down_usd: z.number().nullish(),
   converted_last: z.looseObject({ usd: z.number() }),
   converted_volume: z.looseObject({ usd: z.number() }),
   // Null when the venue reports no orderbook spread.

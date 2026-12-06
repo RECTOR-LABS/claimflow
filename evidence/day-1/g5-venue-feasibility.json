@@ -1,0 +1,2225 @@
+{
+  "gate": "G5",
+  "checkedAt": "2026-12-06T07:33:44.668Z",
+  "cohortDefinition": "ratified G3 frozen cohorts (hash-verified): every issuer of each member classified on a fresh ticker page; unsupported issuers are excluded-and-recorded (target-eligible evaluation subset = floor-passing ∧ terms-approved per the 2026-12-06 cohort ruling)",
+  "dossierHashVerified": true,
+  "venueFloors": {
+    "minVolumeUsd": 10000,
+    "maxSpreadPct": 2,
+    "maxTradeAgeMin": 15,
+    "maxFetchAgeMin": 5
+  },
+  "recencyAnchor": "completedAt = newest venue last_fetch_at in the member's ticker page (SPEC-BE §7.2); floors measured against it",
+  "passCriteria": "every issuer of every ratified member classified supported/unsupported with the exact failing datum; corporate action probed (verified xStocks multiplier endpoint) or recorded manual-review — never guessed",
+  "upstreamCalls": 3,
+  "xstocksPublicCalls": 4,
+  "members": [
+    {
+      "rwaId": "gold",
+      "targetIssuerId": "paxos-ecosystem",
+      "targetMint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+      "completedAt": "2026-12-06T07:31:00.000Z",
+      "tickerPage": 1,
+      "tickerCount": 100,
+      "issuersClassified": 15,
+      "supportedIssuers": 3,
+      "unsupportedIssuers": 12,
+      "issuers": [
+        {
+          "issuerId": "comtech-ecosystem",
+          "name": "ComTech",
+          "coinId": "comtech-gold",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 1,
+          "qualifiedVenueCount": 1,
+          "qualifiedVolumeUsd": 767400,
+          "unsupportedDatums": [],
+          "venues": [
+            {
+              "venue": "Bitrue",
+              "identifier": "bitrue",
+              "pair": "CGO/USDT",
+              "qualified": true,
+              "datum": null
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "goldfish-ecosystem",
+          "name": "Goldfish",
+          "coinId": "goldfish-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin goldfish-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "japaul-ltd-ecosystem",
+          "name": "Japaul",
+          "coinId": "jp-gold-coin",
+          "solanaAddress": "JPGCPKWfGCEMRraSKhsCcn1qvs7qVaLjmq6ihveXn62",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin jp-gold-coin"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "kinesis-ecosystem",
+          "name": "Kinesis Money",
+          "coinId": "kinesis-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin kinesis-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "matrixdock-ecosystem",
+          "name": "Matrixdock",
+          "coinId": "matrixdock-gold",
+          "solanaAddress": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+          "classification": "unsupported",
+          "venueCount": 1,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "KuCoin (kucoin): last_traded_at 41 min ago (> 15 min limit)"
+          ],
+          "venues": [
+            {
+              "venue": "KuCoin",
+              "identifier": "kucoin",
+              "pair": "XAUM/USDT",
+              "qualified": false,
+              "datum": "KuCoin (kucoin): last_traded_at 41 min ago (> 15 min limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "midas-labs-ecosystem",
+          "name": "Midas Labs",
+          "coinId": "goldzip-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin goldzip-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "mks-pamp-ecosystem",
+          "name": "MKS PAMP",
+          "coinId": "gold-token-sa-dgld-tokenized-gold",
+          "solanaAddress": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin gold-token-sa-dgld-tokenized-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "paxos-ecosystem",
+          "name": "Paxos Global",
+          "coinId": "pax-gold",
+          "solanaAddress": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+          "classification": "supported",
+          "venueCount": 47,
+          "qualifiedVenueCount": 42,
+          "qualifiedVolumeUsd": 144662594,
+          "unsupportedDatums": [
+            "Bitazza (bitazza): is_anomaly=true (excluded from venue evidence)",
+            "Kraken (kraken): last_traded_at 15 min ago (> 15 min limit)",
+            "Uniswap V3 (Ethereum) (uniswap_v3): last_traded_at 127 min ago (> 15 min limit)",
+            "BtcTurk | Kripto (btcturk): is_anomaly=true (excluded from venue evidence)",
+            "Binance (binance): is_anomaly=true (excluded from venue evidence)"
+          ],
+          "venues": [
+            {
+              "venue": "Hotcoin",
+              "identifier": "hotcoin_global",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitazza",
+              "identifier": "bitazza",
+              "pair": "PAXG/THB",
+              "qualified": false,
+              "datum": "Bitazza (bitazza): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "BTCC",
+              "identifier": "btcc",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "XT.COM",
+              "identifier": "xt",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Toobit",
+              "identifier": "toobit",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "PAXG/XAUT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "PAXG/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Ourbit",
+              "identifier": "ourbit",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Azbit",
+              "identifier": "azbit",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V2 (Ethereum)",
+              "identifier": "uniswap_v2",
+              "pair": "PAXG/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Kraken",
+              "identifier": "kraken",
+              "pair": "PAXG/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "PAXG/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Gate",
+              "identifier": "gate",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "PAXG/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "KuCoin",
+              "identifier": "kucoin",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "GroveX",
+              "identifier": "grovex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Hibt",
+              "identifier": "hibt",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "OKX",
+              "identifier": "okex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "PAXG/WBT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Coinstore",
+              "identifier": "coinstore",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Coinbase Exchange",
+              "identifier": "gdax",
+              "pair": "PAXG/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Deribit Spot",
+              "identifier": "deribit_spot",
+              "pair": "PAXG/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "CoinW",
+              "identifier": "coinw",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "PAXG/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Niza.io",
+              "identifier": "niza-global",
+              "pair": "PAXG/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Phemex",
+              "identifier": "phemex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitrue",
+              "identifier": "bitrue",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Kraken",
+              "identifier": "kraken",
+              "pair": "PAXG/BTC",
+              "qualified": false,
+              "datum": "Kraken (kraken): last_traded_at 15 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Metric (Ethereum)",
+              "identifier": "metric-ethereum",
+              "pair": "PAXG/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Kraken",
+              "identifier": "kraken",
+              "pair": "PAXG/EUR",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "KCEX",
+              "identifier": "kcex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Crypto.com Exchange",
+              "identifier": "crypto_com",
+              "pair": "PAXG/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitget",
+              "identifier": "bitget",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "PAXG/USDC",
+              "qualified": false,
+              "datum": "Uniswap V3 (Ethereum) (uniswap_v3): last_traded_at 127 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Pionex",
+              "identifier": "pionex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Niza.io",
+              "identifier": "niza-global",
+              "pair": "PAXG/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BtcTurk | Kripto",
+              "identifier": "btcturk",
+              "pair": "PAXG/TRY",
+              "qualified": false,
+              "datum": "BtcTurk | Kripto (btcturk): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Bitbaby",
+              "identifier": "bitbaby-exchange",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "PAXG/TRY",
+              "qualified": false,
+              "datum": "Binance (binance): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Biconomy.com",
+              "identifier": "biconomy",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Niza.io",
+              "identifier": "niza-global",
+              "pair": "PAXG/EUR",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitunix",
+              "identifier": "bitunix",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "DigiFinex",
+              "identifier": "digifinex",
+              "pair": "PAXG/USDT",
+              "qualified": true,
+              "datum": null
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": "gold"
+          }
+        },
+        {
+          "issuerId": "pleasing-ecosystem",
+          "name": "Pleasing Market",
+          "coinId": "pleasing-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin pleasing-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "strato-ecosystem",
+          "name": "STRATO, Inc.",
+          "coinId": "strato-goldst-tokenized-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin strato-goldst-tokenized-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "streamex-ecosystem",
+          "name": "Streamex",
+          "coinId": "streamex-gldy",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin streamex-gldy"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "tether-ecosystem",
+          "name": "Tether",
+          "coinId": "tether-gold",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 50,
+          "qualifiedVenueCount": 45,
+          "qualifiedVolumeUsd": 153400113,
+          "unsupportedDatums": [
+            "Tapbit (tapbit): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)",
+            "BtcTurk | Kripto (btcturk): is_anomaly=true (excluded from venue evidence)",
+            "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): last_traded_at 114 min ago (> 15 min limit)",
+            "Uniswap V3 (Ethereum) (uniswap_v3): last_traded_at 69 min ago (> 15 min limit)",
+            "Bitkub (bitkub): is_anomaly=true (excluded from venue evidence)"
+          ],
+          "venues": [
+            {
+              "venue": "Hotcoin",
+              "identifier": "hotcoin_global",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "HTX",
+              "identifier": "huobi",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "XAUT/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bybit",
+              "identifier": "bybit_spot",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Gate",
+              "identifier": "gate",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "XT.COM",
+              "identifier": "xt",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "OKX",
+              "identifier": "okex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "OrangeX",
+              "identifier": "orangex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitget",
+              "identifier": "bitget",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Hotcoin",
+              "identifier": "hotcoin_global",
+              "pair": "XAUT/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Biconomy.com",
+              "identifier": "biconomy",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Ourbit",
+              "identifier": "ourbit",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Tapbit",
+              "identifier": "tapbit",
+              "pair": "XAUT/USDT",
+              "qualified": false,
+              "datum": "Tapbit (tapbit): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)"
+            },
+            {
+              "venue": "Hibt",
+              "identifier": "hibt",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "XAUT/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BitDelta",
+              "identifier": "bitdelta",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "XAUT/WBT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Phemex",
+              "identifier": "phemex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Toobit",
+              "identifier": "toobit",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Deepcoin",
+              "identifier": "deepcoin",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Zoomex",
+              "identifier": "zoomex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "XAUT/USD1",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aero Slipstream (Ethereum)",
+              "identifier": "aero-slipstream-ethereum",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "KuCoin",
+              "identifier": "kucoin",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Hibt",
+              "identifier": "hibt",
+              "pair": "XAUT/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BloFin",
+              "identifier": "blofin_spot",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "bitcastle",
+              "identifier": "bitcastle",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitfinex",
+              "identifier": "bitfinex",
+              "pair": "XAUT/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Kraken",
+              "identifier": "kraken",
+              "pair": "XAUT/USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "WhiteBIT",
+              "identifier": "whitebit",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitfinex",
+              "identifier": "bitfinex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "CoinW",
+              "identifier": "coinw",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "DigiFinex",
+              "identifier": "digifinex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BtcTurk | Kripto",
+              "identifier": "btcturk",
+              "pair": "XAUT/TRY",
+              "qualified": false,
+              "datum": "BtcTurk | Kripto (btcturk): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Uniswap V4 (Ethereum)",
+              "identifier": "uniswap-v4-ethereum",
+              "pair": "XAUT/USDT",
+              "qualified": false,
+              "datum": "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): last_traded_at 114 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "XAUT/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Metric (Ethereum)",
+              "identifier": "metric-ethereum",
+              "pair": "XAUT/PAXG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitunix",
+              "identifier": "bitunix",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BitKan",
+              "identifier": "bitkan",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aivora Exchange",
+              "identifier": "aivora-exchange",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitrue",
+              "identifier": "bitrue",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bitrue",
+              "identifier": "bitrue",
+              "pair": "XAUT/XRP",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Ethereum)",
+              "identifier": "uniswap_v3",
+              "pair": "XAUT/USDT",
+              "qualified": false,
+              "datum": "Uniswap V3 (Ethereum) (uniswap_v3): last_traded_at 69 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Bitkub",
+              "identifier": "bitkub",
+              "pair": "XAUT/THB",
+              "qualified": false,
+              "datum": "Bitkub (bitkub): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Bitfinex",
+              "identifier": "bitfinex",
+              "pair": "XAUT/BTC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "KCEX",
+              "identifier": "kcex",
+              "pair": "XAUT/USDT",
+              "qualified": true,
+              "datum": null
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "token-teknoloji-a-s-ecosystem",
+          "name": "Token Teknoloji",
+          "coinId": "gram-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin gram-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "unitas-ecosystem",
+          "name": "Unitas",
+          "coinId": "unitas-gold",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin unitas-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "vnx-commodities-ag-ecosystem",
+          "name": "VNX",
+          "coinId": "vnx-gold",
+          "solanaAddress": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin vnx-gold"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        }
+      ],
+      "multiplierProbe": {
+        "check": "manual-review",
+        "issuerId": "paxos-ecosystem",
+        "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+        "attemptedSymbol": "XAUx",
+        "note": "derived xStocks symbol XAUx did not resolve to the frozen target mint on Solana (HTTP 404); corporate-action/unit status established editorially (SPEC-BE §6, §7.1 step 4) — never inferred",
+        "sourceUrl": "https://docs.xstocks.fi/apis/openapi/assets/get_public_assets_multiplier_by_symbol"
+      }
+    },
+    {
+      "rwaId": "nvidia",
+      "targetIssuerId": "xstocks-ecosystem",
+      "targetMint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "completedAt": "2026-12-06T07:31:00.000Z",
+      "tickerPage": 1,
+      "tickerCount": 100,
+      "issuersClassified": 13,
+      "supportedIssuers": 7,
+      "unsupportedIssuers": 6,
+      "issuers": [
+        {
+          "issuerId": "anchored-ecosystem",
+          "name": "Anchored Capital Ltd (BVI)",
+          "coinId": "nvidia-astock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin nvidia-astock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "backpack-securities-ecosystem",
+          "name": "Backpack Securities",
+          "coinId": "nvidia-backpack-securities",
+          "solanaAddress": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+          "classification": "supported",
+          "venueCount": 11,
+          "qualifiedVenueCount": 4,
+          "qualifiedVolumeUsd": 1005884,
+          "unsupportedDatums": [
+            "Raydium (CLMM) (raydium-clmm): last_traded_at 40 min ago (> 15 min limit)",
+            "Orca (orca): last_traded_at 68 min ago (> 15 min limit)",
+            "Meteora (meteora): last_traded_at 34 min ago (> 15 min limit)",
+            "Meteora (meteora): is_stale=true (excluded from venue evidence)",
+            "Orca (orca): converted_volume.usd 8438.16 (< 10000 limit)",
+            "Orca (orca): converted_volume.usd 7315.34 (< 10000 limit)",
+            "Raydium (CLMM) (raydium-clmm): converted_volume.usd 4579.67 (< 10000 limit)"
+          ],
+          "venues": [
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDA/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDA/USDC",
+              "qualified": false,
+              "datum": "Raydium (CLMM) (raydium-clmm): last_traded_at 40 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDA/NVDAX",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDA/NVDAX",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDA/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDA/USDC",
+              "qualified": false,
+              "datum": "Orca (orca): last_traded_at 68 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDA/USDC",
+              "qualified": false,
+              "datum": "Meteora (meteora): last_traded_at 34 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDA/WSOL",
+              "qualified": false,
+              "datum": "Meteora (meteora): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDA/NVDAX",
+              "qualified": false,
+              "datum": "Orca (orca): converted_volume.usd 8438.16 (< 10000 limit)"
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDA/NVDAX",
+              "qualified": false,
+              "datum": "Orca (orca): converted_volume.usd 7315.34 (< 10000 limit)"
+            },
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDA/WSOL",
+              "qualified": false,
+              "datum": "Raydium (CLMM) (raydium-clmm): converted_volume.usd 4579.67 (< 10000 limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "bstocks-ecosystem",
+          "name": "BTech Holdings Limited",
+          "coinId": "nvidia-bstocks",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 17,
+          "qualifiedVenueCount": 11,
+          "qualifiedVolumeUsd": 23732261.99,
+          "unsupportedDatums": [
+            "Uniswap V4 (BSC) (uniswap-v4-bsc): is_stale=true (excluded from venue evidence)",
+            "Metric (BSC) (metric-bsc): is_stale=true (excluded from venue evidence)",
+            "PancakeSwap (v2) (pancakeswap_new): is_anomaly=true (excluded from venue evidence)",
+            "Metric (BSC) (metric-bsc): is_stale=true (excluded from venue evidence)",
+            "PancakeSwap V3 (BSC) (pancakeswap-v3-bsc): is_anomaly=true (excluded from venue evidence)",
+            "Uniswap V4 (BSC) (uniswap-v4-bsc): is_stale=true (excluded from venue evidence)"
+          ],
+          "venues": [
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "NVDAB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (BSC)",
+              "identifier": "uniswap-v4-bsc",
+              "pair": "NVDAB/NVDAON",
+              "qualified": false,
+              "datum": "Uniswap V4 (BSC) (uniswap-v4-bsc): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "NVDAB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Metric (BSC)",
+              "identifier": "metric-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Metric (BSC)",
+              "identifier": "metric-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": false,
+              "datum": "Metric (BSC) (metric-bsc): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Poloniex",
+              "identifier": "poloniex",
+              "pair": "NVDAB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/WBNB",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (BSC)",
+              "identifier": "uniswap-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap (v2)",
+              "identifier": "pancakeswap_new",
+              "pair": "NVDAB/JACKET",
+              "qualified": false,
+              "datum": "PancakeSwap (v2) (pancakeswap_new): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/MOOLAH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (BSC)",
+              "identifier": "uniswap-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Metric (BSC)",
+              "identifier": "metric-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": false,
+              "datum": "Metric (BSC) (metric-bsc): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": false,
+              "datum": "PancakeSwap V3 (BSC) (pancakeswap-v3-bsc): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Uniswap V4 (BSC)",
+              "identifier": "uniswap-v4-bsc",
+              "pair": "NVDAB/BSC-USD",
+              "qualified": false,
+              "datum": "Uniswap V4 (BSC) (uniswap-v4-bsc): is_stale=true (excluded from venue evidence)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "coinbase-ecosystem",
+          "name": "Coinbase",
+          "coinId": "nvidia-coinbase-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 7,
+          "qualifiedVenueCount": 5,
+          "qualifiedVolumeUsd": 32306888,
+          "unsupportedDatums": [
+            "Uniswap V3 (Base) (uniswap-v3-base): last_traded_at 16 min ago (> 15 min limit)",
+            "Uniswap V4 (Base) (uniswap-v4-base): converted_volume.usd 9225.74 (< 10000 limit)"
+          ],
+          "venues": [
+            {
+              "venue": "Aero Slipstream (Base)",
+              "identifier": "aero-slipstream-base",
+              "pair": "NVDAC/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aero Slipstream (Base)",
+              "identifier": "aero-slipstream-base",
+              "pair": "NVDAC/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Base)",
+              "identifier": "uniswap-v3-base",
+              "pair": "NVDAC/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aerodrome Slipstream 3",
+              "identifier": "aerodrome-slipstream-3",
+              "pair": "NVDAC/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Base)",
+              "identifier": "uniswap-v3-base",
+              "pair": "NVDAC/USDC",
+              "qualified": false,
+              "datum": "Uniswap V3 (Base) (uniswap-v3-base): last_traded_at 16 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Uniswap V4 (Base)",
+              "identifier": "uniswap-v4-base",
+              "pair": "NVDAC/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Base)",
+              "identifier": "uniswap-v4-base",
+              "pair": "NVDAC/ETH",
+              "qualified": false,
+              "datum": "Uniswap V4 (Base) (uniswap-v4-base): converted_volume.usd 9225.74 (< 10000 limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "dinari-ecosystem",
+          "name": "Dinari",
+          "coinId": "nvidia-dinari-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin nvidia-dinari-tokenized-stock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "eqx-ecosystem",
+          "name": "EQX SPC Ltd.",
+          "coinId": "nvidia-eqx-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 2,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "Hyperliquid (hyperliquid-spot): converted_volume.usd 4309.21 (< 10000 limit)",
+            "Nest (nest): converted_volume.usd 3784.78 (< 10000 limit)"
+          ],
+          "venues": [
+            {
+              "venue": "Hyperliquid",
+              "identifier": "hyperliquid-spot",
+              "pair": "EQNVDA/USDC",
+              "qualified": false,
+              "datum": "Hyperliquid (hyperliquid-spot): converted_volume.usd 4309.21 (< 10000 limit)"
+            },
+            {
+              "venue": "Nest",
+              "identifier": "nest",
+              "pair": "EQNVDA/USDC",
+              "qualified": false,
+              "datum": "Nest (nest): converted_volume.usd 3784.78 (< 10000 limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "ondo-tokenized-assets",
+          "name": "Ondo Finance",
+          "coinId": "nvidia-ondo-tokenized-stock",
+          "solanaAddress": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+          "classification": "supported",
+          "venueCount": 15,
+          "qualifiedVenueCount": 8,
+          "qualifiedVolumeUsd": 1424958,
+          "unsupportedDatums": [
+            "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)",
+            "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)",
+            "CommunityV3 (communityv3): is_stale=true (excluded from venue evidence)",
+            "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): last_traded_at 86 min ago (> 15 min limit)",
+            "CommunityV3 (communityv3): is_stale=true (excluded from venue evidence)",
+            "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): converted_volume.usd 3499.47 (< 10000 limit)",
+            "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)"
+          ],
+          "venues": [
+            {
+              "venue": "Ondo Stocks",
+              "identifier": "ondo_global_markets",
+              "pair": "NVDAON/USDON",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "CommunityV3",
+              "identifier": "communityv3",
+              "pair": "NVDAON/CRCLON",
+              "qualified": false,
+              "datum": "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "CommunityV3",
+              "identifier": "communityv3",
+              "pair": "NVDAON/CRCLON",
+              "qualified": false,
+              "datum": "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "CommunityV3",
+              "identifier": "communityv3",
+              "pair": "NVDAON/TSLAON",
+              "qualified": false,
+              "datum": "CommunityV3 (communityv3): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Toobit",
+              "identifier": "toobit",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BingX",
+              "identifier": "bingx",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "CoinW",
+              "identifier": "coinw",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Ethereum)",
+              "identifier": "uniswap-v4-ethereum",
+              "pair": "NVDAON/USDC",
+              "qualified": false,
+              "datum": "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): last_traded_at 86 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "CommunityV3",
+              "identifier": "communityv3",
+              "pair": "NVDAON/TSLAON",
+              "qualified": false,
+              "datum": "CommunityV3 (communityv3): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "KCEX",
+              "identifier": "kcex",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Gate",
+              "identifier": "gate",
+              "pair": "NVDAON/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Ethereum)",
+              "identifier": "uniswap-v4-ethereum",
+              "pair": "NVDAON/ETH",
+              "qualified": false,
+              "datum": "Uniswap V4 (Ethereum) (uniswap-v4-ethereum): converted_volume.usd 3499.47 (< 10000 limit)"
+            },
+            {
+              "venue": "CommunityV3",
+              "identifier": "communityv3",
+              "pair": "NVDAON/HIMSON",
+              "qualified": false,
+              "datum": "CommunityV3 (communityv3): is_anomaly=true (excluded from venue evidence)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "reality-ecosystem",
+          "name": "Reality",
+          "coinId": "nvidia-rstock-2",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 1,
+          "qualifiedVenueCount": 1,
+          "qualifiedVolumeUsd": 10455870,
+          "unsupportedDatums": [],
+          "venues": [
+            {
+              "venue": "Bitget",
+              "identifier": "bitget",
+              "pair": "RNVDA/USDT",
+              "qualified": true,
+              "datum": null
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "robinhood-chain-stocks-ecosystem",
+          "name": "Robinhood Assets (Jersey) Limited",
+          "coinId": "nvidia-robinhood-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 21,
+          "qualifiedVenueCount": 14,
+          "qualifiedVolumeUsd": 17405248.59,
+          "unsupportedDatums": [
+            "Arcus (arcus-spot): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)",
+            "Rialto (rialto): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)",
+            "Uniswap V4 (Robinhood) (uniswap-v4-robinhood): is_stale=true (excluded from venue evidence)",
+            "Uniswap V4 (Robinhood) (uniswap-v4-robinhood): last_traded_at 68 min ago (> 15 min limit)",
+            "Ekubo V3 (Robinhood) (ekubo-v3-robinhood): is_stale=true (excluded from venue evidence)",
+            "Uniswap V3 (Robinhood) (uniswap-v3-robinhood): converted_volume.usd 6950.05 (< 10000 limit)",
+            "Rialto (rialto): converted_volume.usd 3716.3 (< 10000 limit)"
+          ],
+          "venues": [
+            {
+              "venue": "Uniswap V3 (Robinhood)",
+              "identifier": "uniswap-v3-robinhood",
+              "pair": "NVDA/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aero Slipstream (Robinhood)",
+              "identifier": "aero-slipstream-robinhood",
+              "pair": "NVDA/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Robinhood)",
+              "identifier": "uniswap-v3-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Aero Slipstream (Robinhood)",
+              "identifier": "aero-slipstream-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V3 (Robinhood)",
+              "identifier": "uniswap-v3-robinhood",
+              "pair": "NVDA/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Metric (Robinhood)",
+              "identifier": "metric-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Robinhood)",
+              "identifier": "uniswap-v4-robinhood",
+              "pair": "NVDA/ETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Arcus",
+              "identifier": "arcus-spot",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Arcus (arcus-spot): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)"
+            },
+            {
+              "venue": "Robinhood Chain Lighter (Spot)",
+              "identifier": "robinhood-chain-lighter-spot",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Up V3",
+              "identifier": "up-v3",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Alandale (CL)",
+              "identifier": "alandale-cl",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Rialto",
+              "identifier": "rialto",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Rialto (rialto): bid_ask_spread_percentage missing (fails closed against ≤ 2 limit)"
+            },
+            {
+              "venue": "Ramses V3 (Robinhood)",
+              "identifier": "ramses-v3-robinhood",
+              "pair": "NVDA/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Robinhood)",
+              "identifier": "uniswap-v4-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Ramses V3 (Robinhood)",
+              "identifier": "ramses-v3-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Robinhood)",
+              "identifier": "uniswap-v4-robinhood",
+              "pair": "NVDA/WETH",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Uniswap V4 (Robinhood)",
+              "identifier": "uniswap-v4-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Uniswap V4 (Robinhood) (uniswap-v4-robinhood): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Uniswap V4 (Robinhood)",
+              "identifier": "uniswap-v4-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Uniswap V4 (Robinhood) (uniswap-v4-robinhood): last_traded_at 68 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "Ekubo V3 (Robinhood)",
+              "identifier": "ekubo-v3-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Ekubo V3 (Robinhood) (ekubo-v3-robinhood): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Uniswap V3 (Robinhood)",
+              "identifier": "uniswap-v3-robinhood",
+              "pair": "NVDA/USDG",
+              "qualified": false,
+              "datum": "Uniswap V3 (Robinhood) (uniswap-v3-robinhood): converted_volume.usd 6950.05 (< 10000 limit)"
+            },
+            {
+              "venue": "Rialto",
+              "identifier": "rialto",
+              "pair": "NVDA/WETH",
+              "qualified": false,
+              "datum": "Rialto (rialto): converted_volume.usd 3716.3 (< 10000 limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "securitize-ecosystem",
+          "name": "Securitize",
+          "coinId": "nvdia-securitize-tokenized-stock",
+          "solanaAddress": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin nvdia-securitize-tokenized-stock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "st0x-ecosystem",
+          "name": "ST0x",
+          "coinId": "nvidia-st0x-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin nvidia-st0x-tokenized-stock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "stove-ecosystem",
+          "name": "Stove Finance",
+          "coinId": "nvidia-stove-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin nvidia-stove-tokenized-stock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "xstocks-ecosystem",
+          "name": "xStocks",
+          "coinId": "nvidia-xstock",
+          "solanaAddress": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+          "classification": "supported",
+          "venueCount": 23,
+          "qualifiedVenueCount": 19,
+          "qualifiedVolumeUsd": 6833756.03,
+          "unsupportedDatums": [
+            "Kraken (kraken): last_traded_at 30 min ago (> 15 min limit)",
+            "Manifest (manifest): is_stale=true (excluded from venue evidence)",
+            "Raydium (CLMM) (raydium-clmm): converted_volume.usd 8780.33 (< 10000 limit)",
+            "Orca (orca): converted_volume.usd 5286.83 (< 10000 limit)"
+          ],
+          "venues": [
+            {
+              "venue": "BigONE",
+              "identifier": "bigone",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDAX/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDAX/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDAX/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDAX/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bybit",
+              "identifier": "bybit_spot",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDAX/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDAX/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDAX/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Hyperliquid",
+              "identifier": "hyperliquid-spot",
+              "pair": "NVDAX/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Kraken",
+              "identifier": "kraken",
+              "pair": "NVDAX/USD",
+              "qualified": false,
+              "datum": "Kraken (kraken): last_traded_at 30 min ago (> 15 min limit)"
+            },
+            {
+              "venue": "BloFin",
+              "identifier": "blofin_spot",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Byreal",
+              "identifier": "byreal",
+              "pair": "NVDAX/USDC",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BingX",
+              "identifier": "bingx",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Meteora",
+              "identifier": "meteora",
+              "pair": "NVDAX/WSOL",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Gate",
+              "identifier": "gate",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Bittime",
+              "identifier": "bittime",
+              "pair": "NVDAX/IDR",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Manifest",
+              "identifier": "manifest",
+              "pair": "NVDAX/USDC",
+              "qualified": false,
+              "datum": "Manifest (manifest): is_stale=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "XT.COM",
+              "identifier": "xt",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "NVDAX/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Raydium (CLMM)",
+              "identifier": "raydium-clmm",
+              "pair": "NVDAX/USDC",
+              "qualified": false,
+              "datum": "Raydium (CLMM) (raydium-clmm): converted_volume.usd 8780.33 (< 10000 limit)"
+            },
+            {
+              "venue": "Orca",
+              "identifier": "orca",
+              "pair": "NVDAX/WSOL",
+              "qualified": false,
+              "datum": "Orca (orca): converted_volume.usd 5286.83 (< 10000 limit)"
+            }
+          ],
+          "corporateAction": {
+            "check": "automated-multiplier",
+            "targetOfRwaId": "nvidia"
+          }
+        }
+      ],
+      "multiplierProbe": {
+        "check": "automated",
+        "issuerId": "xstocks-ecosystem",
+        "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+        "symbol": "NVDAx",
+        "symbolResolution": "xStocks symbol derived from member symbol (\"nvda\" → NVDAx) and verified: /public/assets/NVDAx Solana deployment address equals the frozen target mint",
+        "sourceUrl": "https://docs.xstocks.fi/apis/openapi/assets/get_public_assets_multiplier_by_symbol",
+        "endpoint": "https://api.xstocks.fi/api/v2/public/assets/NVDAx/multiplier?network=Solana",
+        "httpStatus": 200,
+        "observed": {
+          "currentMultiplier": 1.0028200945446666,
+          "newMultiplier": 0,
+          "activationDateTime": 0,
+          "reason": null
+        },
+        "observedShape": {
+          "currentMultiplier": "number — multiplier in force",
+          "newMultiplier": "number — pending multiplier; 0 when none pending",
+          "activationDateTime": "number — pending activation epoch seconds; 0 when none pending",
+          "reason": "null, or one of FeeAccrual|Dividend|Split|ReverseSplit|Administrative for a pending multiplier"
+        },
+        "activationPauseMinutes": 15,
+        "guideUrl": "https://docs.xstocks.fi/developers/multipliers"
+      }
+    },
+    {
+      "rwaId": "direxion-daily-semi-bull-3x-etf",
+      "targetIssuerId": "ondo-tokenized-assets",
+      "targetMint": "isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo",
+      "completedAt": "2026-12-06T07:31:00.000Z",
+      "tickerPage": 1,
+      "tickerCount": 11,
+      "issuersClassified": 7,
+      "supportedIssuers": 2,
+      "unsupportedIssuers": 5,
+      "issuers": [
+        {
+          "issuerId": "anchored-ecosystem",
+          "name": "Anchored Capital Ltd (BVI)",
+          "coinId": "direxion-daily-semiconductor-bull-3x-astock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin direxion-daily-semiconductor-bull-3x-astock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "backpack-securities-ecosystem",
+          "name": "Backpack Securities",
+          "coinId": "direxion-daily-semiconductor-bull-3x-etf-backpack-securities",
+          "solanaAddress": "SoXLRsBe4uEwGPqqXsyaWJe8ecTpf5YMYtFgxwRU88n",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin direxion-daily-semiconductor-bull-3x-etf-backpack-securities"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "bstocks-ecosystem",
+          "name": "BTech Holdings Limited",
+          "coinId": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+          "solanaAddress": null,
+          "classification": "supported",
+          "venueCount": 10,
+          "qualifiedVenueCount": 6,
+          "qualifiedVolumeUsd": 13717195,
+          "unsupportedDatums": [
+            "PancakeSwap V3 (BSC) (pancakeswap-v3-bsc): converted_volume.usd 3491.21 (< 10000 limit)",
+            "PancakeSwap (v2) (pancakeswap_new): converted_volume.usd 1079.93 (< 10000 limit)",
+            "Metric (BSC) (metric-bsc): is_anomaly=true (excluded from venue evidence)",
+            "Uniswap V4 (BSC) (uniswap-v4-bsc): is_anomaly=true (excluded from venue evidence)"
+          ],
+          "venues": [
+            {
+              "venue": "Binance",
+              "identifier": "binance",
+              "pair": "SOXLB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "LBank",
+              "identifier": "lbank",
+              "pair": "SOXLB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "KCEX",
+              "identifier": "kcex",
+              "pair": "SOXLB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "Poloniex",
+              "identifier": "poloniex",
+              "pair": "SOXLB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "SOXLB/BSC-USD",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "BingX",
+              "identifier": "bingx",
+              "pair": "SOXLB/USDT",
+              "qualified": true,
+              "datum": null
+            },
+            {
+              "venue": "PancakeSwap V3 (BSC)",
+              "identifier": "pancakeswap-v3-bsc",
+              "pair": "SOXLB/KOGE",
+              "qualified": false,
+              "datum": "PancakeSwap V3 (BSC) (pancakeswap-v3-bsc): converted_volume.usd 3491.21 (< 10000 limit)"
+            },
+            {
+              "venue": "PancakeSwap (v2)",
+              "identifier": "pancakeswap_new",
+              "pair": "SOXLB/WBNB",
+              "qualified": false,
+              "datum": "PancakeSwap (v2) (pancakeswap_new): converted_volume.usd 1079.93 (< 10000 limit)"
+            },
+            {
+              "venue": "Metric (BSC)",
+              "identifier": "metric-bsc",
+              "pair": "SOXLB/BSC-USD",
+              "qualified": false,
+              "datum": "Metric (BSC) (metric-bsc): is_anomaly=true (excluded from venue evidence)"
+            },
+            {
+              "venue": "Uniswap V4 (BSC)",
+              "identifier": "uniswap-v4-bsc",
+              "pair": "SOXLB/BSC-USD",
+              "qualified": false,
+              "datum": "Uniswap V4 (BSC) (uniswap-v4-bsc): is_anomaly=true (excluded from venue evidence)"
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "dinari-ecosystem",
+          "name": "Dinari",
+          "coinId": "direxion-daily-semiconductor-bull-3x-etf-dinari-tokenized-etf",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin direxion-daily-semiconductor-bull-3x-etf-dinari-tokenized-etf"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "ondo-tokenized-assets",
+          "name": "Ondo Finance",
+          "coinId": "direxion-daily-semi-bull-3x-etf-ondo-tokenized",
+          "solanaAddress": "isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo",
+          "classification": "supported",
+          "venueCount": 1,
+          "qualifiedVenueCount": 1,
+          "qualifiedVolumeUsd": 145729,
+          "unsupportedDatums": [],
+          "venues": [
+            {
+              "venue": "MEXC",
+              "identifier": "mxc",
+              "pair": "SOXLON/USDT",
+              "qualified": true,
+              "datum": null
+            }
+          ],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": "direxion-daily-semi-bull-3x-etf"
+          }
+        },
+        {
+          "issuerId": "reality-ecosystem",
+          "name": "Reality",
+          "coinId": "direxion-daily-semiconductor-bull-3x-shares-etf-rstock",
+          "solanaAddress": null,
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin direxion-daily-semiconductor-bull-3x-shares-etf-rstock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        },
+        {
+          "issuerId": "xstocks-ecosystem",
+          "name": "xStocks",
+          "coinId": "direxion-semiconductor-bull-3x-xstock",
+          "solanaAddress": "XsdZDkoMdUb6iKDAKKappuM7C1Q2HmTqC8jNujbfmCu",
+          "classification": "unsupported",
+          "venueCount": 0,
+          "qualifiedVenueCount": 0,
+          "qualifiedVolumeUsd": 0,
+          "unsupportedDatums": [
+            "no venue tickers returned for coin direxion-semiconductor-bull-3x-xstock"
+          ],
+          "venues": [],
+          "corporateAction": {
+            "check": "manual-review",
+            "targetOfRwaId": null
+          }
+        }
+      ],
+      "multiplierProbe": {
+        "check": "manual-review",
+        "issuerId": "ondo-tokenized-assets",
+        "mint": "isRSJECP9yFPv9YejzGUdjzAGHbF2x5DpVeDqAiondo",
+        "attemptedSymbol": "SOXLx",
+        "note": "derived xStocks symbol SOXLx did not resolve to the frozen target mint on Solana (HTTP 200); corporate-action/unit status established editorially (SPEC-BE §6, §7.1 step 4) — never inferred",
+        "sourceUrl": "https://docs.xstocks.fi/apis/openapi/assets/get_public_assets_multiplier_by_symbol"
+      }
+    }
+  ],
+  "failures": [],
+  "pass": true
+}

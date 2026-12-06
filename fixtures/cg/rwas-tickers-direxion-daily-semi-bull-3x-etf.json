@@ -1,0 +1,397 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "/rwas/direxion-daily-semi-bull-3x-etf/tickers?depth=true&dex_pair_format=symbol",
+    "capturedAt": "2026-12-06T07:33:42.218Z"
+  },
+  "data": {
+    "name": "Direxion Daily Semi Bull 3X ETF",
+    "tickers": [
+      {
+        "base": "SOXLB",
+        "target": "USDT",
+        "market": {
+          "name": "Binance",
+          "identifier": "binance",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/52/small/binance.jpg?1706864274"
+        },
+        "last": 37.71,
+        "volume": 242740.739,
+        "cost_to_move_up_usd": 985647.136302332,
+        "cost_to_move_down_usd": 583364.0373731188,
+        "converted_last": {
+          "usd": 37.68,
+          "btc": 0.00086379,
+          "eth": 0.02712541
+        },
+        "converted_volume": {
+          "usd": 9145890,
+          "btc": 209.678,
+          "eth": 6584
+        },
+        "bid_ask_spread_percentage": 0.026575,
+        "timestamp": "2026-12-06T07:31:05+00:00",
+        "last_traded_at": "2026-12-06T07:31:05+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://www.binance.com/en/trade/SOXLB_USDT",
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "USDT",
+        "market": {
+          "name": "LBank",
+          "identifier": "lbank",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/118/small/LBank_200_200.png?1757347528"
+        },
+        "last": 37.68,
+        "volume": 53885.459,
+        "cost_to_move_up_usd": 388709.9377662669,
+        "cost_to_move_down_usd": 254889.10082852884,
+        "converted_last": {
+          "usd": 37.65,
+          "btc": 0.00086311,
+          "eth": 0.02710383
+        },
+        "converted_volume": {
+          "usd": 2028660,
+          "btc": 46.508909,
+          "eth": 1461
+        },
+        "bid_ask_spread_percentage": 0.317797,
+        "timestamp": "2026-12-06T07:31:05+00:00",
+        "last_traded_at": "2026-12-06T07:31:05+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://www.lbank.com/trade/soxlb_usdt",
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "USDT",
+        "market": {
+          "name": "KCEX",
+          "identifier": "kcex",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/11953/small/photo_2025-05-27_02-31-22.jpg?1748284326"
+        },
+        "last": 37.68,
+        "volume": 48916.62,
+        "cost_to_move_up_usd": 49393.52248378927,
+        "cost_to_move_down_usd": 43012.244635573305,
+        "converted_last": {
+          "usd": 37.65,
+          "btc": 0.00086311,
+          "eth": 0.02710383
+        },
+        "converted_volume": {
+          "usd": 1841595,
+          "btc": 42.22027,
+          "eth": 1326
+        },
+        "bid_ask_spread_percentage": 1.976805,
+        "timestamp": "2026-12-06T07:31:01+00:00",
+        "last_traded_at": "2026-12-06T07:31:01+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://www.kcex.com/exchange/SOXLB_USDT",
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "USDT",
+        "market": {
+          "name": "Poloniex",
+          "identifier": "poloniex",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/37/small/poloniex.png?1706864269"
+        },
+        "last": 37.63,
+        "volume": 7904.174035,
+        "cost_to_move_up_usd": 7666.118235954153,
+        "cost_to_move_down_usd": 5227.3632352001705,
+        "converted_last": {
+          "usd": 37.6,
+          "btc": 0.00086196,
+          "eth": 0.02706787
+        },
+        "converted_volume": {
+          "usd": 297179,
+          "btc": 6.813094,
+          "eth": 213.949
+        },
+        "bid_ask_spread_percentage": 0.159405,
+        "timestamp": "2026-12-06T07:31:05+00:00",
+        "last_traded_at": "2026-12-06T07:31:05+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://poloniex.com/trade/SOXL_USDT/?type=spot",
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "BSC-USD",
+        "market": {
+          "name": "PancakeSwap V3 (BSC)",
+          "identifier": "pancakeswap-v3-bsc",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/1111/small/pancakeswap.jpeg?1706865132"
+        },
+        "last": 37.7579279011,
+        "volume": 5902.024007179,
+        "cost_to_move_up_usd": 4415.440838595153,
+        "cost_to_move_down_usd": 4402.17393485472,
+        "converted_last": {
+          "usd": 37.71,
+          "btc": 0.00086455,
+          "eth": 0.02715126
+        },
+        "converted_volume": {
+          "usd": 222586,
+          "btc": 5.102568,
+          "eth": 160.247
+        },
+        "bid_ask_spread_percentage": 0.604016,
+        "timestamp": "2026-12-06T07:25:29+00:00",
+        "last_traded_at": "2026-12-06T07:25:29+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "binance-bridged-usdt-bnb-smart-chain",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "USDT",
+        "market": {
+          "name": "BingX",
+          "identifier": "bingx",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/812/small/YtFwQwJr_400x400.jpg?1706864837"
+        },
+        "last": 37.67,
+        "volume": 4816.583169595003,
+        "cost_to_move_up_usd": 801828.7882478962,
+        "cost_to_move_down_usd": 579458.1624194559,
+        "converted_last": {
+          "usd": 37.64,
+          "btc": 0.00086288,
+          "eth": 0.02709664
+        },
+        "converted_volume": {
+          "usd": 181285,
+          "btc": 4.156123,
+          "eth": 130.513
+        },
+        "bid_ask_spread_percentage": 0.079681,
+        "timestamp": "2026-12-06T07:30:38+00:00",
+        "last_traded_at": "2026-12-06T07:30:38+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://bingx.com/en-us/spot/SOXLBUSDT",
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLON",
+        "target": "USDT",
+        "market": {
+          "name": "MEXC",
+          "identifier": "mxc",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/409/small/164286be-32a5-4b58-978c-d072eea00eb9.jpeg?1775619316"
+        },
+        "last": 37.75,
+        "volume": 3863.682,
+        "cost_to_move_up_usd": 2992995.757259001,
+        "cost_to_move_down_usd": 2809326.4558050856,
+        "converted_last": {
+          "usd": 37.72,
+          "btc": 0.00086471,
+          "eth": 0.02715419
+        },
+        "converted_volume": {
+          "usd": 145729,
+          "btc": 3.340966,
+          "eth": 104.915
+        },
+        "bid_ask_spread_percentage": 0.132205,
+        "timestamp": "2026-12-06T07:31:03+00:00",
+        "last_traded_at": "2026-12-06T07:31:03+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": "https://www.mexc.com/exchange/SOXLON_USDT",
+        "token_info_url": null,
+        "coin_id": "direxion-daily-semi-bull-3x-etf-ondo-tokenized",
+        "target_coin_id": "tether",
+        "coin_mcap_usd": 371697.7228953223
+      },
+      {
+        "base": "SOXLB",
+        "target": "KOGE",
+        "market": {
+          "name": "PancakeSwap V3 (BSC)",
+          "identifier": "pancakeswap-v3-bsc",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/1111/small/pancakeswap.jpeg?1706865132"
+        },
+        "last": 0.8229847979,
+        "volume": 93.0195225417,
+        "cost_to_move_up_usd": 431.5558065879179,
+        "cost_to_move_down_usd": 430.2591276029836,
+        "converted_last": {
+          "usd": 37.53,
+          "btc": 0.00086328,
+          "eth": 0.02702061
+        },
+        "converted_volume": {
+          "usd": 3491.21,
+          "btc": 0.08030219,
+          "eth": 2.513445
+        },
+        "bid_ask_spread_percentage": 0.630172,
+        "timestamp": "2026-12-06T06:14:18+00:00",
+        "last_traded_at": "2026-12-06T06:14:18+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "bnb48-club-token",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "WBNB",
+        "market": {
+          "name": "PancakeSwap (v2)",
+          "identifier": "pancakeswap_new",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/687/small/pancakeswap.jpeg?1706864634"
+        },
+        "last": 0.08653952389,
+        "volume": 28.6099446979,
+        "cost_to_move_up_usd": 195.6879592284162,
+        "cost_to_move_down_usd": 195.0999832112647,
+        "converted_last": {
+          "usd": 37.75,
+          "btc": 0.00086531,
+          "eth": 0.02717523
+        },
+        "converted_volume": {
+          "usd": 1079.93,
+          "btc": 0.02475643,
+          "eth": 0.77748189
+        },
+        "bid_ask_spread_percentage": 0.643881,
+        "timestamp": "2026-12-06T07:25:01+00:00",
+        "last_traded_at": "2026-12-06T07:25:01+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": false,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "wbnb",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "BSC-USD",
+        "market": {
+          "name": "Metric (BSC)",
+          "identifier": "metric-bsc",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/22398/small/data.?1793343542"
+        },
+        "last": 36.2058535877,
+        "volume": 5.9352194192,
+        "cost_to_move_up_usd": 443.79578565929853,
+        "cost_to_move_down_usd": 442.4623296842378,
+        "converted_last": {
+          "usd": 36.16,
+          "btc": 0.00082901,
+          "eth": 0.02603518
+        },
+        "converted_volume": {
+          "usd": 214.64,
+          "btc": 0.00492034,
+          "eth": 0.15452453
+        },
+        "bid_ask_spread_percentage": 0.632919,
+        "timestamp": "2026-12-06T00:53:26+00:00",
+        "last_traded_at": "2026-12-06T00:53:26+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": true,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "binance-bridged-usdt-bnb-smart-chain",
+        "coin_mcap_usd": 99318237.99976106
+      },
+      {
+        "base": "SOXLB",
+        "target": "BSC-USD",
+        "market": {
+          "name": "Uniswap V4 (BSC)",
+          "identifier": "uniswap-v4-bsc",
+          "has_trading_incentive": false,
+          "logo": "https://coin-images.coingecko.com/markets/images/11850/small/uniswap.jpg?1738650855"
+        },
+        "last": 36.6575913457,
+        "volume": 0.7256185595,
+        "cost_to_move_up_usd": 318.22981185617374,
+        "cost_to_move_down_usd": 317.27363908983784,
+        "converted_last": {
+          "usd": 36.61,
+          "btc": 0.00083935,
+          "eth": 0.02636002
+        },
+        "converted_volume": {
+          "usd": 26.57,
+          "btc": 0.00060905,
+          "eth": 0.01912732
+        },
+        "bid_ask_spread_percentage": 0.618185,
+        "timestamp": "2026-12-06T03:52:04+00:00",
+        "last_traded_at": "2026-12-06T03:52:04+00:00",
+        "last_fetch_at": "2026-12-06T07:31:00+00:00",
+        "is_anomaly": true,
+        "is_stale": false,
+        "trade_url": null,
+        "token_info_url": null,
+        "coin_id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+        "target_coin_id": "binance-bridged-usdt-bnb-smart-chain",
+        "coin_mcap_usd": 99318237.99976106
+      }
+    ]
+  }
+}

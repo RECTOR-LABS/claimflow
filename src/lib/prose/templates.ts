@@ -1,4 +1,5 @@
 import { formatPct, formatRobustScore } from "@/lib/format";
+import type { EditionDraft } from "@/lib/pipeline/watchlist";
 
 // Prose module — claim sentence (SPEC-BE §15, PRD §11, ADR-003): the claim
 // sentence is template-only and deterministic — every number, timestamp, and
@@ -61,4 +62,51 @@ export function renderClaimSentence(claim: ClaimSentenceInput): string {
     `$100 Solana quote agreed within tolerance. This is a dislocation to ` +
     `investigate, not a trading instruction.`
   );
+}
+
+/** The methodology link every edition carries (SPEC-UIUX §4 navigation). */
+export const METHODOLOGY_LINK = "[Read the methodology](/methodology)";
+
+/** The attribution line (SPEC-FE §7): market data credited inline. */
+export const ATTRIBUTION_LINE =
+  "Price data provided by [CoinGecko](https://www.coingecko.com/en/api/)";
+
+/**
+ * The §9.5 weekly note (plan Task 30): edition title, the stored claim
+ * sentence quoted verbatim — the single source the pipeline serves, never
+ * re-rendered or edited here — then the divergence paragraph over the
+ * computed fields, methodology link, attribution line. Template-only and
+ * deterministic over the stored draft; a draft that is not a claim edition
+ * is a caller bug and fails closed.
+ */
+export function renderWeeklyNote(draft: EditionDraft): string {
+  const claim = draft.claim;
+  if (draft.kind !== "claim" || claim === undefined) {
+    throw new RangeError("renderWeeklyNote requires a claim edition draft");
+  }
+  const direction = claim.currentDivergence < 0 ? "below" : "above";
+  const divergence =
+    `The path difference is measured from the shared base hour ` +
+    `(hour ${claim.baseHour} UTC) over the cohort frozen as \`${claim.cohortHash}\`. ` +
+    `The target's cumulative path divergence was ` +
+    `${formatPct(Math.abs(claim.currentDivergence))} ${direction} the median ` +
+    `path of ${claim.peerCount} other wrappers for the same ${claim.rwaName}; ` +
+    `the cohort median path divergence was ` +
+    `${formatPct(Math.abs(claim.medianDivergence))}, with a median absolute ` +
+    `deviation of ${formatPct(claim.mad)}. The departure is reported as a ` +
+    `robust score, not a probability. Evidence grade: ${claim.evidenceGrade}.`;
+  return [
+    `# ClaimFlow weekly edition — ${draft.weekStart}`,
+    "",
+    claim.claimSentence,
+    "",
+    "## The divergence in numbers",
+    "",
+    divergence,
+    "",
+    METHODOLOGY_LINK,
+    "",
+    ATTRIBUTION_LINE,
+    "",
+  ].join("\n");
 }

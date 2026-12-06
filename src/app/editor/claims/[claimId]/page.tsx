@@ -121,7 +121,7 @@ export default async function EditorClaimReviewPage({
             body={`No claim could be served for ${claimId}. Nothing is decidable on a claim that cannot be read; fail closed, then retry.`}
             cta={
               <Link
-                href="/"
+                href="/editor/watchlist"
                 className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Back to the watchlist

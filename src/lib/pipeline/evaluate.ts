@@ -38,7 +38,6 @@ import { withLease as withDbLease } from "@/lib/repositories/drizzle";
 import { withLease as withMemoryLease } from "@/lib/repositories/memory";
 import type {
   Cohort,
-  CorporateActionCheck,
   NeonDB,
   Repos,
   SourceCall,
@@ -565,20 +564,29 @@ async function freezeCohortForEvaluation(
   };
 }
 
-type CorporateActionVerdict = {
+export type CorporateActionVerdict = {
   action: "clear" | "suppress" | "break";
   detail?: string;
   /** Beyond-24 h activations warn with a timestamp instead of suppressing. */
   warning?: string;
 };
 
+/** The check fields the verdict reads (§6): the full pipeline record and
+ * the evidence bundle's per-issuer summaries are structurally this. */
+export type CorporateActionWindow = {
+  pendingMultiplier: number | null;
+  activationDateTime: string | null;
+};
+
 /** Corporate action (§6, §9.2): pending activation ≤ 24 h suppresses;
  * beyond 24 h warns with the timestamp; an activation inside the
  * documented ±15-minute interaction pause suppresses; a multiplier change
  * already applied inside the 7-day window is a structural break (pre/post
- * units cannot be compared — never silently rebased). */
-function corporateActionVerdict(
-  check: CorporateActionCheck | null,
+ * units cannot be compared — never silently rebased). Exported so the
+ * claims-review surface's display twin can be pinned to the pipeline's
+ * verdicts (tests/unit/corporate-action-equivalence.test.ts). */
+export function corporateActionVerdict(
+  check: CorporateActionWindow | null,
   nowMs: number,
 ): CorporateActionVerdict {
   if (check === null) {

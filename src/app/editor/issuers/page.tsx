@@ -43,7 +43,7 @@ export default async function EditorIssuersPage() {
             body="The committed Day-1 dossier does not parse against its contract, so the reviewable issuers cannot be listed. Fail closed rather than review a partial roster."
             cta={
               <Link
-                href="/"
+                href="/editor/watchlist"
                 className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Back to the watchlist

@@ -37,6 +37,7 @@ import WatchlistPage from "@/app/editor/watchlist/page";
 import CohortPage from "@/app/editor/cohort/page";
 import IssuersPage from "@/app/editor/issuers/page";
 import ClaimsReviewPage from "@/app/editor/claims/[claimId]/page";
+import ClaimsIndexPage from "@/app/editor/claims/page";
 import { LoginForm } from "@/components/editor/login-form";
 import { DossierReview } from "@/components/editor/dossier-review";
 import { TermsReviewTable } from "@/components/editor/terms-review-table";
@@ -47,6 +48,9 @@ import type * as ApiClientModule from "@/lib/api/client";
 import type * as SessionModule from "@/lib/session";
 import type * as NavigationModule from "next/navigation";
 import type * as DossierRecordModule from "@/lib/editor/dossier-record";
+import { claimsIndexRows } from "@/lib/editor/claims-index";
+import type { ClaimsIndexRow } from "@/lib/editor/claims-index";
+import type * as ClaimsIndexModule from "@/lib/editor/claims-index";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 
@@ -76,6 +80,11 @@ vi.mock("@/lib/editor/dossier-record", async (importOriginal) => ({
   ...(await importOriginal<typeof DossierRecordModule>()),
   dossierRecord: vi.fn(),
   ratifiedDossiers: vi.fn(),
+}));
+
+vi.mock("@/lib/editor/claims-index", async (importOriginal) => ({
+  ...(await importOriginal<typeof ClaimsIndexModule>()),
+  claimsIndexRows: vi.fn(),
 }));
 
 import { dossierRecord, ratifiedDossiers } from "@/lib/editor/dossier-record";
@@ -737,6 +746,57 @@ describe("TermsReviewTable", () => {
     });
     expect(router.refresh).not.toHaveBeenCalled();
   });
+
+  it("adopts fresh server rows after a refresh instead of the stale optimistic stamp", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      JSON_OK({
+        issuer: {
+          id: "matrixdock-ecosystem",
+          name: "Matrixdock",
+          termsUrl: "https://example.com/terms/matrixdock-ecosystem",
+          termsReviewedAt: "2026-12-06T10:00:00.000Z",
+          termsReviewStatus: "approved",
+          reviewer: "Morgan Aldridge",
+        },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    document.cookie = CSRF_COOKIE;
+
+    const view = render(createElement(TermsReviewTable, { issuers: TERMS_ROWS }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Approve terms for Matrixdock" }),
+    );
+    await waitFor(() => {
+      expect(router.refresh).toHaveBeenCalled();
+    });
+
+    // the refreshed server page delivers the row as the server holds it —
+    // here re-reviewed by a later editor — and the table adopts the fresh
+    // props instead of keeping the optimistic stamp
+    view.rerender(
+      createElement(TermsReviewTable, {
+        issuers: [
+          ...TERMS_ROWS.filter((row) => row.issuerId !== "matrixdock-ecosystem"),
+          {
+            issuerId: "matrixdock-ecosystem",
+            name: "Matrixdock",
+            termsUrl: "https://example.com/terms/matrixdock-ecosystem",
+            termsReviewedAt: "2026-12-06T11:30:00.000Z",
+            termsReviewStatus: "rejected",
+            reviewer: "Later Editor",
+          },
+        ],
+      }),
+    );
+
+    const row = screen
+      .getByText("matrixdock-ecosystem")
+      .closest("tr") as HTMLTableRowElement;
+    expect(within(row).getByText("rejected")).toBeTruthy();
+    expect(within(row).getByText("Later Editor")).toBeTruthy();
+    expect(within(row).getByText("2026-12-06T11:30:00.000Z")).toBeTruthy();
+  });
 });
 
 // ——— 8. the claims review page ——
@@ -842,5 +902,68 @@ describe("ClaimsReviewPage", () => {
     await renderClaimsPage();
     expect(screen.getByText(/Claim unavailable/)).toBeTruthy();
     expect(screen.queryByTestId("claim-card")).toBeNull();
+    // the console home the label implies, not the public front door
+    expect(
+      screen.getByText("Back to the watchlist").getAttribute("href"),
+    ).toBe("/editor/watchlist");
+  });
+});
+
+// ——— 9. the claims review index ——
+
+const CLAIMS_INDEX_ROWS: ClaimsIndexRow[] = [
+  {
+    claimId: "claim_gold_abc123_1764955200000",
+    status: "VERIFIED",
+    completedAt: "2026-12-05T12:00:00.000Z",
+  },
+  {
+    claimId: "claim_gold_def456_1764958800000",
+    status: "STALE",
+    completedAt: "2026-12-05T13:00:00.000Z",
+  },
+];
+
+describe("ClaimsReviewIndexPage", () => {
+  it("lists recent claims and links the verified ones into review", async () => {
+    vi.mocked(claimsIndexRows).mockResolvedValue(CLAIMS_INDEX_ROWS);
+
+    render(await ClaimsIndexPage());
+
+    expect(screen.getByText("claim_gold_abc123_1764955200000")).toBeTruthy();
+    expect(screen.getByText("VERIFIED")).toBeTruthy();
+    const review = screen.getByTestId(
+      "review-claim_gold_abc123_1764955200000",
+    );
+    expect(review.getAttribute("href")).toBe(
+      "/editor/claims/claim_gold_abc123_1764955200000",
+    );
+    // a non-verified status is recorded state, not a review candidate
+    expect(screen.getByText("STALE")).toBeTruthy();
+    expect(screen.getByText("not a candidate")).toBeTruthy();
+    expect(
+      screen.queryByTestId("review-claim_gold_def456_1764958800000"),
+    ).toBeNull();
+  });
+
+  it("renders the designed empty state while no claims are recorded", async () => {
+    vi.mocked(claimsIndexRows).mockResolvedValue([]);
+
+    render(await ClaimsIndexPage());
+    expect(screen.getByText(/No claims on record/)).toBeTruthy();
+    expect(screen.queryByTestId("claims-index-table")).toBeNull();
+  });
+
+  it("renders the designed unavailable state when the table cannot be read", async () => {
+    vi.mocked(claimsIndexRows).mockRejectedValue(new Error("db unreachable"));
+
+    render(await ClaimsIndexPage());
+    expect(screen.getByText(/Claims unavailable/)).toBeTruthy();
+    expect(screen.queryByText("not a candidate")).toBeNull();
+  });
+
+  it("redirects an unauthenticated editor to login", async () => {
+    vi.mocked(requireEditor).mockResolvedValue(null);
+    await expect(ClaimsIndexPage()).rejects.toThrow("NEXT_REDIRECT");
   });
 });

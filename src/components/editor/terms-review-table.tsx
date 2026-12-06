@@ -69,8 +69,31 @@ export function TermsReviewTable({
   className?: string;
 }) {
   const router = useRouter();
-  const [rows, setRows] = useState<TermsReviewIssuer[]>(issuers);
   const [status, setStatus] = useState<string | null>(null);
+  // Server props are the source of truth. A just-recorded review is shown
+  // from the route response until the next `router.refresh()` delivers
+  // fresh server rows — the overlay retires the moment new props arrive,
+  // so reviews recorded elsewhere are adopted instead of staying stale
+  // until a full reload (T34 review Minor 3).
+  const [stamps, setStamps] = useState<Map<string, IssuerResponse>>(new Map());
+  const [stampedFor, setStampedFor] = useState(issuers);
+  if (stampedFor !== issuers) {
+    setStampedFor(issuers);
+    setStamps(new Map());
+  }
+  const rows = issuers.map((row) => {
+    const stamp = stamps.get(row.issuerId);
+    return stamp === undefined
+      ? row
+      : {
+          ...row,
+          name: stamp.name,
+          termsUrl: stamp.termsUrl,
+          termsReviewedAt: stamp.termsReviewedAt,
+          termsReviewStatus: stamp.termsReviewStatus,
+          reviewer: stamp.reviewer,
+        };
+  });
 
   const review = (issuerId: string, decision: "approved" | "rejected") => {
     setStatus(null);
@@ -85,20 +108,11 @@ export function TermsReviewTable({
     });
     recording
       .then(({ issuer }) => {
-        setRows((previous) =>
-          previous.map((row) =>
-            row.issuerId === issuer.id
-              ? {
-                  ...row,
-                  name: issuer.name,
-                  termsUrl: issuer.termsUrl,
-                  termsReviewedAt: issuer.termsReviewedAt,
-                  termsReviewStatus: issuer.termsReviewStatus,
-                  reviewer: issuer.reviewer,
-                }
-              : row,
-          ),
-        );
+        setStamps((previous) => {
+          const next = new Map(previous);
+          next.set(issuer.id, issuer);
+          return next;
+        });
         setStatus(
           `${issuer.name}: terms ${issuer.termsReviewStatus}, reviewer ${issuer.reviewer} at ${issuer.termsReviewedAt}.`,
         );

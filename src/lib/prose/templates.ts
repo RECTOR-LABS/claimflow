@@ -100,8 +100,6 @@ export function renderWeeklyNote(draft: EditionDraft): string {
     "",
     claim.claimSentence,
     "",
-    "## The divergence in numbers",
-    "",
     divergence,
     "",
     METHODOLOGY_LINK,

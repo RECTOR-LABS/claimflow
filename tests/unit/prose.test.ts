@@ -120,6 +120,9 @@ describe("prose", () => {
     expect(note).toContain("path difference");
     expect(note).toContain("divergence");
     expect(note).toContain("robust score, not a probability");
+    // The pinned skeleton is title, sentence, divergence paragraph,
+    // methodology link, attribution line — no unrequested section headings.
+    expect(note).not.toContain("##");
   });
 
   it("prohibited terms never appear", () => {

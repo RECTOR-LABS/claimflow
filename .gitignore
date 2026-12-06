@@ -9,4 +9,6 @@ coverage/
 .worktrees/
 next-env.d.ts
 *.tsbuildinfo
+test-results/
+playwright-report/
 

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { cn } from "@/lib/utils";
 import { formatRobustScore, formatAge } from "@/lib/format";
 import type { WatchlistRowStatus } from "@/lib/status";
@@ -42,7 +44,14 @@ export function WatchlistRow({
       )}
     >
       <div className="sm:w-48 sm:shrink-0">
-        <p className="font-display text-base text-foreground-emphasis">{row.rwaId}</p>
+        {/* SPEC-FE §3: the front door links into each per-RWA workspace;
+         * the member id is the link, so the row's name survives focus. */}
+        <Link
+          href={`/rwa/${row.rwaId}`}
+          className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-foreground hover:underline"
+        >
+          {row.rwaId}
+        </Link>
         <p className="mt-1 flex items-center gap-2 text-xs text-foreground-subtle">
           <span>Slot {row.slot}</span>
           <span

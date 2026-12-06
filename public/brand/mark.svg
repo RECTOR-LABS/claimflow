@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="ClaimFlow">
+    <path d="M18 10H20A2 2 0 0 1 22 12V20A2 2 0 0 1 20 22H12A2 2 0 0 1 10 20V18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M14 6H16A2 2 0 0 1 18 8V16A2 2 0 0 1 16 18H8A2 2 0 0 1 6 16V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path fill="currentColor" fill-rule="evenodd" d="M4 2H12A2 2 0 0 1 14 4V12A2 2 0 0 1 12 14H4A2 2 0 0 1 2 12V4A2 2 0 0 1 4 2ZM12 4V12H4V4Z"/>
+    <path class="cf-accent" d="M6.25 8L8 9.75L10.25 6.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

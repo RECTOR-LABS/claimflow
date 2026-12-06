@@ -1,6 +1,5 @@
-import type { EditionDraft } from "@/lib/pipeline/watchlist";
 import { ATTRIBUTION_LINE, METHODOLOGY_LINK } from "@/lib/prose/templates";
-import { statusMessage } from "@/lib/status";
+import { statusMessage, type Status } from "@/lib/status";
 
 // Prose module — no-claim edition (SPEC-UIUX §6, plan Task 30): the honest
 // negative, rendered with the same care as a claim week. It opens with the
@@ -22,7 +21,23 @@ const BUDGET_REASON = "CYCLE_BUDGET_REACHED";
 const BUDGET_VOICE =
   "Cycle budget (≤ 75 calls) reached: the member is skipped whole — never partially evaluated.";
 
-type RejectionReason = EditionDraft["rejections"][number]["reason"];
+/** One member outcome: the §9.2 value or the row contract's budget value. */
+export type EditionRejection = {
+  rwaId: string;
+  reason: Status | "CYCLE_BUDGET_REACHED";
+};
+
+/** The draft shape the no-claim edition reads — a structural subset of both
+ * the pipeline's `EditionDraft` and the wire `EditionDraftSchema` output. */
+export type NoClaimDraft = {
+  cycleId: string;
+  weekStart: string;
+  kind: string;
+  claim?: unknown;
+  rejections: readonly EditionRejection[];
+};
+
+type RejectionReason = EditionRejection["reason"];
 
 /**
  * The no-claim edition (plan Task 30). Fails closed on a claim-kind draft
@@ -30,8 +45,8 @@ type RejectionReason = EditionDraft["rejections"][number]["reason"];
  * honest negative the §9.5 contract stores, and a hollow one must never
  * render.
  */
-export function renderNoClaimEdition(draft: EditionDraft): string {
-  if (draft.kind !== "no-claim" || draft.claim !== undefined) {
+export function renderNoClaimEdition(draft: NoClaimDraft): string {
+  if (draft.kind !== "no-claim" || draft.claim !== undefined && draft.claim !== null) {
     throw new RangeError("renderNoClaimEdition requires a no-claim edition draft");
   }
   if (draft.rejections.length === 0) {

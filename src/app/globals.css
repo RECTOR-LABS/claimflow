@@ -224,10 +224,12 @@ html {
 
 html {
   @apply font-sans;
+  overflow-x: clip;
 }
 
 body {
   @apply bg-background text-foreground font-sans;
+  overflow-x: clip;
 }
 
 :focus-visible {

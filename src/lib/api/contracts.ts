@@ -354,6 +354,14 @@ export const EditionClaimSchema = z.object({
   evidenceGrade: z.enum(["A", "B"]),
   counterarguments: z.array(z.string()),
   claimSentence: z.string(),
+  // The fields the prose module's weekly note substitutes (Task 33): the
+  // stored candidate always carries them, and the note renderer fails
+  // closed on "undefined" substitutions instead.
+  rwaName: z.string(),
+  peerCount: z.number().int(),
+  baseHour: z.number().int(),
+  medianDivergence: z.number(),
+  mad: z.number(),
 });
 
 export const EditionDraftSchema = z.object({
@@ -381,6 +389,9 @@ export const EditionResponseSchema = z.object({
   publishedAt: IsoDateTime.nullable(),
   canonicalUrl: z.string().nullable(),
 });
+
+/** The edition page's payload (plan Task 33). */
+export type EditionPayload = z.infer<typeof EditionResponseSchema>;
 
 // ——— GET /api/key-usage ———
 

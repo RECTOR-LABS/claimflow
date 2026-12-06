@@ -1,5 +1,4 @@
 import { formatPct, formatRobustScore } from "@/lib/format";
-import type { EditionDraft } from "@/lib/pipeline/watchlist";
 
 // Prose module — claim sentence (SPEC-BE §15, PRD §11, ADR-003): the claim
 // sentence is template-only and deterministic — every number, timestamp, and
@@ -8,6 +7,33 @@ import type { EditionDraft } from "@/lib/pipeline/watchlist";
 // LLM-generated at any phase. Task 30 adds the weekly-note and no-claim
 // renderers plus the number-preservation diff test; this module keeps the
 // claim sentence the single source.
+
+/**
+ * The claim fields the weekly note substitutes — a structural subset of
+ * both the pipeline's `ClaimCandidate` and the wire `EditionClaim`, so the
+ * renderer runs unchanged over stored drafts and API payloads alike.
+ */
+export type WeeklyNoteClaim = {
+  claimSentence: string;
+  currentDivergence: number;
+  baseHour: number;
+  cohortHash: string;
+  peerCount: number;
+  rwaName: string;
+  medianDivergence: number;
+  mad: number;
+  evidenceGrade: "A" | "B";
+};
+
+/**
+ * The draft shape the weekly note reads. `kind`/`claim` are enforced at
+ * runtime (fail closed); rejections never enter a claim note.
+ */
+export type WeeklyNoteDraft = {
+  weekStart: string;
+  kind: string;
+  claim?: WeeklyNoteClaim | null;
+};
 
 /**
  * Prohibited in published copy (PRD §11, verbatim list). The editorial
@@ -67,6 +93,14 @@ export function renderClaimSentence(claim: ClaimSentenceInput): string {
 /** The methodology link every edition carries (SPEC-UIUX §4 navigation). */
 export const METHODOLOGY_LINK = "[Read the methodology](/methodology)";
 
+/**
+ * The edition title, single-sourced: the weekly note's `#` heading and the
+ * no-claim page's h1 render the same line, so the two editions read alike.
+ */
+export function editionTitle(weekStart: string): string {
+  return `ClaimFlow weekly edition — ${weekStart}`;
+}
+
 /** The attribution line (SPEC-FE §7): market data credited inline. */
 export const ATTRIBUTION_LINE =
   "Price data provided by [CoinGecko](https://www.coingecko.com/en/api/)";
@@ -79,9 +113,9 @@ export const ATTRIBUTION_LINE =
  * deterministic over the stored draft; a draft that is not a claim edition
  * is a caller bug and fails closed.
  */
-export function renderWeeklyNote(draft: EditionDraft): string {
+export function renderWeeklyNote(draft: WeeklyNoteDraft): string {
   const claim = draft.claim;
-  if (draft.kind !== "claim" || claim === undefined) {
+  if (draft.kind !== "claim" || claim === undefined || claim === null) {
     throw new RangeError("renderWeeklyNote requires a claim edition draft");
   }
   const direction = claim.currentDivergence < 0 ? "below" : "above";
@@ -96,7 +130,7 @@ export function renderWeeklyNote(draft: EditionDraft): string {
     `deviation of ${formatPct(claim.mad)}. The departure is reported as a ` +
     `robust score, not a probability. Evidence grade: ${claim.evidenceGrade}.`;
   return [
-    `# ClaimFlow weekly edition — ${draft.weekStart}`,
+    `# ${editionTitle(draft.weekStart)}`,
     "",
     claim.claimSentence,
     "",

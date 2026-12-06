@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { fontDisplay, fontSans } from "@/lib/fonts";
+import { CommandPalette } from "@/components/editor/command-palette";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +20,13 @@ export default function RootLayout({
       lang="en"
       className={`${fontDisplay.variable} ${fontSans.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        {/* ⌘K navigation on every screen; editor mutations report through
+         * sonner (toast.promise) and inline aria-live statuses. */}
+        <CommandPalette />
+        <Toaster position="bottom-right" />
+      </body>
     </html>
   );
 }

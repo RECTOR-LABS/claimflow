@@ -11,6 +11,10 @@ import { POST as pinPOST } from "@/app/api/editor/publications/[id]/pin/route";
 import { exportEvidence, type PublishedBundleRow } from "../../scripts/export-evidence";
 import { canonicalBundleHash, type EvidenceBundleInput, type EvidenceBundleV1 } from "@/lib/evidence/bundle";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { createClient } from "@/lib/db";
+import * as schema from "@/lib/db/schema";
+import { claimEditionsByClaimIdQuery } from "@/lib/repositories/drizzle";
 import { publishPort, type EditorApiDeps } from "@/lib/editor/port";
 import { renderClaimSentence } from "@/lib/prose/templates";
 import {
@@ -472,6 +476,20 @@ describe("superseded publications", () => {
     expect(editions.map((row) => row.publicationId)).toEqual([early.id, late.id]);
     expect(editions[0]?.editionId).toBe("2026-11-30"); // Monday of that week
     expect(editions[1]?.editionId).toBe("2026-11-30");
+  });
+
+  it("byClaimId join SQL is type-homogeneous (text = text, not text = uuid)", () => {
+    // publications.id is a uuid column and claim_editions.publication_id
+    // is text; Postgres has no text = uuid operator, so the join must cast
+    // the uuid side to text. The cast of record lives in the exported
+    // builder (src/lib/repositories/drizzle.ts) — this pins the generated
+    // SQL offline (a live-DB boundary check rides the next boundary gate).
+    const db = drizzle(createClient("postgres://offline:offline@localhost:5432/offline"), { schema });
+    const { sql } = claimEditionsByClaimIdQuery(db, CLAIM_ID).toSQL();
+    expect(sql).toContain('= "publications"."id"::text');
+    expect(sql).toContain('"claim_editions"."publication_id" = "publications"."id"::text');
+    // The ordering key is the linked publication's time, then version.
+    expect(sql).toContain('order by "publications"."created_at" asc, "publications"."version" asc');
   });
 });
 

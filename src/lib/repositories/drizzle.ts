@@ -469,18 +469,7 @@ export function createDrizzleRepos(db: NeonDB): Repos {
       await db.insert(schema.claimEditions).values(row);
     },
     async byClaimId(claimId) {
-      // Oldest first (§7 contract): the composition table carries no
-      // timestamp of its own, so the stable monotonic key is the linked
-      // publication's createdAt, then its version (uuid id is random).
-      const rows = await db
-        .select({ edition: schema.claimEditions })
-        .from(schema.claimEditions)
-        .innerJoin(
-          schema.publications,
-          eq(schema.claimEditions.publicationId, schema.publications.id),
-        )
-        .where(eq(schema.claimEditions.claimId, claimId))
-        .orderBy(asc(schema.publications.createdAt), asc(schema.publications.version));
+      const rows = await claimEditionsByClaimIdQuery(db, claimId);
       return rows.map((row) => row.edition);
     },
   };
@@ -502,6 +491,32 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     corporateActions,
     claimEditions,
   };
+}
+
+/**
+ * The `claimEditions.byClaimId` read: the claim's composition rows,
+ * oldest first (§7 contract) — ordered by the LINKED publication's
+ * `createdAt`, then its `version`.
+ *
+ * Cast of record: `publications.id` is a uuid column and
+ * `claim_editions.publication_id` is text, and Postgres has no
+ * `text = uuid` operator — the join therefore casts the uuid side to text
+ * (`"publications"."id"::text`) so the comparison is homogeneous
+ * `text = text`. Drizzle's TypeScript types accept either spelling, so
+ * the generated SQL is pinned by the offline unit test on this builder
+ * (tests/unit/publication.test.ts); a live-DB boundary check rides the
+ * next boundary gate per the offline-test constraint.
+ */
+export function claimEditionsByClaimIdQuery(db: NeonDB, claimId: string) {
+  return db
+    .select({ edition: schema.claimEditions })
+    .from(schema.claimEditions)
+    .innerJoin(
+      schema.publications,
+      eq(schema.claimEditions.publicationId, sql`${schema.publications.id}::text`),
+    )
+    .where(eq(schema.claimEditions.claimId, claimId))
+    .orderBy(asc(schema.publications.createdAt), asc(schema.publications.version));
 }
 
 function sleep(ms: number): Promise<void> {

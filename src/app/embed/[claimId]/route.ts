@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 import { EMBED_CSP } from "@/lib/csp";
 import {
   EvidenceBundleResponseSchema,
@@ -35,14 +33,6 @@ import type { WatchlistRow } from "@/lib/status";
 
 /** Short cache: the pinned values are immutable, the staleness age is not. */
 const EMBED_CACHE_CONTROL = "public, max-age=60, must-revalidate";
-
-/** The synthetic-data extension slot (Task 36): the one permitted extra
- * key on a stored bundle, validated with the FE contract it extends. */
-const StoredBundleSchema = EvidenceBundleResponseSchema.extend({
-  _meta: z
-    .object({ synthetic: z.boolean(), label: z.string().optional() })
-    .optional(),
-});
 
 /** The standalone document wrapper: doctype, charset, viewport, and the
  * two stylesheet links — nothing else (zero script, zero inline style). */
@@ -119,8 +109,9 @@ export async function GET(
     );
   }
   // Fail closed on malformed pinned bytes: render the contract-valid core
-  // (with its validated `_meta` slot), never a partial document.
-  const parsed = StoredBundleSchema.safeParse(row.bundleJson);
+  // (with its validated `_meta` slot, part of the shared FE contract), never
+  // a partial document.
+  const parsed = EvidenceBundleResponseSchema.safeParse(row.bundleJson);
   if (!parsed.success) {
     return apiError(
       "SCHEMA_DRIFT",

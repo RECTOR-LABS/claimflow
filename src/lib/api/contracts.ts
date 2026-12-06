@@ -303,6 +303,14 @@ export const EvidenceBundleResponseSchema = z.object({
   quoteCheck: EvidenceQuoteCheckSchema,
   mintCheck: EvidenceMintCheckSchema,
   corporateAction: z.array(EvidenceCorporateActionSchema),
+  // The synthetic-data extension slot (Task 36): the one permitted extra
+  // key on a stored bundle. Declared here so apiFetch consumers (evidence
+  // inspector, editor claims page) keep the synthetic label instead of
+  // silently stripping it — z.object drops unknown keys by default; the
+  // embed route reads the slot out of this same parsed contract.
+  _meta: z
+    .object({ synthetic: z.boolean(), label: z.string().optional() })
+    .optional(),
   revision: z
     .object({
       revisionPossibleBucketMs: z.array(z.number()),

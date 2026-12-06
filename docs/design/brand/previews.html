@@ -2,7 +2,8 @@
 <html lang="en">
 <!-- ClaimFlow brand previews (plan Task 39, SPEC-UIUX §12). Approval evidence for the
      Task 40 RECTOR gate; `previews-16px.png` is the committed 16px legibility capture.
-     Static, self-contained, no scripts. Token values mirror styles/tokens.css verbatim. -->
+     Static, no scripts. Token values mirror styles/tokens.css verbatim; the img column
+     embeds the committed files directly so file-level defects surface at the gate. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,7 +45,7 @@
   header p { margin: 0 0 2rem; color: var(--foreground); opacity: 0.72; }
   .panel { border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
   .panel > h2 { font-size: 0.8rem; font-weight: 600; margin: 0 0 1rem; letter-spacing: 0.02em; }
-  .asset { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem 1rem; align-items: start;
+  .asset { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.75rem 1rem; align-items: start;
     padding: 0.9rem 0; border-top: 1px solid var(--border); }
   .asset:first-of-type { border-top: 0; }
   .asset h3 { margin: 0; font-size: 0.85rem; font-weight: 600; }
@@ -67,7 +68,8 @@
      themes at 16px / 32px / native. All ink is <code>currentColor</code>; the check-rule
      accent carries <code>class="cf-accent"</code> and is tinted via CSS only (brand quad
      only, per SPEC-UIUX §12). 16px legibility of mark, monogram and lockup is the §12 hard
-     requirement; the committed capture is <code>previews-16px.png</code>.</p>
+     requirement; the committed capture is <code>previews-16px.png</code>. The img column
+     embeds the committed files directly, so file-level defects surface here.</p>
 </header>
 <svg class="defs" aria-hidden="true">
   <defs>
@@ -92,6 +94,7 @@
         <figure><svg height="16" width="16" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="32" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="24" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/mark.svg" height="24" width="24" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset">
@@ -100,6 +103,7 @@
         <figure><svg height="16" width="105.66" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="211.33" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="158.5" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/wordmark.svg" height="24" width="158.5" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset">
@@ -108,6 +112,7 @@
         <figure><svg height="16" width="79.3" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="158.61" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="118.96" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/lockup-horizontal.svg" height="24" width="118.96" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset tint">
@@ -133,6 +138,7 @@
         <figure><svg height="16" width="16" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="32" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="24" aria-label="ClaimFlow mark"><use href="#cf-mark"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/mark-dark.svg" height="24" width="24" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset">
@@ -141,6 +147,7 @@
         <figure><svg height="16" width="105.66" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="211.33" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="158.5" aria-label="ClaimFlow wordmark"><use href="#cf-wordmark"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/wordmark-dark.svg" height="24" width="158.5" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset">
@@ -149,6 +156,7 @@
         <figure><svg height="16" width="79.3" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>16px</figcaption></figure>
         <figure><svg height="32" width="158.61" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>32px</figcaption></figure>
         <figure><svg height="24" width="118.96" aria-label="ClaimFlow horizontal lockup"><use href="#cf-lockup"/></svg><figcaption>native</figcaption></figure>
+        <figure><img src="../../../public/brand/lockup-horizontal-dark.svg" height="24" width="118.96" alt=""><figcaption>img</figcaption></figure>
       </div>
   </div>
   <div class="asset tint">

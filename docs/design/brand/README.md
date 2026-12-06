@@ -17,7 +17,7 @@ that approval.
 | `public/brand/mark.svg` | Layered-evidence mark — three offset claim layers, the top layer carrying a single check-rule accent. 24×24 grid. |
 | `public/brand/wordmark.svg` | "ClaimFlow" as glyph outlines converted from Source Serif 4 Regular (the display face, §11.7), sentence-cased, tight tracking baked into the spacing. |
 | `public/brand/lockup-horizontal.svg` | Mark + wordmark on one 24-unit baseline. |
-| `public/brand/mark-dark.svg`, `wordmark-dark.svg`, `lockup-horizontal-dark.svg` | Same geometry with the dark-theme ink (`oklch(0.93 0.007 85)` → `#EAE8E3`) baked at the SVG root, so `<img>` embedding on dark ground renders correctly. |
+| `public/brand/mark-dark.svg`, `wordmark-dark.svg`, `lockup-horizontal-dark.svg` | Same geometry with the dark-theme ink (`oklch(0.93 0.007 85)` → `#EAE8E3`) baked at the SVG root, so every `currentColor` child — mark paths and wordmark group alike — resolves to it in `<img>` documents on dark ground. The hex is the exact 8-bit sRGB conversion (Ottosson constants, cross-checked against colorjs.io and culori). |
 
 ## Construction
 
@@ -59,6 +59,9 @@ that approval.
 ## Review evidence
 
 - `previews.html` — all six assets at 16px / 32px / native against both token
-  themes, plus the brand-quad tint demo (static, self-contained, no scripts).
+  themes, plus the brand-quad tint demo (static, no scripts). Alongside each
+  symbol render, an `img` column embeds the committed files directly via
+  relative `<img>` references, so file-level defects (baked ink, geometry)
+  surface at the approval gate rather than being masked by the inline symbols.
 - `previews-16px.png` — Playwright capture of `previews.html` (2× scale), the
   committed legibility evidence for the Task 40 gate.

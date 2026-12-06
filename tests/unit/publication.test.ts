@@ -441,12 +441,11 @@ describe("superseded publications", () => {
     expect(pinned.evidenceBundleHash).toBe(published.evidenceBundleHash);
 
     // Both composition rows still exist, one per publication version — the
-    // superseded version is linked, never deleted.
+    // superseded version is linked, never deleted — and come back oldest
+    // first (the published row predates the seal).
     const editions = await repos.claimEditions.byClaimId(CLAIM_ID);
-    expect(editions.map((row) => row.publicationId).sort()).toEqual(
-      [published.id, pinned.id].sort(),
-    );
-    const publishedRow = editions.find((row) => row.publicationId === published.id);
+    expect(editions.map((row) => row.publicationId)).toEqual([published.id, pinned.id]);
+    const publishedRow = editions[0];
     expect(publishedRow?.evidenceBundleHash).toBe(published.evidenceBundleHash);
 
     // And the pinned head serves the same stored bundle — one bundle per
@@ -454,7 +453,53 @@ describe("superseded publications", () => {
     const stored = await repos.evidence.getByClaimId(CLAIM_ID);
     expect(stored?.bundleHash).toBe(published.evidenceBundleHash);
   });
+
+  it("composition rows come back oldest-first regardless of insertion order", async () => {
+    // The §7 contract is byClaimId ordered oldest first; the composition
+    // row carries no timestamp, so the key is the linked publication's
+    // createdAt, then version. Rows land here out of order on purpose —
+    // insertion order must not leak through (the drizzle backend joins
+    // publications for the same key).
+    const repos = createRepos("memory");
+    const early = { ...publicationRow("2026-12-01T08:00:00.000Z", 1) };
+    const late = { ...publicationRow("2026-12-01T09:00:00.000Z", 2) };
+    await repos.publications.insert(early);
+    await repos.publications.insert(late);
+    await repos.claimEditions.put(compositionRow(CLAIM_ID, late)); // newer first
+    await repos.claimEditions.put(compositionRow(CLAIM_ID, early));
+
+    const editions = await repos.claimEditions.byClaimId(CLAIM_ID);
+    expect(editions.map((row) => row.publicationId)).toEqual([early.id, late.id]);
+    expect(editions[0]?.editionId).toBe("2026-11-30"); // Monday of that week
+    expect(editions[1]?.editionId).toBe("2026-11-30");
+  });
 });
+
+/** A minimal publication row at a fixed instant and version. */
+function publicationRow(createdAt: string, version: number): Publication {
+  return {
+    id: randomUUID(),
+    claimId: CLAIM_ID,
+    version,
+    createdAt,
+    createdBy: committedReviewer(),
+    reviewStatus: PUBLISHED_LATEST_VERIFIED,
+    canonicalHtml: `<p>${version}</p>`,
+    evidenceBundleHash: "ab".repeat(32),
+    embedKind: "claim",
+  };
+}
+
+/** The composition row the publisher writes for a publication. */
+function compositionRow(claimId: string, publication: Publication) {
+  return {
+    claimId,
+    publicationId: publication.id,
+    editionId: weekStartOf(new Date(publication.createdAt)),
+    evidenceBundleHash: publication.evidenceBundleHash,
+    canonicalUrl: `${BASE_URL}/claims/${claimId}`,
+  };
+}
 
 // ——— reviewer gate ———
 

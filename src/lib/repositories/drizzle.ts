@@ -469,11 +469,19 @@ export function createDrizzleRepos(db: NeonDB): Repos {
       await db.insert(schema.claimEditions).values(row);
     },
     async byClaimId(claimId) {
-      return db
-        .select()
+      // Oldest first (§7 contract): the composition table carries no
+      // timestamp of its own, so the stable monotonic key is the linked
+      // publication's createdAt, then its version (uuid id is random).
+      const rows = await db
+        .select({ edition: schema.claimEditions })
         .from(schema.claimEditions)
+        .innerJoin(
+          schema.publications,
+          eq(schema.claimEditions.publicationId, schema.publications.id),
+        )
         .where(eq(schema.claimEditions.claimId, claimId))
-        .orderBy(asc(schema.claimEditions.id));
+        .orderBy(asc(schema.publications.createdAt), asc(schema.publications.version));
+      return rows.map((row) => row.edition);
     },
   };
 

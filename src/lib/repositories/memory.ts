@@ -381,8 +381,17 @@ export function createMemoryRepos(): Repos {
       claimEditionsByClaimId.set(row.claimId, list);
     },
     async byClaimId(claimId: string) {
+      // Oldest first (§7 contract, same key as the drizzle backend): the
+      // linked publication's createdAt, then its version — insertion order
+      // is not trusted.
       const list = claimEditionsByClaimId.get(claimId) ?? [];
-      return clone(list);
+      const ordered = [...list].sort((a, b) => {
+        const pa = publicationsById.get(a.publicationId);
+        const pb = publicationsById.get(b.publicationId);
+        const byCreatedAt = (pa?.createdAt ?? "").localeCompare(pb?.createdAt ?? "");
+        return byCreatedAt !== 0 ? byCreatedAt : (pa?.version ?? 0) - (pb?.version ?? 0);
+      });
+      return clone(ordered);
     },
   } satisfies Repos["claimEditions"];
 

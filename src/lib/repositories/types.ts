@@ -214,7 +214,11 @@ export type CorporateActionRepo = {
  * publication keeps its row — the link, not a tombstone). */
 export type ClaimEditionsRepo = {
   put(row: ClaimEditionInsert): Promise<void>;
-  /** The claim's composition rows, oldest first. */
+  /**
+   * The claim's composition rows, oldest first — ordered by the linked
+   * publication's `createdAt`, then its version (the composition row
+   * carries no timestamp of its own, and row ids are random uuids).
+   */
   byClaimId(claimId: string): Promise<ClaimEdition[]>;
 };
 

@@ -54,9 +54,9 @@ export class ReviewerNotNamedError extends PublicationError {}
  * was never approved; the originality gate is the approve route. */
 export class NoPublicationHeadError extends PublicationError {}
 
-/** Thrown when a pin is attempted over an existing publication head, or
- * any publish over a pinned head — pinned publications are byte-for-byte
- * immutable and seal the claim's publication chain. */
+/** Thrown when a pin is attempted over an already-pinned head — pinned
+ * publications are byte-for-byte immutable. (A latest-verified publish
+ * over any head — pinned or not — throws {@link NotNewEvaluationError}.) */
 export class PinnedImmutableError extends PublicationError {}
 
 /** Thrown when a latest-verified attempt targets a claim that already has

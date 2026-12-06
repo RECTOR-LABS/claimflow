@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as schema from "@/lib/db/schema";
 import { withLease as withDbLease } from "@/lib/repositories/drizzle";
 import { withLease } from "@/lib/repositories/memory";
 import {
@@ -399,5 +400,22 @@ describe("persistence snapshots (memory)", () => {
     for (const snapshot of snapshots) await repos.paths.append(snapshot);
     expect(await repos.paths.last(2, "hash-1")).toEqual(snapshots.slice(1));
     expect(await repos.paths.last(5, "hash-2")).toEqual([]);
+  });
+});
+
+describe("base_hour column boundary (int8 → JS number)", () => {
+  it("base_hour columns map postgres int8 strings to the JS number the anchor requires", () => {
+    // postgres.js delivers int8 as a string by default; a string baseHour
+    // would silently break the §7.2 anchor — `bucketMs === baseHour`
+    // (path.ts/median.ts) and the cohortHash recompute (drift check,
+    // revisions scan) compare strictly and would never match. The columns
+    // are therefore bigint `mode: "number"` (PgBigInt53), whose
+    // mapFromDriverValue converts at the single read boundary.
+    for (const column of [schema.claims.baseHour, schema.cohorts.baseHour]) {
+      expect(column.columnType).toBe("PgBigInt53");
+      const mapped = column.mapFromDriverValue("1796632800000");
+      expect(mapped).toBe(1_796_632_800_000);
+      expect(Number.isSafeInteger(mapped)).toBe(true);
+    }
   });
 });

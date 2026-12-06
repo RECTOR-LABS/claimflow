@@ -16,6 +16,8 @@ import {
   type CohortInsert,
   type CorporateActionCheck,
   type CorporateActionCheckInsert,
+  type ClaimEdition,
+  type ClaimEditionInsert,
   type Edition,
   type EditionInsert,
   type EvidenceBundle,
@@ -86,6 +88,7 @@ export function createMemoryRepos(): Repos {
   const issuersById = new Map<string, IssuerInsert>();
   const issuerTokensByCoinId = new Map<string, IssuerTokenInsert>();
   const actionChecksByIssuer = new Map<string, CorporateActionCheck[]>();
+  const claimEditionsByClaimId = new Map<string, ClaimEdition[]>();
 
   const watchlistRepo: WatchlistRepo = {
     async upsert(entry) {
@@ -365,6 +368,33 @@ export function createMemoryRepos(): Repos {
     },
   } satisfies Repos["corporateActions"];
 
+  const claimEditionsRepo = {
+    async put(row: ClaimEditionInsert) {
+      const { id, ...rest } = row;
+      const list = claimEditionsByClaimId.get(row.claimId) ?? [];
+      list.push(
+        clone({
+          ...rest,
+          id: id ?? randomUUID(),
+        }),
+      );
+      claimEditionsByClaimId.set(row.claimId, list);
+    },
+    async byClaimId(claimId: string) {
+      // Oldest first (§7 contract, same key as the drizzle backend): the
+      // linked publication's createdAt, then its version — insertion order
+      // is not trusted.
+      const list = claimEditionsByClaimId.get(claimId) ?? [];
+      const ordered = [...list].sort((a, b) => {
+        const pa = publicationsById.get(a.publicationId);
+        const pb = publicationsById.get(b.publicationId);
+        const byCreatedAt = (pa?.createdAt ?? "").localeCompare(pb?.createdAt ?? "");
+        return byCreatedAt !== 0 ? byCreatedAt : (pa?.version ?? 0) - (pb?.version ?? 0);
+      });
+      return clone(ordered);
+    },
+  } satisfies Repos["claimEditions"];
+
   return {
     watchlist: watchlistRepo,
     cohorts: cohortsRepo,
@@ -380,6 +410,7 @@ export function createMemoryRepos(): Repos {
     paths: pathsRepo,
     issuers: issuersRepo,
     corporateActions: corporateActionsRepo,
+    claimEditions: claimEditionsRepo,
   };
 }
 

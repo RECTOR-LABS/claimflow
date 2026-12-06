@@ -18,3 +18,13 @@ export const MIN_BUCKETS = 100;
 
 /** Complete buckets required for evidence grade A (6 days of hourly buckets). */
 export const GRADE_A_BUCKETS = 144;
+
+/** Corporate-action suppression: a pending activation ≤ 24 h away (§9.2). */
+export const CORPORATE_ACTION_SUPPRESSION_MS = 24 * 3_600_000;
+
+/** xStocks documented ±15-minute interaction pause around activation (§6). */
+export const CORPORATE_ACTION_PAUSE_MS = 15 * 60_000;
+
+/** A multiplier change applied inside this window is a structural break (§6):
+ * pre/post units cannot be compared and history is never silently rebased. */
+export const CORPORATE_ACTION_BREAK_WINDOW_MS = 7 * 24 * 3_600_000;

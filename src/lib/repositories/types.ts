@@ -46,6 +46,8 @@ export type IssuerToken = typeof schema.issuerTokens.$inferSelect;
 export type IssuerTokenInsert = typeof schema.issuerTokens.$inferInsert;
 export type CorporateActionCheck = typeof schema.corporateActionChecks.$inferSelect;
 export type CorporateActionCheckInsert = typeof schema.corporateActionChecks.$inferInsert;
+export type ClaimEdition = typeof schema.claimEditions.$inferSelect;
+export type ClaimEditionInsert = typeof schema.claimEditions.$inferInsert;
 
 /**
  * What a caller writes to the watchlist (SPEC-BE §7): a `WatchlistRow`
@@ -206,6 +208,20 @@ export type CorporateActionRepo = {
   latestByIssuerId(issuerId: string): Promise<CorporateActionCheck | null>;
 };
 
+/** The §7 `claim_editions` composition row: claim + publication + edition
+ * + evidence bundle, the single judge-path output. Written by the
+ * publication service; rows are never deleted or rewritten (a superseded
+ * publication keeps its row — the link, not a tombstone). */
+export type ClaimEditionsRepo = {
+  put(row: ClaimEditionInsert): Promise<void>;
+  /**
+   * The claim's composition rows, oldest first — ordered by the linked
+   * publication's `createdAt`, then its version (the composition row
+   * carries no timestamp of its own, and row ids are random uuids).
+   */
+  byClaimId(claimId: string): Promise<ClaimEdition[]>;
+};
+
 export type Repos = {
   watchlist: WatchlistRepo;
   cohorts: CohortRepo;
@@ -221,6 +237,7 @@ export type Repos = {
   paths: PathsRepo;
   issuers: IssuerRepo;
   corporateActions: CorporateActionRepo;
+  claimEditions: ClaimEditionsRepo;
 };
 
 /**

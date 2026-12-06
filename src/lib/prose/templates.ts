@@ -9,6 +9,33 @@ import { formatPct, formatRobustScore } from "@/lib/format";
 // claim sentence the single source.
 
 /**
+ * The claim fields the weekly note substitutes — a structural subset of
+ * both the pipeline's `ClaimCandidate` and the wire `EditionClaim`, so the
+ * renderer runs unchanged over stored drafts and API payloads alike.
+ */
+export type WeeklyNoteClaim = {
+  claimSentence: string;
+  currentDivergence: number;
+  baseHour: number;
+  cohortHash: string;
+  peerCount: number;
+  rwaName: string;
+  medianDivergence: number;
+  mad: number;
+  evidenceGrade: "A" | "B";
+};
+
+/**
+ * The draft shape the weekly note reads. `kind`/`claim` are enforced at
+ * runtime (fail closed); rejections never enter a claim note.
+ */
+export type WeeklyNoteDraft = {
+  weekStart: string;
+  kind: string;
+  claim?: WeeklyNoteClaim | null;
+};
+
+/**
  * Prohibited in published copy (PRD §11, verbatim list). The editorial
  * vocabulary replaces these with dislocation / divergence / path
  * difference; templates never emit them.
@@ -61,4 +88,57 @@ export function renderClaimSentence(claim: ClaimSentenceInput): string {
     `$100 Solana quote agreed within tolerance. This is a dislocation to ` +
     `investigate, not a trading instruction.`
   );
+}
+
+/** The methodology link every edition carries (SPEC-UIUX §4 navigation). */
+export const METHODOLOGY_LINK = "[Read the methodology](/methodology)";
+
+/**
+ * The edition title, single-sourced: the weekly note's `#` heading and the
+ * no-claim page's h1 render the same line, so the two editions read alike.
+ */
+export function editionTitle(weekStart: string): string {
+  return `ClaimFlow weekly edition — ${weekStart}`;
+}
+
+/** The attribution line (SPEC-FE §7): market data credited inline. */
+export const ATTRIBUTION_LINE =
+  "Price data provided by [CoinGecko](https://www.coingecko.com/en/api/)";
+
+/**
+ * The §9.5 weekly note (plan Task 30): edition title, the stored claim
+ * sentence quoted verbatim — the single source the pipeline serves, never
+ * re-rendered or edited here — then the divergence paragraph over the
+ * computed fields, methodology link, attribution line. Template-only and
+ * deterministic over the stored draft; a draft that is not a claim edition
+ * is a caller bug and fails closed.
+ */
+export function renderWeeklyNote(draft: WeeklyNoteDraft): string {
+  const claim = draft.claim;
+  if (draft.kind !== "claim" || claim === undefined || claim === null) {
+    throw new RangeError("renderWeeklyNote requires a claim edition draft");
+  }
+  const direction = claim.currentDivergence < 0 ? "below" : "above";
+  const divergence =
+    `The path difference is measured from the shared base hour ` +
+    `(hour ${claim.baseHour} UTC) over the cohort frozen as \`${claim.cohortHash}\`. ` +
+    `The target's cumulative path divergence was ` +
+    `${formatPct(Math.abs(claim.currentDivergence))} ${direction} the median ` +
+    `path of ${claim.peerCount} other wrappers for the same ${claim.rwaName}; ` +
+    `the cohort median path divergence was ` +
+    `${formatPct(Math.abs(claim.medianDivergence))}, with a median absolute ` +
+    `deviation of ${formatPct(claim.mad)}. The departure is reported as a ` +
+    `robust score, not a probability. Evidence grade: ${claim.evidenceGrade}.`;
+  return [
+    `# ${editionTitle(draft.weekStart)}`,
+    "",
+    claim.claimSentence,
+    "",
+    divergence,
+    "",
+    METHODOLOGY_LINK,
+    "",
+    ATTRIBUTION_LINE,
+    "",
+  ].join("\n");
 }

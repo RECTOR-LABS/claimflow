@@ -1,16 +1,22 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { z } from "zod";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
+import {
+  editorialReviewerName,
+  publishClaim,
+  readReviewerRoster,
+  type PublishDeps,
+} from "@/lib/pipeline/publish";
+import type { EvidenceBundleInput } from "@/lib/evidence/bundle";
 import type { Publication } from "@/lib/repositories/types";
 import type { EditorCookieStore } from "@/lib/session";
 
 // The editor handlers' dependency seam (plan Task 17). Every mutating
 // editor route takes an injected {@link EditorApiDeps}; Next never passes
 // it, tests always do — mirroring src/lib/api/runtime.ts. The publish port
-// is the Task 29 publication service: until that task wires the real
-// implementation into {@link editorApiDeps}, the production binding throws
-// on first use instead of silently no-oping (fail closed).
+// is the Task 29 publication service (src/lib/pipeline/publish.ts) behind
+// {@link publishPort}; production binds the pooled-Neon repos and the
+// committed G7 roster, and its evaluation-context loader fails closed
+// loudly until a persisted context source exists (the publication service
+// documents the seam).
 
 /**
  * The publication actions the §11.2 handlers drive (§9.3). Task 29's
@@ -35,24 +41,7 @@ export type EditorApiDeps = ApiDeps & {
   cookieStore?: EditorCookieStore;
 };
 
-/** The originality rubric contract (§11.2): 5 questions × 0–2. */
-export const ORIGINALITY_RUBRIC = {
-  questions: 5,
-  scale: { min: 0, max: 2 },
-  publishMinTotal: 8,
-  forbidZeroAnswers: true,
-} as const;
-
-const ReviewerRosterSchema = z.object({
-  reviewers: z
-    .array(
-      z.object({
-        role: z.enum(["arithmetic", "solana", "editorial"]),
-        name: z.string().min(1),
-      }),
-    )
-    .min(1),
-});
+export { ORIGINALITY_RUBRIC } from "@/lib/editor/rubric";
 
 /**
  * The editorial reviewer from the committed G7 roster. Throws when the
@@ -60,43 +49,47 @@ const ReviewerRosterSchema = z.object({
  * publication without a named reviewer (gate G7, fail closed).
  */
 export function readEditorialReviewer(): string {
-  const raw = readFileSync(
-    path.join(process.cwd(), "evidence", "day-1", "g7-reviewers.json"),
-    "utf8",
-  );
-  const roster = ReviewerRosterSchema.parse(JSON.parse(raw));
-  const editorial = roster.reviewers.find((entry) => entry.role === "editorial");
-  if (editorial === undefined || editorial.name.trim().length === 0) {
-    throw new Error(
-      "G7 roster names no editorial reviewer — publication fails closed (no reviewer, no publication).",
-    );
-  }
-  return editorial.name;
+  return editorialReviewerName(readReviewerRoster());
 }
 
 /**
- * The production publish binding until Task 29 lands the real publication
- * service and re-points this at `publishClaim`. A route that reaches the
- * port gets a loud failure, never a quiet one.
+ * The production evaluation-context loader. The pipeline holds a claim's
+ * evaluation context (the rendered candidate plus the Task 13 bundle
+ * inputs) in memory during its run and nothing persists it yet, so a
+ * route-driven publish of a pipeline claim cannot reconstruct one — this
+ * fails closed loudly rather than fabricating a bundle. Offline callers
+ * that DO hold the context (the seed script, tests) build their own
+ * {@link PublishDeps} and pass it straight to the publication service.
  */
-const unwiredPublishPort: PublishPort = {
-  publishLatestVerified() {
-    throw new Error(
-      "PublishPort is not wired yet: Task 29 (src/lib/pipeline/publish.ts) supplies the publication service.",
-    );
-  },
-  publishPinned() {
-    throw new Error(
-      "PublishPort is not wired yet: Task 29 (src/lib/pipeline/publish.ts) supplies the publication service.",
-    );
-  },
-};
+function productionEvaluationContext(claimId: string): Promise<EvidenceBundleInput> {
+  return Promise.reject(
+    new Error(
+      `no persisted evaluation context for ${claimId}: the evaluation's bundle inputs ` +
+        "are not stored yet, so the editor port cannot rebuild the evidence bundle " +
+        "(publication contexts reach publishClaim through PublishDeps.evaluation)",
+    ),
+  );
+}
+
+/** The real publication service behind the §11.2 routes (plan Task 29). */
+export function publishPort(deps: PublishDeps): PublishPort {
+  return {
+    publishLatestVerified(claimId, editor) {
+      return publishClaim(claimId, "latest-verified", editor, deps);
+    },
+    publishPinned(claimId, editor) {
+      return publishClaim(claimId, "pinned", editor, deps);
+    },
+  };
+}
 
 /** Build the real editor dependency set: pooled Neon repos + the G7 roster. */
 export function editorApiDeps(): EditorApiDeps {
+  const { repos, healthProbe } = apiDeps();
   return {
-    ...apiDeps(),
-    publish: unwiredPublishPort,
+    repos,
+    healthProbe,
+    publish: publishPort({ repos, evaluation: productionEvaluationContext }),
     editorialReviewer: async () => readEditorialReviewer(),
   };
 }

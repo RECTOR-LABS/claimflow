@@ -371,6 +371,8 @@ async function discoverMember(
     cohortHash: frozen.cohortHash,
     canonicalId: row.rwaId,
     issuerTokenIds: approved.map((member) => member.coinId).sort(),
+    // Epoch-ms full precision — the column is bigint (mode "number");
+    // never truncate to fit a narrower scale.
     baseHour,
     formulaVersion: FORMULA_VERSION,
     createdAt: now().toISOString(),

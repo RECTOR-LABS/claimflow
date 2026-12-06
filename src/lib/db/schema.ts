@@ -115,7 +115,11 @@ export const cohorts = pgTable("cohorts", {
   cohortHash: text("cohort_hash").primaryKey(),
   canonicalId: text("canonical_id").notNull(),
   issuerTokenIds: jsonb("issuer_token_ids").$type<string[]>().notNull(),
-  baseHour: integer("base_hour").notNull(),
+  // The frozen §7.2 base hour in full epoch-ms precision (int4 overflows):
+  // `mode: "number"` maps postgres's int8 string back to the JS number the
+  // BucketSeries anchor requires (`bucketMs === baseHour`, path.ts/median.ts)
+  // and the cohortHash recomputation reads (drift check, revisions scan).
+  baseHour: bigint("base_hour", { mode: "number" }).notNull(),
   formulaVersion: text("formula_version").notNull(),
   createdAt: text("created_at").notNull(),
   completeBucketCount: integer("complete_bucket_count").notNull(),
@@ -197,7 +201,10 @@ export const claims = pgTable("claims", {
   issuerId: text("issuer_id").notNull(),
   formulaVersion: text("formula_version").notNull(),
   cohortHash: text("cohort_hash").notNull(),
-  baseHour: integer("base_hour").notNull(),
+  // Same epoch-ms bigint convention as cohorts.base_hour above: the claim's
+  // pinned base hour must stay a JS number for the bundle anchor
+  // (`bucketMs === baseHour`) to recompute.
+  baseHour: bigint("base_hour", { mode: "number" }).notNull(),
   asOf: text("as_of").notNull(),
   completedAt: text("completed_at").notNull(),
   sign: claimSignEnum("sign").notNull(),

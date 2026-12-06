@@ -544,6 +544,8 @@ async function freezeCohortForEvaluation(
     cohortHash: frozen.cohortHash,
     canonicalId: rwaId,
     issuerTokenIds: selected.map((member) => member.coinId).sort(),
+    // Epoch-ms full precision — the columns are bigint (mode "number");
+    // never truncate to fit a narrower scale.
     baseHour,
     formulaVersion: FORMULA_VERSION,
     createdAt: deps.now().toISOString(),
@@ -1058,6 +1060,8 @@ async function evaluateResolvedMember(
     issuerId: claim.issuerId,
     formulaVersion: claim.formulaVersion,
     cohortHash: claim.cohortHash,
+    // Epoch-ms full precision — claims.base_hour is bigint (mode "number");
+    // never truncate to fit a narrower scale.
     baseHour: claim.baseHour,
     asOf: claim.asOf,
     completedAt: claim.completedAt,

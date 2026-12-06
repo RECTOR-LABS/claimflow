@@ -1,11 +1,7 @@
 import { z } from "zod";
 import { auditMutation, editorError, namedEditorialReviewer, parseJson } from "@/lib/editor/http";
 import { guard } from "@/lib/editor/guard";
-import {
-  NotNewEvaluationError,
-  PinnedImmutableError,
-  ReviewerNotNamedError,
-} from "@/lib/pipeline/publish";
+import { NotNewEvaluationError, ReviewerNotNamedError } from "@/lib/pipeline/publish";
 import { ORIGINALITY_RUBRIC, editorApiDeps, type EditorApiDeps } from "@/lib/editor/port";
 import type { OriginalityScore, Publication } from "@/lib/repositories/types";
 
@@ -93,7 +89,7 @@ export async function POST(
       entityId: claimId,
       before: claim,
     });
-    if (error instanceof NotNewEvaluationError || error instanceof PinnedImmutableError) {
+    if (error instanceof NotNewEvaluationError) {
       return editorError(409, "ALREADY_PUBLISHED", error.message);
     }
     if (error instanceof ReviewerNotNamedError) {

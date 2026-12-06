@@ -3,6 +3,7 @@ import { guard } from "@/lib/editor/guard";
 import {
   ClaimNotFoundError,
   ClaimNotVerifiedError,
+  NoPublicationHeadError,
   PinnedImmutableError,
   ReviewerNotNamedError,
 } from "@/lib/pipeline/publish";
@@ -33,7 +34,7 @@ export async function POST(
   } catch (error) {
     // The publication service's designed rejections answer with their own
     // codes; anything else is a service failure. Nothing was written.
-    if (error instanceof ClaimNotFoundError) {
+    if (error instanceof ClaimNotFoundError || error instanceof NoPublicationHeadError) {
       return editorError(404, "NOT_FOUND", error.message);
     }
     if (error instanceof ClaimNotVerifiedError) {

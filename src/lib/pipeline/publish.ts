@@ -17,21 +17,23 @@ import type {
 } from "@/lib/repositories/types";
 
 // Publication service (plan Task 29, SPEC-BE §9.3): the §9.3 state machine
-// over immutable publication versions. A VERIFIED candidate becomes either
-// a `PUBLISHED_PINNED` publication (byte-for-byte immutable: the claim's
-// publication head exists, or is pinned, and no call ever rewrites it — the
-// repository exposes no update path) or a `PUBLISHED_LATEST_VERIFIED`
-// version. A new version — and its own asOf — comes only from a NEW
-// VERIFIED evaluation: the context's source-call manifest must be live
-// (beyond-window STALE_CACHE cannot create a new live claim, §4.3/§9.2)
-// and its asOf must differ from the head bundle's; re-approval of the same
-// evaluation is a cache refresh, not a version. Superseded publications
-// are linked (each bundle chains to the previous publication's bundleHash,
-// and every version keeps its §7 claim_editions composition row), never
-// deleted or rewritten. Every publish reads the committed G7 roster
+// over immutable publication versions. One publication head exists per
+// claimId — a VERIFIED candidate becomes the claim's single
+// `PUBLISHED_LATEST_VERIFIED` publication (v1), and `pinned` seals that
+// head with a new publication row carrying the head's canonical HTML
+// bytes verbatim (byte-for-byte immutable). Nothing ever rewrites or
+// deletes a publication row; the repository exposes no update path, and
+// superseded publications stay linked through their §7 claim_editions
+// composition rows. A new VERIFIED evaluation mints a NEW claimId (the id
+// encodes the bucket), so per-claimId content never changes — the claim
+// serves its bundle at `/evidence/{claimId}.json` under immutable cache
+// headers, and per-claimId republication is rejected (a cache refresh
+// never republishes). Every publish reads the committed G7 roster
 // (evidence/day-1/g7-reviewers.json): no publication without a named
 // editorial reviewer — the roster name lands in Publication.createdBy and
-// the composition row, never the caller-supplied string.
+// the composition row, never the caller-supplied string. Content creation
+// (`latest-verified`) is reached only through the rubric-gated approve
+// route; the publication service never publishes content without it.
 
 /** The closed §9.3 published review statuses a publication can carry. */
 export const PUBLISHED_PINNED = "PUBLISHED_PINNED";
@@ -48,13 +50,18 @@ export class PublicationError extends Error {}
  * closed: no publication without a named reviewer). */
 export class ReviewerNotNamedError extends PublicationError {}
 
+/** Thrown when a pin is attempted with no publication head — the claim
+ * was never approved; the originality gate is the approve route. */
+export class NoPublicationHeadError extends PublicationError {}
+
 /** Thrown when a pin is attempted over an existing publication head, or
  * any publish over a pinned head — pinned publications are byte-for-byte
  * immutable and seal the claim's publication chain. */
 export class PinnedImmutableError extends PublicationError {}
 
-/** Thrown when a latest-verified attempt is not backed by a new VERIFIED
- * evaluation — the head already carries the context's asOf. */
+/** Thrown when a latest-verified attempt targets a claim that already has
+ * a publication head — publication is one per claim; a new VERIFIED
+ * evaluation mints a new claimId, and a cache refresh never republishes. */
 export class NotNewEvaluationError extends PublicationError {}
 
 /** Thrown when the evaluation context is backed by beyond-window cached
@@ -125,12 +132,31 @@ export type PublishDeps = {
 };
 
 /**
- * Publish a VERIFIED claim per §9.3. Builds the evidence bundle (chained
- * to the previous publication's bundleHash), stores it, renders the
- * canonical HTML from the evaluation's computed values (template-only,
- * ADR-003 — never editor-authored numbers), inserts the publication row,
- * writes the §7 claim_editions composition row for the publication's ISO
- * week, and audits `publication.publish`.
+ * Publish a VERIFIED claim per §9.3. One publication head exists per
+ * claimId — the `/evidence/{claimId}.json` URL serves the head bundle
+ * under immutable cache headers, so content at a claim address can never
+ * change:
+ *
+ * - `latest-verified` creates the claim's publication (v1,
+ *   `PUBLISHED_LATEST_VERIFIED`): builds the evidence bundle (chain link
+ *   from the context's `previousBundleHash`, e.g. a §9.4 revision chain),
+ *   stores it, renders the canonical HTML from the evaluation's computed
+ *   values (template-only, ADR-003 — never editor-authored numbers), and
+ *   writes the §7 claim_editions composition row. The freshness gate
+ *   (§4.3/§9.2: beyond-window STALE_CACHE cannot create a new live claim)
+ *   runs before any write. The originality rubric gate is the approve
+ *   route upstream — this service never publishes content without it.
+ * - `pinned` seals the existing `PUBLISHED_LATEST_VERIFIED` head: a new
+ *   publication row whose canonical HTML is the head's bytes verbatim
+ *   (byte-for-byte immutable) and whose `evidenceBundleHash` names the
+ *   same stored bundle — no new content, so no evaluation context is
+ *   needed and no new bundle row is written. Pinning without a head
+ *   throws {@link NoPublicationHeadError} (approve first); pinning an
+ *   already-pinned head throws {@link PinnedImmutableError}.
+ *
+ * Both modes stamp the roster reviewer as `createdBy`, keep a
+ * claim_editions composition row per publication version (superseded
+ * publications are linked, never deleted), and audit `publication.publish`.
  */
 export async function publishClaim(
   claimId: string,
@@ -151,6 +177,60 @@ export async function publishClaim(
     );
   }
 
+  const latest = await deps.repos.publications.latestByClaimId(claimId);
+  const now = (deps.now ?? (() => new Date()))();
+  const createdAt = now.toISOString();
+
+  if (mode === "pinned") {
+    if (latest === null) {
+      throw new NoPublicationHeadError(
+        `${claimId} has no publication head to pin — approve the claim first (the originality gate is the approve route).`,
+      );
+    }
+    if (latest.reviewStatus === PUBLISHED_PINNED) {
+      throw new PinnedImmutableError(
+        `${claimId}'s publication head is already pinned; a pinned publication is byte-for-byte immutable.`,
+      );
+    }
+    const sealed: Publication = {
+      id: randomUUID(),
+      claimId,
+      version: latest.version + 1,
+      createdAt,
+      createdBy: reviewer,
+      reviewStatus: PUBLISHED_PINNED,
+      // Byte-for-byte: the pinned row preserves the published content's
+      // exact bytes — no re-render, no new bundle.
+      canonicalHtml: latest.canonicalHtml,
+      evidenceBundleHash: latest.evidenceBundleHash,
+      embedKind: latest.embedKind,
+    };
+    await deps.repos.publications.insert(sealed satisfies PublicationInsert);
+    await deps.repos.claimEditions.put({
+      claimId,
+      publicationId: sealed.id,
+      editionId: weekStartOf(now),
+      evidenceBundleHash: sealed.evidenceBundleHash,
+      canonicalUrl: `${requireEnv("PUBLIC_BASE_URL")}/claims/${claimId}`,
+    });
+    await deps.repos.audits.append({
+      actor: reviewer,
+      action: "publication.publish",
+      entityType: "publication",
+      entityId: sealed.id,
+      at: createdAt,
+      beforeHash: latest.evidenceBundleHash,
+      afterHash: sealed.evidenceBundleHash,
+    });
+    return sealed;
+  }
+
+  if (latest !== null) {
+    throw new NotNewEvaluationError(
+      `${claimId} already has a publication head; publication is one per claim — a new VERIFIED evaluation mints a new claimId, and a cache refresh never republishes.`,
+    );
+  }
+
   const context = await deps.evaluation(claimId);
   if (context.claim.claimId !== claimId) {
     throw new Error(
@@ -166,36 +246,9 @@ export async function publishClaim(
     );
   }
 
-  const latest = await deps.repos.publications.latestByClaimId(claimId);
-  let version = 1;
-  let previousBundleHash: string | undefined;
-  if (latest !== null) {
-    if (mode === "pinned" || latest.reviewStatus === PUBLISHED_PINNED) {
-      throw new PinnedImmutableError(
-        mode === "pinned"
-          ? `${claimId} already has a publication head; a pinned publication is byte-for-byte immutable.`
-          : `${claimId}'s publication head is pinned; a pinned publication is byte-for-byte immutable and cannot gain versions.`,
-      );
-    }
-    const previous = await deps.repos.evidence.getByClaimId(claimId);
-    if (previous === null) {
-      throw new Error(
-        `publication head for ${claimId} has no stored evidence bundle to chain from`,
-      );
-    }
-    const previousAsOf = (previous.bundleJson as EvidenceBundleV1).claim.asOf;
-    if (context.claim.asOf === previousAsOf) {
-      throw new NotNewEvaluationError(
-        `${claimId}'s head already carries this evaluation (asOf ${previousAsOf}); a new version comes only from a new VERIFIED evaluation, never from a cache refresh.`,
-      );
-    }
-    version = latest.version + 1;
-    previousBundleHash = latest.evidenceBundleHash;
-  }
-
-  const now = (deps.now ?? (() => new Date()))();
-  const createdAt = now.toISOString();
-
+  // The bundle chain link arrives with the evaluation context (e.g. a
+  // §9.4 revision republication linking its prior version's bundle).
+  const previousBundleHash = context.previousBundleHash;
   const bundle = buildEvidenceBundle({ ...context, previousBundleHash });
   await deps.repos.evidence.put({
     claimId,
@@ -205,22 +258,20 @@ export async function publishClaim(
     createdAt,
   });
 
-  const reviewStatus: PublicationReviewStatus =
-    mode === "pinned" ? PUBLISHED_PINNED : PUBLISHED_LATEST_VERIFIED;
   const publication: Publication = {
     id: randomUUID(),
     claimId,
-    version,
+    version: 1,
     createdAt,
     createdBy: reviewer,
-    reviewStatus,
+    reviewStatus: PUBLISHED_LATEST_VERIFIED,
     canonicalHtml: renderCanonicalHtml({
       claim: context.claim,
       bundle,
       createdAt,
       reviewer,
-      reviewStatus,
-      version,
+      reviewStatus: PUBLISHED_LATEST_VERIFIED,
+      version: 1,
     }),
     evidenceBundleHash: bundle.bundleHash,
     embedKind: "claim",
@@ -243,7 +294,7 @@ export async function publishClaim(
     entityType: "publication",
     entityId: publication.id,
     at: createdAt,
-    beforeHash: latest === null ? null : latest.evidenceBundleHash,
+    beforeHash: null,
     afterHash: bundle.bundleHash,
   });
 

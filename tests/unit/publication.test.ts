@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GET as evidenceGET } from "@/app/api/evidence/[claimId]/route";
 import { POST as approvePOST } from "@/app/api/editor/claims/[id]/approve/route";
 import { POST as loginPOST } from "@/app/api/editor/login/route";
+import { POST as pinPOST } from "@/app/api/editor/publications/[id]/pin/route";
 import { exportEvidence, type PublishedBundleRow } from "../../scripts/export-evidence";
 import { canonicalBundleHash, type EvidenceBundleInput, type EvidenceBundleV1 } from "@/lib/evidence/bundle";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
@@ -14,6 +15,7 @@ import { publishPort, type EditorApiDeps } from "@/lib/editor/port";
 import { renderClaimSentence } from "@/lib/prose/templates";
 import {
   editorialReviewerName,
+  NoPublicationHeadError,
   NotNewEvaluationError,
   PinnedImmutableError,
   PUBLISHED_LATEST_VERIFIED,
@@ -28,7 +30,12 @@ import {
 import type { ClaimCandidate } from "@/lib/pipeline/evaluate";
 import { weekStartOf } from "@/lib/pipeline/watchlist";
 import { resetRateLimits } from "@/lib/api/rate-limit";
-import { createRepos, type ClaimInsert, type Repos } from "@/lib/repositories/types";
+import {
+  createRepos,
+  type ClaimInsert,
+  type Publication,
+  type Repos,
+} from "@/lib/repositories/types";
 import type { MintCheck } from "@/lib/solana";
 import type { BucketSeries, PricePoint } from "@/lib/formula/path";
 import { buildBuckets } from "@/lib/formula/path";
@@ -318,21 +325,41 @@ describe("pinned publication", () => {
     seedClaim(repos);
     const context = fixtureContext();
 
-    const first = await publishClaim(CLAIM_ID, "pinned", committedReviewer(), publishDeps(repos, context));
-    expect(first.version).toBe(1);
-    expect(first.reviewStatus).toBe(PUBLISHED_PINNED);
-    expect(first.createdBy).toBe(committedReviewer());
+    // The §11.2 flow: approve publishes the head, pin seals it.
+    const published = await publishClaim(
+      CLAIM_ID,
+      "latest-verified",
+      committedReviewer(),
+      publishDeps(repos, context),
+    );
+    const pinned = await publishClaim(CLAIM_ID, "pinned", committedReviewer(), publishDeps(repos, context));
+    expect(pinned.version).toBe(2);
+    expect(pinned.reviewStatus).toBe(PUBLISHED_PINNED);
+    expect(pinned.createdBy).toBe(committedReviewer());
 
-    // The second pin attempt throws; the stored row keeps its exact bytes.
+    // The seal keeps the published content's exact bytes.
+    expect(pinned.canonicalHtml).toBe(published.canonicalHtml);
+    expect(pinned.evidenceBundleHash).toBe(published.evidenceBundleHash);
+
+    // A second pin attempt throws; the stored row keeps its exact bytes.
     await expect(
       publishClaim(CLAIM_ID, "pinned", committedReviewer(), publishDeps(repos, context)),
     ).rejects.toBeInstanceOf(PinnedImmutableError);
 
     const stored = await repos.publications.latestByClaimId(CLAIM_ID);
-    expect(stored).not.toBeNull();
-    expect(stored?.canonicalHtml).toBe(first.canonicalHtml);
-    expect(stored?.evidenceBundleHash).toBe(first.evidenceBundleHash);
-    expect(stored?.createdAt).toBe(first.createdAt);
+    expect(stored?.id).toBe(pinned.id);
+    expect(stored?.canonicalHtml).toBe(pinned.canonicalHtml);
+    expect(stored?.evidenceBundleHash).toBe(pinned.evidenceBundleHash);
+    expect(stored?.createdAt).toBe(pinned.createdAt);
+
+    // Pinning a claim that was never approved is a designed rejection —
+    // the originality gate is the approve route, so no publish bypasses it.
+    const unapproved = createRepos("memory");
+    seedClaim(unapproved);
+    await expect(
+      publishClaim(CLAIM_ID, "pinned", committedReviewer(), publishDeps(unapproved, context)),
+    ).rejects.toBeInstanceOf(NoPublicationHeadError);
+    expect(await unapproved.publications.latestByClaimId(CLAIM_ID)).toBeNull();
 
     // And there is no mutation path at all: the repository exposes no
     // update/delete — stored canonical HTML cannot be rewritten via it.
@@ -356,7 +383,8 @@ describe("latest-verified versioning", () => {
     ).rejects.toBeInstanceOf(StaleCacheEvaluationError);
     expect(await repos.publications.latestByClaimId(CLAIM_ID)).toBeNull();
 
-    // First publication of a live VERIFIED evaluation: version 1.
+    // First publication of a live VERIFIED evaluation: version 1, and the
+    // claim's one and only publication.
     const context = fixtureContext();
     const first = await publishClaim(
       CLAIM_ID,
@@ -367,32 +395,27 @@ describe("latest-verified versioning", () => {
     expect(first.version).toBe(1);
     expect(first.reviewStatus).toBe(PUBLISHED_LATEST_VERIFIED);
 
-    // Re-approval of the same evaluation is not a new evaluation — the
-    // newest publication already carries this asOf; no version is gained.
+    // Republishing the same claim is rejected — publication is one per
+    // claim id (a new VERIFIED evaluation mints a new claimId; a cache
+    // refresh never republishes) — even when the context carries a later
+    // asOf. No version is gained and the stored bundle is untouched.
     await expect(
-      publishClaim(CLAIM_ID, "latest-verified", committedReviewer(), publishDeps(repos, context)),
+      publishClaim(
+        CLAIM_ID,
+        "latest-verified",
+        committedReviewer(),
+        publishDeps(repos, fixtureContext(RUN_AT + HOUR_MS)),
+      ),
     ).rejects.toBeInstanceOf(NotNewEvaluationError);
-    expect((await repos.publications.latestByClaimId(CLAIM_ID))?.version).toBe(1);
-
-    // A NEW VERIFIED evaluation (later asOf, live calls) gains version 2
-    // with its own asOf, chained to the previous bundle hash.
-    const nextAt = RUN_AT + HOUR_MS;
-    const nextContext = fixtureContext(nextAt);
-    const second = await publishClaim(
-      CLAIM_ID,
-      "latest-verified",
-      committedReviewer(),
-      publishDeps(repos, nextContext, { now: new Date("2026-12-01T09:00:00.000Z") }),
-    );
-    expect(second.version).toBe(2);
-    expect(second.evidenceBundleHash).not.toBe(first.evidenceBundleHash);
+    const headRow = await repos.publications.latestByClaimId(CLAIM_ID);
+    expect(headRow?.version).toBe(1);
+    expect(headRow?.id).toBe(first.id);
 
     const head = await repos.evidence.getByClaimId(CLAIM_ID);
     expect(head).not.toBeNull();
     const bundle = head?.bundleJson as EvidenceBundleV1;
-    expect(bundle.claim.asOf).toBe(new Date(nextAt).toISOString());
-    expect(bundle.previousBundleHash).toBe(first.evidenceBundleHash);
-    expect(bundle.bundleHash).toBe(second.evidenceBundleHash);
+    expect(bundle.claim.asOf).toBe(new Date(RUN_AT).toISOString());
+    expect(bundle.bundleHash).toBe(first.evidenceBundleHash);
   });
 });
 
@@ -401,32 +424,35 @@ describe("superseded publications", () => {
     const repos = createRepos("memory");
     seedClaim(repos);
 
-    const first = await publishClaim(
+    // The §11.2 flow: approve publishes the head, pin seals it — the seal
+    // is a new publication row with the published bytes verbatim and the
+    // SAME bundle hash (no new content).
+    const published = await publishClaim(
       CLAIM_ID,
       "latest-verified",
       committedReviewer(),
       publishDeps(repos, fixtureContext(), { now: new Date("2026-12-01T08:00:00.000Z") }),
     );
-    const second = await publishClaim(
-      CLAIM_ID,
-      "latest-verified",
-      committedReviewer(),
-      publishDeps(repos, fixtureContext(RUN_AT + HOUR_MS), { now: new Date("2026-12-01T09:00:00.000Z") }),
-    );
+    const pinned = await publishClaim(CLAIM_ID, "pinned", committedReviewer(), publishDeps(repos, fixtureContext()));
+
+    expect(pinned.version).toBe(2);
+    expect(pinned.reviewStatus).toBe(PUBLISHED_PINNED);
+    expect(pinned.canonicalHtml).toBe(published.canonicalHtml);
+    expect(pinned.evidenceBundleHash).toBe(published.evidenceBundleHash);
 
     // Both composition rows still exist, one per publication version — the
-    // superseded version is linked through the chain, never deleted.
+    // superseded version is linked, never deleted.
     const editions = await repos.claimEditions.byClaimId(CLAIM_ID);
     expect(editions.map((row) => row.publicationId).sort()).toEqual(
-      [first.id, second.id].sort(),
+      [published.id, pinned.id].sort(),
     );
-    const firstRow = editions.find((row) => row.publicationId === first.id);
-    expect(firstRow?.evidenceBundleHash).toBe(first.evidenceBundleHash);
+    const publishedRow = editions.find((row) => row.publicationId === published.id);
+    expect(publishedRow?.evidenceBundleHash).toBe(published.evidenceBundleHash);
 
-    // And the chain links the new bundle to the superseded one.
-    const head = (await repos.evidence.getByClaimId(CLAIM_ID))?.bundleJson as EvidenceBundleV1;
-    expect(head.previousBundleHash).toBe(first.evidenceBundleHash);
-    expect(head.bundleHash).toBe(second.evidenceBundleHash);
+    // And the pinned head serves the same stored bundle — one bundle per
+    // claim, so the claim-addressed evidence URL never changes content.
+    const stored = await repos.evidence.getByClaimId(CLAIM_ID);
+    expect(stored?.bundleHash).toBe(published.evidenceBundleHash);
   });
 });
 
@@ -488,7 +514,7 @@ describe("evidence route", () => {
     seedClaim(repos);
     const publication = await publishClaim(
       CLAIM_ID,
-      "pinned",
+      "latest-verified",
       committedReviewer(),
       publishDeps(repos, fixtureContext()),
     );
@@ -531,7 +557,7 @@ describe("export script", () => {
     seedClaim(repos);
     const publication = await publishClaim(
       CLAIM_ID,
-      "pinned",
+      "latest-verified",
       committedReviewer(),
       publishDeps(repos, fixtureContext()),
     );
@@ -593,5 +619,64 @@ describe("approve route with the real publication port", () => {
     const editions = await repos.claimEditions.byClaimId(CLAIM_ID);
     expect(editions).toHaveLength(1);
     expect(editions[0]?.canonicalUrl).toBe(`${BASE_URL}/claims/${CLAIM_ID}`);
+  });
+
+  it("approve then pin seals the head byte-for-byte and records the reviewer", async () => {
+    const repos = createRepos("memory");
+    const jar = makeJar();
+    seedClaim(repos);
+
+    const deps = editorDeps(repos, jar, fixtureContext());
+    await loginPOST(editorRequest("/api/editor/login", { body: { password: PASSWORD }, jar }), undefined, deps);
+    const approved = await approvePOST(
+      editorRequest(`/api/editor/claims/${CLAIM_ID}/approve`, { body: { answers: [2, 2, 2, 2, 2] }, jar }),
+      { params: Promise.resolve({ id: CLAIM_ID }) },
+      deps,
+    );
+    const approvedBody = (await approved.json()) as { publication: Publication };
+    const publishedPublication = approvedBody.publication;
+
+    // The rubric passed upstream; the pin seals the published head.
+    const res = await pinPOST(
+      editorRequest(`/api/editor/publications/${CLAIM_ID}/pin`, { jar }),
+      { params: Promise.resolve({ id: CLAIM_ID }) },
+      deps,
+    );
+    expect(res.status).toBe(200);
+    const { publication: pinned } = (await res.json()) as { publication: Publication };
+    expect(pinned.reviewStatus).toBe(PUBLISHED_PINNED);
+    expect(pinned.version).toBe(2);
+    expect(pinned.createdBy).toBe(committedReviewer());
+    expect(pinned.canonicalHtml).toBe(publishedPublication.canonicalHtml);
+    expect(pinned.evidenceBundleHash).toBe(publishedPublication.evidenceBundleHash);
+
+    // The head is the pinned row; the evidence URL still serves the same
+    // bundle bytes.
+    const head = await repos.publications.latestByClaimId(CLAIM_ID);
+    expect(head?.id).toBe(pinned.id);
+    const stored = await repos.evidence.getByClaimId(CLAIM_ID);
+    expect(stored?.bundleHash).toBe(publishedPublication.evidenceBundleHash);
+    expect(await repos.claimEditions.byClaimId(CLAIM_ID)).toHaveLength(2);
+  });
+
+  it("pin without approve is a designed 404 — no publish bypasses the rubric", async () => {
+    const repos = createRepos("memory");
+    const jar = makeJar();
+    seedClaim(repos);
+
+    const deps = editorDeps(repos, jar, fixtureContext());
+    await loginPOST(editorRequest("/api/editor/login", { body: { password: PASSWORD }, jar }), undefined, deps);
+
+    const res = await pinPOST(
+      editorRequest(`/api/editor/publications/${CLAIM_ID}/pin`, { jar }),
+      { params: Promise.resolve({ id: CLAIM_ID }) },
+      deps,
+    );
+    expect(res.status).toBe(404);
+    const body = (await res.json()) as { error: { code: string; message: string } };
+    expect(body.error.code).toBe("NOT_FOUND");
+    expect(await repos.publications.latestByClaimId(CLAIM_ID)).toBeNull();
+    expect(await repos.evidence.getByClaimId(CLAIM_ID)).toBeNull();
+    expect(await repos.claimEditions.byClaimId(CLAIM_ID)).toEqual([]);
   });
 });

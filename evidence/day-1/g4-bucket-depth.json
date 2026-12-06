@@ -1,0 +1,39 @@
+{
+  "gate": "G4",
+  "checkedAt": "2026-12-06T07:16:13.592Z",
+  "cohortDefinition": "dossier issuers passing the §7.2 venue floors (evaluable cohort material at Day-1; only the target additionally needs a Solana deployment)",
+  "windowDays": 7,
+  "passCriteria": {
+    "minCompleteBuckets": 100,
+    "gradeABuckets": 144
+  },
+  "upstreamCalls": 21,
+  "members": [
+    {
+      "rwaId": "gold",
+      "targetIssuerId": "paxos-ecosystem",
+      "coinIds": 3,
+      "baseHour": "2026-11-29T08:00:00.000Z",
+      "completeBuckets": 168,
+      "gradeAEligible": true
+    },
+    {
+      "rwaId": "nvidia",
+      "targetIssuerId": "xstocks-ecosystem",
+      "coinIds": 7,
+      "baseHour": "2026-11-29T08:00:00.000Z",
+      "completeBuckets": 168,
+      "gradeAEligible": true
+    },
+    {
+      "rwaId": "direxion-daily-semi-bull-3x-etf",
+      "targetIssuerId": "ondo-tokenized-assets",
+      "coinIds": 2,
+      "baseHour": "2026-11-29T08:00:00.000Z",
+      "completeBuckets": 168,
+      "gradeAEligible": true
+    }
+  ],
+  "failures": [],
+  "pass": true
+}

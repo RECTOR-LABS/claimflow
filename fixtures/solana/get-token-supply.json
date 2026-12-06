@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "getTokenSupply",
+    "sanitizedParams": {
+      "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+    },
+    "capturedAt": "2026-12-06T07:51:34.334Z",
+    "pass": 2,
+    "slot": 478103938
+  },
+  "data": {
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "apiVersion": "4.5.0-rc.1",
+        "slot": 478103938
+      },
+      "value": {
+        "amount": "4922365884",
+        "decimals": 6,
+        "uiAmount": 4922.365884,
+        "uiAmountString": "4922.365884"
+      }
+    },
+    "id": "3"
+  }
+}

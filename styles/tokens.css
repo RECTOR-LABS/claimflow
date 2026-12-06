@@ -1,0 +1,211 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: ClaimFlow warm-paper journal (pinned by SPEC-UIUX §11.7)
+ * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: ink-on-warm-paper token system, serif display over Inter
+ * states: hover, focus-visible, disabled, open/closed · axes: light/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the monochrome ink brand quad on the warm-85 paper axis no dealt theme ships */
+/* Single source of truth for both themes (SPEC-FE §1.2). Shared with the embed
+ * scope as same-origin external CSS: custom properties only below the theme
+ * block — the embed never imports this file's Tailwind consumers. */
+
+:root {
+  color-scheme: light;
+
+  /* backgrounds */
+  --background: oklch(0.977 0.005 85);
+  --muted: oklch(0.951 0.006 85);
+  --subtle: oklch(0.932 0.006 85);
+  --emphasis: oklch(0.9 0.008 85);
+  --inverted: oklch(0.22 0.006 85);
+
+  /* content */
+  --foreground: oklch(0.24 0.007 85);
+  --foreground-subtle: oklch(0.45 0.008 85);
+  --foreground-muted: oklch(0.58 0.008 85);
+  --foreground-emphasis: oklch(0.16 0.006 85);
+
+  /* borders */
+  --border-subtle: oklch(0.905 0.006 85);
+  --border-default: oklch(0.87 0.007 85);
+  --border-emphasis: oklch(0.78 0.009 85);
+
+  /* brand quad — monochrome ink */
+  --primary: oklch(0.22 0.006 85);
+  --primary-emphasis: oklch(0.14 0.006 85);
+  --primary-subtle: oklch(0.93 0.007 85);
+  --primary-text: oklch(0.977 0.005 85);
+
+  /* status pairs — muted, low-chroma */
+  --info-subtle: oklch(0.95 0.02 240);
+  --info-emphasis: oklch(0.45 0.05 240);
+  --success-subtle: oklch(0.95 0.03 150);
+  --success-emphasis: oklch(0.47 0.06 150);
+  --warning-subtle: oklch(0.95 0.04 75);
+  --warning-emphasis: oklch(0.55 0.09 75);
+  --destructive-subtle: oklch(0.95 0.03 25);
+  --destructive-emphasis: oklch(0.5 0.13 25);
+
+  /* series — target ink, peer median, ink ramp, one warm accent */
+  --chart-1: oklch(0.22 0.006 85);
+  --chart-2: oklch(0.55 0.008 85);
+  --chart-3: oklch(0.35 0.007 85);
+  --chart-4: oklch(0.45 0.008 85);
+  --chart-5: oklch(0.65 0.009 85);
+  --chart-6: oklch(0.78 0.01 85);
+  --chart-7: oklch(0.6 0.09 60);
+
+  /* shadcn copy-in compatibility: stock variable names resolve onto the
+   * §11.1 vocabulary, so the added components read only declared tokens. */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--subtle);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
+  --accent: var(--subtle);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--destructive-emphasis);
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--primary);
+  --primary-foreground: var(--primary-text);
+
+  /* radii: 4px base · 10px controls · 2xl (16px) cards */
+  --radius: 4px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* backgrounds */
+  --background: oklch(0.19 0.006 85);
+  --muted: oklch(0.24 0.006 85);
+  --subtle: oklch(0.28 0.007 85);
+  --emphasis: oklch(0.32 0.008 85);
+  --inverted: oklch(0.955 0.006 85);
+
+  /* content */
+  --foreground: oklch(0.93 0.007 85);
+  --foreground-subtle: oklch(0.72 0.008 85);
+  --foreground-muted: oklch(0.6 0.008 85);
+  --foreground-emphasis: oklch(0.98 0.005 85);
+
+  /* borders */
+  --border-subtle: oklch(0.28 0.006 85);
+  --border-default: oklch(0.33 0.007 85);
+  --border-emphasis: oklch(0.45 0.009 85);
+
+  /* brand quad — ink inverted to paper */
+  --primary: oklch(0.93 0.007 85);
+  --primary-emphasis: oklch(0.98 0.005 85);
+  --primary-subtle: oklch(0.28 0.007 85);
+  --primary-text: oklch(0.19 0.006 85);
+
+  /* status pairs — dark washes, lighter emphasis for contrast */
+  --info-subtle: oklch(0.26 0.02 240);
+  --info-emphasis: oklch(0.7 0.06 240);
+  --success-subtle: oklch(0.26 0.03 150);
+  --success-emphasis: oklch(0.72 0.07 150);
+  --warning-subtle: oklch(0.27 0.04 75);
+  --warning-emphasis: oklch(0.76 0.09 75);
+  --destructive-subtle: oklch(0.26 0.05 25);
+  --destructive-emphasis: oklch(0.68 0.12 25);
+
+  /* series — ink ramp inverted for dark ground */
+  --chart-1: oklch(0.93 0.007 85);
+  --chart-2: oklch(0.6 0.008 85);
+  --chart-3: oklch(0.8 0.006 85);
+  --chart-4: oklch(0.7 0.007 85);
+  --chart-5: oklch(0.5 0.008 85);
+  --chart-6: oklch(0.4 0.009 85);
+  --chart-7: oklch(0.7 0.09 60);
+
+  /* shadcn copy-in compatibility (redeclared so aliases re-resolve here) */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--subtle);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
+  --accent: var(--subtle);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--destructive-emphasis);
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--primary);
+  --primary-foreground: var(--primary-text);
+
+  --radius: 4px;
+}
+
+@theme inline {
+  /* §11.1 vocabulary — one mapping per token */
+  --color-background: var(--background);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-emphasis: var(--emphasis);
+  --color-inverted: var(--inverted);
+  --color-foreground: var(--foreground);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-emphasis: var(--foreground-emphasis);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-emphasis: var(--border-emphasis);
+  --color-primary: var(--primary);
+  --color-primary-emphasis: var(--primary-emphasis);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-primary-text: var(--primary-text);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-emphasis: var(--info-emphasis);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-emphasis: var(--success-emphasis);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-emphasis: var(--warning-emphasis);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-emphasis: var(--destructive-emphasis);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+
+  /* shadcn stock utility names (same aliases, exposed as utilities) */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* type: Source Serif 4 display over Inter UI (next/font variables) */
+  --font-display: var(--font-source-serif-4);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-source-serif-4);
+
+  /* radii: 4px base · 10px buttons and inputs · 2xl (16px) cards */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+
+  /* motion: retune stock utility easings to the register family
+   * (SPEC-UIUX §11.7) — Tailwind's stock curves otherwise ship through
+   * ease-in-out utilities, bare transition defaults and Skeleton's pulse. */
+  --ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-pulse: pulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}

@@ -1,0 +1,7 @@
+{
+  "reviewers": [
+    { "role": "arithmetic", "name": "internal second reviewer" },
+    { "role": "solana", "name": "internal second reviewer" },
+    { "role": "editorial", "name": "counterargument review by someone other than the original editor" }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "getAccountInfo (jsonParsed)",
+    "sanitizedParams": {
+      "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+    },
+    "capturedAt": "2026-12-06T07:51:34.103Z",
+    "pass": 2,
+    "slot": 478103938
+  },
+  "data": {
+    "jsonrpc": "2.0",
+    "result": {
+      "context": {
+        "slot": 478103938,
+        "apiVersion": "4.3.0-alpha.2"
+      },
+      "value": {
+        "lamports": 6883440,
+        "data": {
+          "program": "spl-token-2022",
+          "parsed": {
+            "info": {
+              "decimals": 6,
+              "extensions": [
+                {
+                  "extension": "mintCloseAuthority",
+                  "state": {
+                    "closeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+                  }
+                },
+                {
+                  "extension": "permanentDelegate",
+                  "state": {
+                    "delegate": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk"
+                  }
+                },
+                {
+                  "extension": "transferFeeConfig",
+                  "state": {
+                    "newerTransferFee": {
+                      "epoch": 974,
+                      "maximumFee": 0,
+                      "transferFeeBasisPoints": 0
+                    },
+                    "olderTransferFee": {
+                      "epoch": 974,
+                      "maximumFee": 0,
+                      "transferFeeBasisPoints": 0
+                    },
+                    "transferFeeConfigAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "withdrawWithheldAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "withheldAmount": 0
+                  }
+                },
+                {
+                  "extension": "confidentialTransferMint",
+                  "state": {
+                    "auditorElgamalPubkey": null,
+                    "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "autoApproveNewAccounts": false
+                  }
+                },
+                {
+                  "extension": "confidentialTransferFeeConfig",
+                  "state": {
+                    "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "harvestToMintEnabled": true,
+                    "withdrawWithheldAuthorityElgamalPubkey": "JtHMep09Cn/hbtk35WhESnMWz/fHSkVULuCwpLLu7m0=",
+                    "withheldAmount": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                  }
+                },
+                {
+                  "extension": "transferHook",
+                  "state": {
+                    "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "programId": null
+                  }
+                },
+                {
+                  "extension": "metadataPointer",
+                  "state": {
+                    "authority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "metadataAddress": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+                  }
+                },
+                {
+                  "extension": "tokenMetadata",
+                  "state": {
+                    "additionalMetadata": [],
+                    "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+                    "name": "PAX Gold",
+                    "symbol": "PAXG",
+                    "updateAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+                    "uri": "https://token-metadata.paxos.com/paxg_metadata/prod/solana/paxg_metadata.json"
+                  }
+                }
+              ],
+              "freezeAuthority": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+              "isInitialized": true,
+              "mintAuthority": "vrmi2ELTKnUYZnNMiv6nkZv5SKptA2uu9nFSYrehgj1",
+              "supply": "4922365884"
+            },
+            "type": "mint"
+          },
+          "space": 861
+        },
+        "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "executable": false,
+        "rentEpoch": 18446744073709552000,
+        "space": 861
+      }
+    },
+    "id": "2"
+  }
+}

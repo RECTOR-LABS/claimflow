@@ -1,0 +1,62 @@
+{
+  "gate": "G6",
+  "checkedAt": "2026-12-06T07:51:33.405Z",
+  "passCriterion": "One quote + both RPC calls succeed, slot recorded (SPEC-BE §3.1 G6)",
+  "failAction": "stop-and-fix on provider access — never a substituted endpoint",
+  "pass": true,
+  "dossierHashVerified": true,
+  "rwaId": "gold",
+  "targetIssuerId": "paxos-ecosystem",
+  "targetMint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+  "coinId": "pax-gold",
+  "rpcUrlLabel": "mainnet.helius-rpc.com",
+  "fixtures": {
+    "jupiterOrder": "fixtures/jupiter/order.json",
+    "solanaAccountInfo": "fixtures/solana/get-account-info.json",
+    "solanaTokenSupply": "fixtures/solana/get-token-supply.json",
+    "onchainPools": "fixtures/cg/onchain-pools.json",
+    "onchainInfo": "fixtures/cg/onchain-info.json",
+    "onchainTrades": "fixtures/cg/onchain-trades.json"
+  },
+  "quote": {
+    "ok": true,
+    "difference": -0.0018124537404211605,
+    "tolerance": 0.01,
+    "outUsdValue": 99.81855614634618,
+    "priceImpact": -0.10261425976775358,
+    "feeBps": 10,
+    "routePlanSummary": "ZeroFi",
+    "inputAmount": 26636,
+    "notionalUsd": 100,
+    "priceUsd": 3754.31,
+    "spreadFraction": 0.00010798,
+    "fetchedAt": "2026-12-06T07:51:34.063Z"
+  },
+  "mint": {
+    "status": "OK",
+    "accountSlot": 478103938,
+    "supplySlot": 478103938,
+    "decimals": 6,
+    "ownerProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "supplyRaw": "4922365884",
+    "supplyUi": "4922.365884",
+    "scaledUiExtension": null,
+    "firstPass": {
+      "status": "OK",
+      "accountSlot": 478103935,
+      "supplySlot": 478103936,
+      "decimals": 6
+    }
+  },
+  "reparse": {
+    "fixtures/cg/onchain-pools.json": true,
+    "fixtures/cg/onchain-info.json": true,
+    "fixtures/cg/onchain-trades.json": true,
+    "fixtures/jupiter/order.json": true,
+    "fixtures/solana/get-account-info.json": true,
+    "fixtures/solana/get-token-supply.json": true
+  },
+  "upstreamCalls": 5,
+  "jupiterCalls": 1,
+  "rpcReads": 4
+}

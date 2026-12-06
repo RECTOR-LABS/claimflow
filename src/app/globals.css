@@ -1,0 +1,236 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: ClaimFlow warm-paper journal (pinned by SPEC-UIUX §11.7)
+ * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: ink-on-warm-paper token system, serif display over Inter
+ * states: hover, focus-visible, disabled, open/closed · axes: light/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the monochrome ink brand quad on the warm-85 paper axis no dealt theme ships */
+@import "tailwindcss";
+@import "../../styles/tokens.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Named motion vocabulary (the embed ships none of these). Durations and
+ * fill modes live here; each keyframe carries its own easing so the motion
+ * family stays visible in one place. */
+@theme inline {
+  --animate-fade-in-up: fade-in-up 600ms both;
+  --animate-fade-in-blur: fade-in-blur 500ms both;
+  --animate-scale-in: scale-in 200ms both;
+  --animate-slide-in-fade: slide-in-fade 200ms both;
+  --animate-slide-out-fade: slide-out-fade 200ms both;
+  --animate-accordion-down: accordion-settle-down 300ms;
+  --animate-accordion-up: accordion-settle-up 300ms;
+  /* §11.6 claim-card reveal stages: each delay lives inside its own named
+   * animation shorthand, so no cascade order can reset it. */
+  --animate-reveal-80: fade-in-up 600ms 80ms both;
+  --animate-reveal-160: fade-in-up 600ms 160ms both;
+  --animate-reveal-240: fade-in-up 600ms 240ms both;
+  --animate-reveal-320: fade-in-up 600ms 320ms both;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+    animation-timing-function: cubic-bezier(0.21, 1.02, 0.73, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-blur {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-2px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-fade {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(2px);
+  }
+}
+
+/* Radix drives these from --radix-accordion-content-height; the motion
+ * constraint keeps them transform/opacity-only, so the settle is a small
+ * fraction of the measured content height rather than a height animation.
+ * Named with the settle- prefix: shadcn/tailwind.css defines height-based
+ * accordion-down/up keyframes under the same names, and a used --animate-*
+ * token makes the theme emit those, overriding any same-name author CSS. */
+@keyframes accordion-settle-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--radix-accordion-content-height, 0px) * -0.06));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordion-settle-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--radix-accordion-content-height, 0px) * -0.06));
+  }
+}
+
+/* Reduced-motion fallbacks: every animation renders its end state. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-80,
+  .animate-reveal-160,
+  .animate-reveal-240,
+  .animate-reveal-320 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-blur {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scale-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-out-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-accordion-down,
+  .animate-accordion-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* tw-animate-css emits `var(--tw-ease, ease)` with the stock keyword baked
+   * in as the fallback — no theme-key override can reach it. Declare the
+   * family on every element and pseudo so the fallback never fires; the
+   * utilities-layer ease-* classes still win where explicitly set. */
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-color: var(--border-emphasis) var(--background);
+}
+
+::selection {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+html {
+  @apply font-sans;
+}
+
+body {
+  @apply bg-background text-foreground font-sans;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

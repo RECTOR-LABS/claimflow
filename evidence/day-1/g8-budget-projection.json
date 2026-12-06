@@ -1,0 +1,31 @@
+{
+  "gate": "G8",
+  "checkedAt": "2026-12-05T00:34:30.538Z",
+  "inputs": {
+    "members": 3,
+    "perEvalCalls": 25,
+    "cyclesPerDay": 24,
+    "days": 14,
+    "contingency": 0.5
+  },
+  "projection": {
+    "perCycle": 75,
+    "raw14d": 25200,
+    "withContingency": 37800
+  },
+  "monthlyCallCredit": 500000,
+  "passCriteria": {
+    "underGateCeiling": {
+      "limit": 60000,
+      "criterion": "withContingency < 60000",
+      "pass": true
+    },
+    "underCreditShare": {
+      "limit": 40000,
+      "criterion": "withContingency ≤ 0.08 × monthly_call_credit",
+      "pass": true
+    }
+  },
+  "g1ReceiptCheckedAt": "2026-12-04T18:59:05Z",
+  "pass": true
+}

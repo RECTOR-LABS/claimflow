@@ -1,0 +1,70 @@
+{
+  "_meta": {
+    "label": "synthetic-data: recorded sanitized fixture; never presented as observed market data",
+    "endpoint": "/rwas/1-800-flowers-com?tokens=true&tokenized_market_data=true",
+    "capturedAt": "2026-12-04T22:01:01.504Z"
+  },
+  "data": {
+    "id": "1-800-flowers-com",
+    "symbol": "flws",
+    "name": "1-800-Flowers.Com",
+    "asset_type": "stock",
+    "image": {
+      "thumb": "https://coin-images.coingecko.com/coins/images/102178919/thumb/FLWS.png?1790689153",
+      "small": "https://coin-images.coingecko.com/coins/images/102178919/small/FLWS.png?1790689153",
+      "large": "https://coin-images.coingecko.com/coins/images/102178919/large/FLWS.png?1790689153"
+    },
+    "web_slug": "1-800-flowers-com",
+    "tokens": [
+      {
+        "id": "1-800-flowers-com-backpack-securities",
+        "symbol": "flws",
+        "name": "1-800-FLOWERS.COM (Backpack Securities)",
+        "platforms": {
+          "solana": "FLWSojG1gB5VStYR3Sb4nQFRt43UBYkqih1j2CpVLqgd"
+        },
+        "issuer_details": {
+          "id": "backpack-securities-ecosystem",
+          "name": "Backpack Securities"
+        }
+      },
+      {
+        "id": "1-800-flowers-com-inc-astock",
+        "symbol": "aflws",
+        "name": "1-800-Flowers.Com Inc aStock",
+        "platforms": {
+          "arbitrum-one": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25",
+          "robinhood": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25",
+          "base": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25",
+          "ethereum": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25",
+          "monad": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25",
+          "binance-smart-chain": "0x3a013978cbd3ed7b270c92009e6a6d1be8e6ac25"
+        },
+        "issuer_details": {
+          "id": "anchored-ecosystem",
+          "name": "Anchored Capital Ltd (BVI)"
+        }
+      }
+    ],
+    "tokenized_market_data": {
+      "current_price": 1.4596341940757855,
+      "market_cap": 65056.25104510571,
+      "total_volume": 18.722704453262995,
+      "high_24h": 1.5982204328601688,
+      "low_24h": 1.4595276019637693,
+      "price_change_24h": -0.1132261549972593,
+      "price_change_percentage_24h": -7.19874,
+      "market_cap_change_24h": -5046.517267319716,
+      "market_cap_change_percentage_24h": -7.19874,
+      "last_updated": "2026-12-04T21:59:40Z",
+      "price_change_percentage_1h_in_currency": -0.00054,
+      "price_change_percentage_24h_in_currency": -7.19874,
+      "price_change_percentage_7d_in_currency": -25.93868,
+      "price_change_percentage_14d_in_currency": -24.84287,
+      "price_change_percentage_30d_in_currency": -48.32852,
+      "price_change_percentage_200d_in_currency": null,
+      "price_change_percentage_1y_in_currency": null
+    },
+    "last_updated": "2026-12-04T21:59:40Z"
+  }
+}

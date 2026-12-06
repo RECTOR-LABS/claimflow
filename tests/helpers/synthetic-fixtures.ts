@@ -295,7 +295,11 @@ export function buildSyntheticSeed(): SyntheticSeed {
   const cohortRow: CohortInsert = {
     cohortHash: frozen.cohortHash,
     canonicalId: frozen.canonicalId,
-    issuerTokenIds: frozen.issuerIds,
+    // The pipeline stores COIN ids in the cohort row (jobs.ts freeze writes
+    // member.coinId; the frozen path, drift check, and revision scan all
+    // read them as coin ids). The freeze itself pins issuer ids — that is
+    // the cohortHash input and stays frozen.issuerIds above.
+    issuerTokenIds: ISSUER_SPECS.map((spec) => spec.coinId).sort(),
     baseHour: new Date(SEED_BASE_HOUR).getUTCHours(),
     formulaVersion: frozen.formulaVersion,
     createdAt: new Date(SEED_BASE_HOUR).toISOString(),

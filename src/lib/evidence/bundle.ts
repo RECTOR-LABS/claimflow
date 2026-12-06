@@ -67,6 +67,10 @@ export type EvidenceRevision = {
   priorVersions: { version: number; bundleHash: string; publishedAt: string }[];
 };
 
+/** The `_meta` extension slot's shape — validated by the embed route's
+ * `StoredBundleSchema` and rendered as the watermark when `synthetic`. */
+export type EvidenceBundleMeta = { synthetic: boolean; label?: string };
+
 export type EvidenceBundleV1 = {
   schemaVersion: typeof EVIDENCE_SCHEMA_VERSION;
   bundleHash: string;
@@ -102,6 +106,11 @@ export type EvidenceBundleV1 = {
   mintCheck: EvidenceMintCheck;
   corporateAction: EvidenceCorporateAction[];
   revision?: EvidenceRevision;
+  /** The non-schema extension slot (Task 36): `_meta` is the one permitted
+   * extra key on a stored bundle. It rides inside the canonical hash
+   * (load-bearing content, verified like every other field); a synthetic
+   * label never presents itself as observed data (PRD §11). */
+  _meta?: EvidenceBundleMeta;
 };
 
 /** A bundle without its own hash — the canonical-hash input, and what
@@ -127,6 +136,8 @@ export type EvidenceBundleInput = {
   corporateAction: readonly CorporateActionCheck[];
   revision?: EvidenceRevision;
   previousBundleHash?: string;
+  /** The `_meta` extension slot (Task 36); omitted for ordinary bundles. */
+  _meta?: EvidenceBundleMeta;
 };
 
 /** SHA-256 hex over the bundle's canonical serialization. Accepts a full
@@ -291,6 +302,11 @@ export function buildEvidenceBundle(
   }
   if (input.revision !== undefined) {
     content.revision = input.revision;
+  }
+  // Conditional spread: an absent slot must not land as `_meta: undefined`
+  // — the canonical serialization would carry a key JSON round-trips away.
+  if (input._meta !== undefined) {
+    content._meta = { ...input._meta };
   }
 
   return { ...content, bundleHash: canonicalBundleHash(content) };

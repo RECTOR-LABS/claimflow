@@ -244,6 +244,33 @@ it("bundle carries exactly the schema@1 fields", () => {
     revision,
   });
   expect(Object.keys(full).sort()).toEqual(FULL_KEYS);
+
+  // The `_meta` extension slot (Task 36): the ONE permitted extra key on a
+  // stored bundle. It rides inside the canonical hash — the stored hash
+  // still verifies over the exact bytes (including a JSON round-trip, the
+  // shape the DB holds) — and `schemaVersion` stays "1".
+  const metaInput = {
+    ...fixtureInput(),
+    _meta: {
+      synthetic: true,
+      label: "synthetic demonstration data — never observed market data",
+    },
+  };
+  const meta = buildEvidenceBundle(metaInput);
+  expect(meta.schemaVersion).toBe(EVIDENCE_SCHEMA_VERSION);
+  expect(Object.keys(meta).sort()).toEqual([...MINIMAL_KEYS, "_meta"].sort());
+  expect(canonicalBundleHash(meta)).toBe(meta.bundleHash);
+  expect(
+    canonicalBundleHash(JSON.parse(JSON.stringify(meta)) as EvidenceBundleV1),
+  ).toBe(meta.bundleHash);
+  // Load-bearing content: labeling the bundle changes its hash.
+  expect(meta.bundleHash).not.toBe(bundle.bundleHash);
+  const fullWithMeta = buildEvidenceBundle({
+    ...metaInput,
+    previousBundleHash: "prev-bundle-hash",
+    revision,
+  });
+  expect(Object.keys(fullWithMeta).sort()).toEqual([...FULL_KEYS, "_meta"].sort());
 });
 
 it("canonical hash is stable across key order", () => {

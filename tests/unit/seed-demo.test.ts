@@ -176,4 +176,22 @@ describe("seed demo edition", () => {
     const editions = await repos.claimEditions.byClaimId(SEED_CLAIM_ID);
     expect(editions).toHaveLength(1);
   });
+
+  it("manifest rows are visibly never-made", async () => {
+    // No upstream was ever contacted for the seed: no row may read as an
+    // observed fetch (provider/request id name the fabrication, no rate
+    // headers), while the tickers stand-in still composes the §4
+    // verification row so the demo renders fully — visibly synthetic.
+    await runSeed();
+    const bundle = await storedBundle();
+    expect(bundle.sourceCalls.length).toBeGreaterThan(0);
+    for (const call of bundle.sourceCalls) {
+      expect(call.provider).toBe("synthetic-fixture");
+      expect(call.requestId.startsWith("synthetic-never-made-")).toBe(true);
+      expect(call.rateHeaders).toBeNull();
+    }
+    const claim = (await repos.claims.byId(SEED_CLAIM_ID))!;
+    const payload = await composeClaimPayload(repos, claim);
+    expect(payload.verification).toBeDefined();
+  });
 });

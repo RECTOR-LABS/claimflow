@@ -131,22 +131,28 @@ function sha256(input: string): string {
 }
 
 function sourceCallRow(overrides: {
-  provider: string;
   endpoint: string;
   sanitizedParams: Record<string, unknown>;
   requestId: string;
 }): SourceCall {
   return {
+    // The never-made discipline: no upstream was ever contacted for the
+    // seed, so no manifest row may read as an observed fetch. The provider
+    // names the fabrication outright, request ids carry the marker, rate
+    // headers stay null (nothing was ever rate-limited), and 200/LIVE is
+    // the only publishable shape (a STALE_CACHE manifest can never create
+    // a live claim). Endpoints/params are kept so the row still documents
+    // which call it stands in for.
     id: "00000000-0000-4000-8000-000000003601",
-    provider: overrides.provider,
+    provider: "synthetic-fixture",
     endpoint: overrides.endpoint,
     sanitizedParams: overrides.sanitizedParams,
     requestId: overrides.requestId,
     fetchedAt: LAST_BUCKET_ISO,
     httpStatus: 200,
-    responseHash: sha256(`synthetic-response:${overrides.requestId}`),
+    responseHash: sha256(`synthetic-never-made:${overrides.requestId}`),
     cacheStatus: "LIVE",
-    rateHeaders: { "x-ratelimit-remaining": "19" },
+    rateHeaders: null,
     claimId: null,
   };
 }
@@ -347,20 +353,19 @@ export function buildSyntheticSeed(): SyntheticSeed {
   ];
 
   const sourceCalls: SourceCall[] = [
+    // Every row stands in for a call that never happened (see
+    // sourceCallRow) — the provider/id markers say so on inspection.
     sourceCallRow({
-      provider: "coingecko",
       endpoint: "/coins/{id}/market_chart",
       sanitizedParams: { id: TARGET_COIN, vs_currency: "usd", days: "7", interval: "hourly" },
-      requestId: "req-synthetic-chart",
+      requestId: "synthetic-never-made-chart",
     }),
     sourceCallRow({
-      provider: "coingecko",
       endpoint: "/rwas/{id}/tickers",
       sanitizedParams: { rwaId: SEED_CANONICAL_ID, depth: true },
-      requestId: "req-synthetic-tickers",
+      requestId: "synthetic-never-made-tickers",
     }),
     sourceCallRow({
-      provider: "jupiter",
       endpoint: "/swap/v2/order",
       sanitizedParams: {
         inputMint: TARGET_MINT,
@@ -369,7 +374,7 @@ export function buildSyntheticSeed(): SyntheticSeed {
         slippageBps: 50,
         inputAmount: Math.floor((100 / lastPrice) * 10 ** 6),
       },
-      requestId: "req-synthetic-quote",
+      requestId: "synthetic-never-made-quote",
     }),
   ];
 

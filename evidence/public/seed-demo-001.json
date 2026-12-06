@@ -930,7 +930,7 @@
     "rpcUrlLabel": "synthetic-fixture-rpc",
     "ownerProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
   },
-  "bundleHash": "72364fbb195aec906f27c524dfb5bce74cd9a36478943a9108714f842707f8f0",
+  "bundleHash": "36ba3dcd89a017c88b1e98a29fa81e8c8c934b236f5a8b44441612b7c194ced2",
   "quoteCheck": {
     "feeBps": 10,
     "tolerance": 0.01,
@@ -943,15 +943,13 @@
   "sourceCalls": [
     {
       "endpoint": "/coins/{id}/market_chart",
-      "provider": "coingecko",
+      "provider": "synthetic-fixture",
       "fetchedAt": "2026-12-08T05:00:00.000Z",
-      "requestId": "req-synthetic-chart",
+      "requestId": "synthetic-never-made-chart",
       "httpStatus": 200,
       "cacheStatus": "LIVE",
-      "rateHeaders": {
-        "x-ratelimit-remaining": "19"
-      },
-      "responseHash": "e77f9607c74a7d42c35aac6de522426c9282d6050f0a8ca617522159509b77da",
+      "rateHeaders": null,
+      "responseHash": "41bd539cb7002c1976b1edf1f85d570d7293796fe8ff37751b51b4d6eb86c135",
       "sanitizedParams": {
         "id": "coin-synthetic-gold",
         "days": "7",
@@ -961,15 +959,13 @@
     },
     {
       "endpoint": "/rwas/{id}/tickers",
-      "provider": "coingecko",
+      "provider": "synthetic-fixture",
       "fetchedAt": "2026-12-08T05:00:00.000Z",
-      "requestId": "req-synthetic-tickers",
+      "requestId": "synthetic-never-made-tickers",
       "httpStatus": 200,
       "cacheStatus": "LIVE",
-      "rateHeaders": {
-        "x-ratelimit-remaining": "19"
-      },
-      "responseHash": "db76185808cb5a7f5fc13fec4cb802116e393ee0ca920d9a3dffdc5b550ded2b",
+      "rateHeaders": null,
+      "responseHash": "037cb524081710f7debdb32c2b07fdbc17dd5f301075be56b9fd9f3dd12232f9",
       "sanitizedParams": {
         "depth": true,
         "rwaId": "synthetic-gold"
@@ -977,15 +973,13 @@
     },
     {
       "endpoint": "/swap/v2/order",
-      "provider": "jupiter",
+      "provider": "synthetic-fixture",
       "fetchedAt": "2026-12-08T05:00:00.000Z",
-      "requestId": "req-synthetic-quote",
+      "requestId": "synthetic-never-made-quote",
       "httpStatus": 200,
       "cacheStatus": "LIVE",
-      "rateHeaders": {
-        "x-ratelimit-remaining": "19"
-      },
-      "responseHash": "229731ac81e01341c7d3ab2424c03fa010d0f1276ac88f08d62775a0f7a2921f",
+      "rateHeaders": null,
+      "responseHash": "a98020505746f86baecf9dd363459f71baa8671299a8848b370484dd02847440",
       "sanitizedParams": {
         "swapMode": "ExactIn",
         "inputMint": "SyntGold111111111111111111111111111111111111",

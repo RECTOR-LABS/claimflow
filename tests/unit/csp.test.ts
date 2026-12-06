@@ -36,6 +36,7 @@ describe("middleware", () => {
     for (const excluded of [
       "embed",
       "api/cron",
+      "api/evidence",
       "_next/static",
       "_next/image",
       "favicon.ico",
@@ -46,8 +47,14 @@ describe("middleware", () => {
     // rewritten onto the route handler, never excluded
     expect(source).not.toContain("json");
 
-    // and a direct invocation stays inert on those surfaces
-    for (const path of ["/embed/claim_x", "/api/cron/snapshot"]) {
+    // and a direct invocation stays inert on those surfaces — a direct
+    // /api/evidence/{claimId} must serve the route handler's explicit
+    // EMBED_CSP alone, never the app nonce policy stacked on top
+    for (const path of [
+      "/embed/claim_x",
+      "/api/cron/snapshot",
+      "/api/evidence/claim_gold_abc_1",
+    ]) {
       const response = middleware(new NextRequest(`http://localhost${path}`));
       expect(response.headers.get("content-security-policy")).toBeNull();
       expect(response.headers.get("x-middleware-request-x-nonce")).toBeNull();

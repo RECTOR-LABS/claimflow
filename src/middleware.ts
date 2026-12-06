@@ -25,12 +25,16 @@ const EVIDENCE_JSON = /^\/evidence\/([A-Za-z0-9_-]+)\.json$/;
  * own RegExp from the exported config instead of repeating the string. The
  * asset extensions are the public files (favicon, brand marks, embed
  * styles); `.json` is deliberately absent — the evidence URL must reach
- * the middleware to be rewritten. */
+ * the middleware to be rewritten. `api/evidence` is excluded so a direct
+ * GET /api/evidence/{claimId} serves the route handler's explicit EMBED_CSP
+ * alone — the app nonce policy must not stack a stricter frame-ancestors on
+ * top of the §11.1 embed contract; the /evidence/{claimId}.json rewrite
+ * path is unaffected and still matches. */
 export const config = {
   matcher: [
     {
       source:
-        "/((?!embed|api/cron|_next/static|_next/image|favicon.ico|.*\\.(?:css|js|map|txt|xml|svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+        "/((?!embed|api/cron|api/evidence|_next/static|_next/image|favicon.ico|.*\\.(?:css|js|map|txt|xml|svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
     },
   ],
 };

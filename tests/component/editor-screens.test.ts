@@ -951,7 +951,7 @@ describe("ClaimsReviewIndexPage", () => {
 
     render(await ClaimsIndexPage());
     expect(screen.getByText(/No claims on record/)).toBeTruthy();
-    expect(screen.queryByTestId("claims-index-table")).toBeNull();
+    expect(screen.queryByRole("table")).toBeNull();
   });
 
   it("renders the designed unavailable state when the table cannot be read", async () => {

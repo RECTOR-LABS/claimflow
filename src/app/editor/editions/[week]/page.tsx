@@ -62,7 +62,11 @@ export default async function EditorEditionPage({
     EditionResponseSchema,
   ).catch(() => null);
 
-  if (edition === null) {
+  // The stored draft's own schema guard validates the cycle JSON; a claim
+  // edition that lost its claim candidate is malformed the same way. Both
+  // editor and public surfaces treat that payload identically: the
+  // designed unavailable state, never half an edition.
+  if (edition === null || (edition.kind === "claim" && edition.draft.claim == null)) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
         <h1 className="font-display text-2xl text-foreground-emphasis">

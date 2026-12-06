@@ -41,13 +41,7 @@ export type EditorApiDeps = ApiDeps & {
   cookieStore?: EditorCookieStore;
 };
 
-/** The originality rubric contract (§11.2): 5 questions × 0–2. */
-export const ORIGINALITY_RUBRIC = {
-  questions: 5,
-  scale: { min: 0, max: 2 },
-  publishMinTotal: 8,
-  forbidZeroAnswers: true,
-} as const;
+export { ORIGINALITY_RUBRIC } from "@/lib/editor/rubric";
 
 /**
  * The editorial reviewer from the committed G7 roster. Throws when the

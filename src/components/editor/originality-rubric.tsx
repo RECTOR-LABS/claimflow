@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { editorFetch } from "@/components/editor/client-api";
-import { ORIGINALITY_RUBRIC } from "@/lib/editor/port";
+// The rubric contract comes from the pure leaf: a client component must
+// never reach src/lib/editor/port.ts, whose runtime imports bind the db.
+import { ORIGINALITY_RUBRIC } from "@/lib/editor/rubric";
 
 // The originality rubric (SPEC-FE §6, §11.2, plan Task 33): five questions
 // × RadioGroup 0–2, a live total, and a publish control gated exactly like

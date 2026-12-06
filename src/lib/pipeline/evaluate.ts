@@ -23,7 +23,12 @@ import {
 } from "@/lib/formula/path";
 import { cumulativeReturns, divergenceAgainstPeers } from "@/lib/formula/median";
 import { evidenceGrade } from "@/lib/formula/grade";
-import { MIN_BUCKETS } from "@/lib/formula/constants";
+import {
+  CORPORATE_ACTION_BREAK_WINDOW_MS,
+  CORPORATE_ACTION_PAUSE_MS,
+  CORPORATE_ACTION_SUPPRESSION_MS,
+  MIN_BUCKETS,
+} from "@/lib/formula/constants";
 import { excessDivergence, robustBaseline, robustScore } from "@/lib/formula/score";
 import { USDC_MINT, fetchQuoteOrder } from "@/lib/jupiter";
 import { verifyMint, type MintCheck } from "@/lib/solana";
@@ -53,23 +58,11 @@ import { applyGates } from "./gates";
 // so a member-level budget crossing cannot abort an otherwise-complete
 // cycle — it surfaces as a whole-member skip (`skippedWhole`).
 
-const HOUR_MS = 3_600_000;
-const DAY_MS = 24 * HOUR_MS;
-
 /** Single-flight lease TTL (plan Task 12: the §10 key, 10 minutes). */
 export const EVALUATION_LEASE_TTL_MS = 600_000;
 
 /** `last_updated` ≤ 15 min of completedAt for a live candidate (§7.2). */
 const FRESHNESS_MAX_AGE_MS = 15 * 60_000;
-
-/** Publication suppression while activation ≤ 24 h (§9.2). */
-const SUPPRESSION_WINDOW_MS = DAY_MS;
-
-/** xStocks documented ±15-minute interaction pause around activation (§6). */
-const INTERACTION_PAUSE_MS = 15 * 60_000;
-
-/** The chart window whose unit consistency the formula assumes (§8). */
-const WINDOW_MS = 7 * DAY_MS;
 
 /** The exact dependencies one member evaluation consumes. */
 export type EvalDeps = {
@@ -605,14 +598,14 @@ function corporateActionVerdict(
     };
   }
   const gap = activationMs - nowMs;
-  if (Math.abs(gap) <= INTERACTION_PAUSE_MS) {
+  if (Math.abs(gap) <= CORPORATE_ACTION_PAUSE_MS) {
     return {
       action: "suppress",
       detail: `multiplier activation ${activationDateTime} is within the documented ±15-minute interaction pause`,
     };
   }
   if (gap > 0) {
-    return gap <= SUPPRESSION_WINDOW_MS
+    return gap <= CORPORATE_ACTION_SUPPRESSION_MS
       ? {
           action: "suppress",
           detail: `corporate action pending — activation ${activationDateTime} is within 24 h`,
@@ -622,7 +615,7 @@ function corporateActionVerdict(
           warning: `corporate action pending — activation ${activationDateTime} is beyond the 24 h suppression window and is shown as a warning with its timestamp`,
         };
   }
-  if (nowMs - activationMs <= WINDOW_MS) {
+  if (nowMs - activationMs <= CORPORATE_ACTION_BREAK_WINDOW_MS) {
     return {
       action: "break",
       detail: `multiplier change activated ${activationDateTime} inside the 7-day window — pre/post units cannot be compared and history is never silently rebased`,

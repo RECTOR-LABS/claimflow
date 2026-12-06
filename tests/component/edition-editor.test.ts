@@ -258,6 +258,7 @@ describe("EditionBody", () => {
   });
 });
 
+
 // ——— 2. editor edition page ——
 
 describe("EditorEditionPage", () => {
@@ -297,6 +298,21 @@ describe("EditorEditionPage", () => {
       EditorEditionPage({ params: Promise.resolve({ week: "2026-12-01" }) }),
     ).rejects.toThrow("NEXT_REDIRECT");
     expect(redirect).toHaveBeenCalledWith("/editor/login");
+  });
+
+  it("claim edition with a claim-less draft renders the same unavailable state as the public page", async () => {
+    const edition = claimEdition({ bodyMarkdown: "" });
+    (edition.draft as Record<string, unknown>).claim = null;
+    vi.mocked(apiFetch).mockResolvedValue(edition as never);
+    render(
+      await EditorEditionPage({ params: Promise.resolve({ week: "2026-12-01" }) }),
+    );
+    // the editor surface mirrors the public guard: the same malformed
+    // payload gets the same designed state — nothing editable, no prose
+    // form, no half an edition
+    expect(screen.getByText(/Edition unavailable/)).toBeTruthy();
+    expect(screen.queryByTestId("prose-form")).toBeNull();
+    expect(screen.queryByTestId("edition-approve")).toBeNull();
   });
 
   it("axe reports zero critical or serious violations", async () => {

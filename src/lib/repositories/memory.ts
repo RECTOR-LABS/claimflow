@@ -16,6 +16,8 @@ import {
   type CohortInsert,
   type CorporateActionCheck,
   type CorporateActionCheckInsert,
+  type ClaimEdition,
+  type ClaimEditionInsert,
   type Edition,
   type EditionInsert,
   type EvidenceBundle,
@@ -86,6 +88,7 @@ export function createMemoryRepos(): Repos {
   const issuersById = new Map<string, IssuerInsert>();
   const issuerTokensByCoinId = new Map<string, IssuerTokenInsert>();
   const actionChecksByIssuer = new Map<string, CorporateActionCheck[]>();
+  const claimEditionsByClaimId = new Map<string, ClaimEdition[]>();
 
   const watchlistRepo: WatchlistRepo = {
     async upsert(entry) {
@@ -365,6 +368,24 @@ export function createMemoryRepos(): Repos {
     },
   } satisfies Repos["corporateActions"];
 
+  const claimEditionsRepo = {
+    async put(row: ClaimEditionInsert) {
+      const { id, ...rest } = row;
+      const list = claimEditionsByClaimId.get(row.claimId) ?? [];
+      list.push(
+        clone({
+          ...rest,
+          id: id ?? randomUUID(),
+        }),
+      );
+      claimEditionsByClaimId.set(row.claimId, list);
+    },
+    async byClaimId(claimId: string) {
+      const list = claimEditionsByClaimId.get(claimId) ?? [];
+      return clone(list);
+    },
+  } satisfies Repos["claimEditions"];
+
   return {
     watchlist: watchlistRepo,
     cohorts: cohortsRepo,
@@ -380,6 +401,7 @@ export function createMemoryRepos(): Repos {
     paths: pathsRepo,
     issuers: issuersRepo,
     corporateActions: corporateActionsRepo,
+    claimEditions: claimEditionsRepo,
   };
 }
 

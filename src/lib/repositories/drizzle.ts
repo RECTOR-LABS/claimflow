@@ -464,6 +464,19 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     },
   };
 
+  const claimEditions: Repos["claimEditions"] = {
+    async put(row) {
+      await db.insert(schema.claimEditions).values(row);
+    },
+    async byClaimId(claimId) {
+      return db
+        .select()
+        .from(schema.claimEditions)
+        .where(eq(schema.claimEditions.claimId, claimId))
+        .orderBy(asc(schema.claimEditions.id));
+    },
+  };
+
   return {
     watchlist,
     cohorts,
@@ -479,6 +492,7 @@ export function createDrizzleRepos(db: NeonDB): Repos {
     paths,
     issuers,
     corporateActions,
+    claimEditions,
   };
 }
 

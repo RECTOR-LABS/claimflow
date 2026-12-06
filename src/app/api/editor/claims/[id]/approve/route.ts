@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { auditMutation, editorError, namedEditorialReviewer, parseJson } from "@/lib/editor/http";
 import { guard } from "@/lib/editor/guard";
+import {
+  NotNewEvaluationError,
+  PinnedImmutableError,
+  ReviewerNotNamedError,
+} from "@/lib/pipeline/publish";
 import { ORIGINALITY_RUBRIC, editorApiDeps, type EditorApiDeps } from "@/lib/editor/port";
 import type { OriginalityScore, Publication } from "@/lib/repositories/types";
 
@@ -75,17 +80,25 @@ export async function POST(
   let publication: Publication;
   try {
     publication = await deps.publish.publishLatestVerified(claimId, editor);
-  } catch {
+  } catch (error) {
     // The score is already stored, so a publish failure is a partial
     // mutation: the attempt must still leave its audit trail (§11.2, every
     // mutation writes an AuditEvent), and the route answers with the
-    // designed error instead of a raw failure.
+    // designed error instead of a raw failure. The publication service's
+    // designed rejections map to their own codes; anything else is a
+    // service failure.
     await auditMutation(deps.repos, {
       action: "claim.approve_failed",
       entityType: "claim",
       entityId: claimId,
       before: claim,
     });
+    if (error instanceof NotNewEvaluationError || error instanceof PinnedImmutableError) {
+      return editorError(409, "ALREADY_PUBLISHED", error.message);
+    }
+    if (error instanceof ReviewerNotNamedError) {
+      return editorError(403, "REVIEWER_NOT_NAMED", error.message);
+    }
     return editorError(
       503,
       "PUBLICATION_FAILED",

@@ -125,6 +125,13 @@ describe("ClaimCard", () => {
     expect(grade.textContent).toBe("Evidence grade A");
   });
 
+  it("base hour renders the human UTC hour for an epoch-ms pin, never the raw number", () => {
+    renderCard({ baseHour: 1796709600000 });
+    const context = screen.getByTestId("context-row").textContent ?? "";
+    expect(context).toContain("2026-12-08 06:00 UTC");
+    expect(context).not.toContain("1796709600000");
+  });
+
   it("verification row shows quote difference tolerance rpc slots and decimals", () => {
     renderCard();
     const row = screen.getByTestId("verification-row").textContent ?? "";

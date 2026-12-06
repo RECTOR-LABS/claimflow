@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TrendingDown, TrendingUp } from "lucide-react";
 
 import type { ClaimPayload } from "@/lib/api/contracts";
-import { formatPct, formatRobustScore } from "@/lib/format";
+import { formatBaseHour, formatPct, formatRobustScore } from "@/lib/format";
 import { CoinGeckoAttribution } from "@/components/attribution/coingecko-attribution";
 import { CounterargumentBlock } from "@/components/claim-card/counterargument";
 import { FormulaBlock } from "@/components/claim-card/formula-block";
@@ -142,7 +142,7 @@ export function ClaimCard({
         <ContextCell label="Completed">
           <time dateTime={claim.completedAt}>{claim.completedAt}</time>
         </ContextCell>
-        <ContextCell label="Base hour">{claim.baseHour}:00 UTC</ContextCell>
+        <ContextCell label="Base hour">{formatBaseHour(claim.baseHour)}</ContextCell>
         <ContextCell label="Formula">{claim.formulaVersion}</ContextCell>
         <ContextCell label="Cohort hash">
           <code className="font-mono text-xs" title={claim.cohortHash}>

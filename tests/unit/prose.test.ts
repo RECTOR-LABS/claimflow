@@ -186,6 +186,15 @@ describe("prose", () => {
     expect(renderNoClaimEdition(NO_CLAIM_DRAFT)).toBe(edition);
     expect(renderWeeklyNote(CLAIM_DRAFT)).toBe(renderWeeklyNote(CLAIM_DRAFT));
 
+    // The live pipeline pins epoch-ms: the note renders the human UTC hour,
+    // never the raw number. The seed's plain hour keeps `hour 14 UTC` bytes.
+    const epochNote = renderWeeklyNote({
+      ...CLAIM_DRAFT,
+      claim: { ...CLAIM, baseHour: 1796709600000 },
+    });
+    expect(epochNote).toContain("2026-12-08 06:00 UTC");
+    expect(epochNote).not.toContain("1796709600000");
+
     // A different cycle's tally moves with its draft — the aggregates are
     // computed, never hardcoded.
     const twoStrikes = renderNoClaimEdition({

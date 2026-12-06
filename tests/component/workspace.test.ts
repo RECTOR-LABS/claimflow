@@ -211,6 +211,15 @@ describe("CohortTable", () => {
     expect(screen.getAllByText("Member")).toHaveLength(4);
   });
 
+  it("base hour renders the human UTC hour for an epoch-ms pin, never the raw number", () => {
+    render(
+      createElement(CohortTable, { cohort: cohort({ baseHour: 1796709600000 }) }),
+    );
+    const caption = screen.getByText(/Frozen cohort/).textContent ?? "";
+    expect(caption).toContain("2026-12-08 06:00 UTC");
+    expect(caption).not.toContain("1796709600000");
+  });
+
   it("renders exclusion reason codes as badges", () => {
     render(
       createElement(CohortTable, {

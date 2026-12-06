@@ -1,4 +1,4 @@
-import { formatPct, formatRobustScore } from "@/lib/format";
+import { formatBaseHour, formatPct, formatRobustScore } from "@/lib/format";
 
 // Prose module — claim sentence (SPEC-BE §15, PRD §11, ADR-003): the claim
 // sentence is template-only and deterministic — every number, timestamp, and
@@ -119,9 +119,15 @@ export function renderWeeklyNote(draft: WeeklyNoteDraft): string {
     throw new RangeError("renderWeeklyNote requires a claim edition draft");
   }
   const direction = claim.currentDivergence < 0 ? "below" : "above";
+  // The live pipeline pins epoch-ms and renders the human UTC hour; the
+  // seed's plain-hour convention keeps its existing `hour 6 UTC` bytes.
+  const baseHourCopy =
+    claim.baseHour >= 1e12
+      ? formatBaseHour(claim.baseHour)
+      : `hour ${claim.baseHour} UTC`;
   const divergence =
     `The path difference is measured from the shared base hour ` +
-    `(hour ${claim.baseHour} UTC) over the cohort frozen as \`${claim.cohortHash}\`. ` +
+    `(${baseHourCopy}) over the cohort frozen as \`${claim.cohortHash}\`. ` +
     `The target's cumulative path divergence was ` +
     `${formatPct(Math.abs(claim.currentDivergence))} ${direction} the median ` +
     `path of ${claim.peerCount} other wrappers for the same ${claim.rwaName}; ` +

@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import { CohortResponseSchema, WatchlistResponseSchema } from "@/lib/api/contracts";
 import { apiFetch } from "@/lib/api/client";
+import { formatBaseHour } from "@/lib/format";
 import { freezeCohort } from "@/lib/cohort/freeze";
 import { requireEditor } from "@/lib/session";
 import {
@@ -124,10 +125,7 @@ function MemberSection({ member, record, dossiers }: {
         <>
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
             <PinnedField label="Target issuer" value={freezeInput.targetIssuerId} />
-            <PinnedField
-              label="Base hour (UTC)"
-              value={`${String(freezeInput.baseHour).padStart(2, "0")}:00`}
-            />
+            <PinnedField label="Base hour" value={formatBaseHour(cohort.baseHour)} />
             <PinnedField label="Formula version" value={cohort.formulaVersion} />
             <PinnedField
               label="Members pinned"

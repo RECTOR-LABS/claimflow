@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table";
 import type { z } from "zod";
 import type { CohortResponseSchema } from "@/lib/api/contracts";
-import { formatFloorThreshold } from "@/lib/format";
+import { formatBaseHour, formatFloorThreshold } from "@/lib/format";
 import { STATUS_VALUES, statusMessage, type Status } from "@/lib/status";
 
 // The frozen cohort review table (SPEC-FE §2, workspace) — the pinned
@@ -118,7 +118,7 @@ export function CohortTable({
       <Table>
         <caption className="mt-2 text-left text-xs text-foreground-subtle">
           Frozen cohort {cohort.cohortHash.slice(0, 12)} with {cohort.issuers.length}{" "}
-          issuers, base hour {cohort.baseHour}:00 UTC, formula version{" "}
+          issuers, base hour {formatBaseHour(cohort.baseHour)}, formula version{" "}
           {cohort.formulaVersion}. Membership is pinned before any calculation.
         </caption>
         <TableHeader>

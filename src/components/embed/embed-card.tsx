@@ -1,7 +1,7 @@
 import type { ClaimCardClassNames } from "@/components/claim-card/claim-card";
 import type { ClaimPayload } from "@/lib/api/contracts";
 import type { EvidenceBundleV1 } from "@/lib/evidence/bundle";
-import { formatAge, formatPct, formatRobustScore } from "@/lib/format";
+import { formatAge, formatBaseHour, formatPct, formatRobustScore } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 import { escapeHtml } from "@/components/embed/escape-html";
@@ -98,7 +98,7 @@ export function embedCardMarkup(input: EmbedCardInput): string {
       "Completed",
       `<time dateTime="${escapeHtml(claim.completedAt)}">${escapeHtml(claim.completedAt)}</time>`,
     ) +
-    cell("Base hour", `${claim.baseHour}:00 UTC`) +
+    cell("Base hour", formatBaseHour(claim.baseHour)) +
     cell("Formula", escapeHtml(claim.formulaVersion)) +
     cell(
       "Cohort hash",

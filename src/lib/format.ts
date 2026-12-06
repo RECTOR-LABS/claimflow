@@ -53,3 +53,28 @@ export function formatFloorThreshold(threshold: number, key: string): string {
   }
   return `${symbol} ${threshold}`;
 }
+
+/** Values at or above this are epoch milliseconds, not a plain UTC hour
+ * (1e12 ms ≈ 2001-09-09 — no plausible plain-hour convention reaches it). */
+const BASE_HOUR_EPOCH_MS_MIN = 1e12;
+
+/**
+ * Display form for a claim's pinned base hour (SPEC-FE §7): the live
+ * pipeline pins full-precision epoch-ms (the cohort's earliest complete
+ * bucket), while the synthetic seed's claims table stores a plain hour of
+ * day. Both conventions render the same human UTC-hour shape — epoch-ms as
+ * `2026-12-08 06:00 UTC`, a plain hour keeping today's `6:00 UTC` — so the
+ * seed demo bytes are unchanged and the live cycle stays legible. Pure and
+ * locale-pinned: UTC getters only, never the host timezone.
+ */
+export function formatBaseHour(baseHour: number): string {
+  if (baseHour >= BASE_HOUR_EPOCH_MS_MIN) {
+    const date = new Date(baseHour);
+    const pad = (n: number): string => String(n).padStart(2, "0");
+    return (
+      `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-` +
+      `${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:00 UTC`
+    );
+  }
+  return `${baseHour}:00 UTC`;
+}

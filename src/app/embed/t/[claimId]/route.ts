@@ -1,4 +1,5 @@
-import { EVIDENCE_CACHE_CONTROL, EVIDENCE_CSP } from "@/app/api/evidence/[claimId]/route";
+import { EVIDENCE_CACHE_CONTROL } from "@/app/api/evidence/[claimId]/route";
+import { EMBED_CSP } from "@/lib/csp";
 import {
   PUBLIC_RATE_LIMIT_PER_MIN,
   rateLimit,
@@ -47,7 +48,7 @@ export async function GET(
     headers: {
       "content-type": "text/css; charset=utf-8",
       "cache-control": EVIDENCE_CACHE_CONTROL,
-      "content-security-policy": EVIDENCE_CSP,
+      "content-security-policy": EMBED_CSP,
     },
   });
 }

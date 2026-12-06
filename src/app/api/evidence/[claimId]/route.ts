@@ -1,6 +1,7 @@
 import { PUBLIC_RATE_LIMIT_PER_MIN, rateLimit } from "@/lib/api/rate-limit";
 import { apiError } from "@/lib/api/respond";
 import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
+import { EMBED_CSP } from "@/lib/csp";
 
 // §11.1 GET /api/evidence/{claimId} — the stored evidence bundle (§12),
 // served verbatim from the evidence_bundles head. The public
@@ -9,10 +10,6 @@ import { apiDeps, type ApiDeps } from "@/lib/api/runtime";
 // in App Router), so the response carries the §11.1 embed CSP and the
 // immutable cache headers the published bundle URL promises: the served
 // bytes are the hash-addressed record of a publication.
-
-/** The frozen §11.1 embed CSP — the evidence surface is an embed surface. */
-export const EVIDENCE_CSP =
-  "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'none'; connect-src 'none'; frame-ancestors *";
 
 /** §9.3: the published bundle is hash-addressed content — cache forever. */
 export const EVIDENCE_CACHE_CONTROL = "public, max-age=31536000, immutable";
@@ -34,7 +31,7 @@ export async function GET(
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": EVIDENCE_CACHE_CONTROL,
-      "content-security-policy": EVIDENCE_CSP,
+      "content-security-policy": EMBED_CSP,
     },
   });
 }

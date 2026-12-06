@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { EVIDENCE_CSP } from "@/app/api/evidence/[claimId]/route";
+import { EMBED_CSP } from "@/lib/csp";
 import {
   EvidenceBundleResponseSchema,
   type ClaimPayload,
@@ -158,7 +158,7 @@ export async function GET(
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": EMBED_CACHE_CONTROL,
-      "content-security-policy": EVIDENCE_CSP,
+      "content-security-policy": EMBED_CSP,
     },
   });
 }

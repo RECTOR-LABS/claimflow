@@ -8,7 +8,7 @@ import { GET as brandCssGET } from "@/app/embed/t/[claimId]/route";
 import { EvidenceBundleResponseSchema } from "@/lib/api/contracts";
 import type { ApiDeps } from "@/lib/api/runtime";
 import { excessDivergence } from "@/lib/formula/score";
-import { formatAge, formatPct, formatRobustScore } from "@/lib/format";
+import { formatAge, formatBaseHour, formatPct, formatRobustScore } from "@/lib/format";
 import { buildBrandCss, brandRamp, contrastRatio } from "@/lib/embed/theme";
 import type { EvidenceBundleV1 } from "@/lib/evidence/bundle";
 import {
@@ -134,7 +134,7 @@ function bundleFixture(
   } as EvidenceBundleV1;
 }
 
-function claimFixture(): ClaimInsert {
+function claimFixture(over: Partial<ClaimInsert> = {}): ClaimInsert {
   return {
     claimId: CLAIM_ID,
     canonicalId: CANONICAL_ID,
@@ -155,10 +155,15 @@ function claimFixture(): ClaimInsert {
     counterarguments: [
       "Venue Xdex: converted_volume.usd 8210 USD is below the 10000 USD floor.",
     ],
+    ...over,
   };
 }
 
-async function seed(repos: Repos, bundle = bundleFixture()): Promise<void> {
+async function seed(
+  repos: Repos,
+  bundle = bundleFixture(),
+  claim = claimFixture(),
+): Promise<void> {
   void repos.issuers.put({
     id: ISSUER_ID,
     name: "Wrapper A",
@@ -177,7 +182,7 @@ async function seed(repos: Repos, bundle = bundleFixture()): Promise<void> {
     createdAt: AS_OF,
     completeBucketCount: 5,
   });
-  await repos.claims.insert(claimFixture());
+  await repos.claims.insert(claim);
   await repos.evidence.put({
     claimId: CLAIM_ID,
     bundleJson: bundle,
@@ -280,6 +285,22 @@ describe("GET /embed/[claimId]", () => {
     expect(sentence.indexOf("<h1")).toBeLessThan(
       sentence.indexOf("Wrapper A"),
     );
+    // The context row renders the formatted base hour, not the raw pin — the
+    // seed's plain-hour 14 keeps today's bytes.
+    expect(html).toContain(formatBaseHour(bundle.claim.baseHour));
+  });
+
+  it("base hour renders the human UTC hour for an epoch-ms pin, never the raw number", async () => {
+    const repos = createRepos("memory");
+    const claim = claimFixture({ baseHour: 1796709600000 });
+    await seed(
+      repos,
+      bundleFixture({ claim: { ...bundleFixture().claim, baseHour: 1796709600000 } }),
+      claim,
+    );
+    const html = await (await renderEmbed(repos)).text();
+    expect(html).toContain("2026-12-08 06:00 UTC");
+    expect(html).not.toContain("1796709600000");
   });
 
   it("payload stays under 50kb", async () => {

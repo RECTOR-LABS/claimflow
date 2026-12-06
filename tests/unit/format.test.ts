@@ -1,5 +1,11 @@
 import { expect, it } from "vitest";
-import { formatAge, formatPct, formatRobustScore, formatUsd } from "@/lib/format";
+import {
+  formatAge,
+  formatBaseHour,
+  formatPct,
+  formatRobustScore,
+  formatUsd,
+} from "@/lib/format";
 
 // Display formatters (SPEC-FE §4): pure, locale-pinned, deterministic — the
 // same number always renders the same string, so published prose can
@@ -53,4 +59,19 @@ it("formatAge renders human ages", () => {
   expect(formatAge(from, new Date(Date.parse(from) - 5_000).toISOString())).toBe(
     "0s ago",
   );
+});
+
+it("formatBaseHour renders an epoch-ms pin as a human UTC hour, timezone-independent", () => {
+  // Pinned string proves the UTC getters, never the host timezone: the same
+  // epoch-ms must render identically in every CI locale.
+  expect(formatBaseHour(1796709600000)).toBe("2026-12-08 06:00 UTC");
+  // Midnight and single-digit hours pad; a non-hour-aligned pin truncates to
+  // the hour label, never shows minutes.
+  expect(formatBaseHour(Date.UTC(2026, 0, 3, 0, 0, 0))).toBe("2026-01-03 00:00 UTC");
+  expect(formatBaseHour(Date.UTC(2026, 11, 8, 6, 41, 17))).toBe("2026-12-08 06:00 UTC");
+});
+
+it("formatBaseHour keeps the plain-hour seed bytes stable", () => {
+  expect(formatBaseHour(6)).toBe("6:00 UTC");
+  expect(formatBaseHour(14)).toBe("14:00 UTC");
 });

@@ -595,7 +595,7 @@ describe("CohortPage", () => {
 
     const section = screen.getByTestId("cohort-gold");
     // pinned inputs render read-only (computed values, editor never authors)
-    expect(within(section).getByText("14:00")).toBeTruthy();
+    expect(within(section).getByText("14:00 UTC")).toBeTruthy();
     expect(within(section).getByText("paxos-ecosystem")).toBeTruthy();
     // the stored hash and the hash this freeze will pin both render
     expect(within(section).getByText(storedCohort().cohortHash)).toBeTruthy();
@@ -607,6 +607,26 @@ describe("CohortPage", () => {
       ([path]) => /^\/api\/rwas\/[^/]+\/cohort$/.test(path),
     );
     expect(cohortFetches).toHaveLength(1);
+  });
+
+  it("base hour renders the human UTC hour for an epoch-ms pin, never the raw number", async () => {
+    vi.mocked(apiFetch).mockImplementation((async (path: string) => {
+      if (path === "/api/watchlist") {
+        return {
+          rows: [{ rwaId: "gold", slot: 1, status: "monitoring" }],
+        } as never;
+      }
+      if (/^\/api\/rwas\/[^/]+\/cohort$/.test(path)) {
+        return storedCohort({ baseHour: 1796709600000 }) as never;
+      }
+      throw new ApiContractError(`GET ${path} failed with status 404`);
+    }) as never);
+
+    render(await CohortPage());
+
+    const section = screen.getByTestId("cohort-gold");
+    expect(within(section).getByText("2026-12-08 06:00 UTC")).toBeTruthy();
+    expect(within(section).queryByText(/1796709600000/)).toBeNull();
   });
 
   it("renders the designed pre-freeze state when no cohort exists yet", async () => {

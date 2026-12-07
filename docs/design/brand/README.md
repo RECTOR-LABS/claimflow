@@ -65,3 +65,17 @@ that approval.
   surface at the approval gate rather than being masked by the inline symbols.
 - `previews-16px.png` — Playwright capture of `previews.html` (2× scale), the
   committed legibility evidence for the Task 40 gate.
+
+## Approval record
+
+```json
+{
+  "approvedBy": "RECTOR",
+  "approvedAt": "2026-12-08",
+  "variant": "as-revised — layered-evidence mark (a1294db) with the dark-ink fix baking ink at the svg root on dark variants (716d5b1); no further revision requested"
+}
+```
+
+Recorded from RECTOR's decision of record in the lane slate
+(`rector-asks.md`, 2026-12-08). Task 41–42 derived assets (favicon set,
+og-image, README badge) were unblocked by this approval.

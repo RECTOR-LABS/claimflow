@@ -15,6 +15,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import type { Sharp } from "sharp";
 import sharpIco from "sharp-ico";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,23 +25,19 @@ const docs = path.join(root, "docs", "design", "brand");
 const iconSvg = path.join(root, "src", "app", "icon.svg");
 
 /** Maskable safe zone: the glyph lives in the central 80% of the canvas. */
-async function renderMaskable(size: number): Promise<sharp.Sharp> {
+async function renderMaskable(size: number): Promise<Sharp> {
   const glyph = await sharp(iconSvg)
     .resize(Math.round(size * 0.8), Math.round(size * 0.8))
     .png()
     .toBuffer();
-  const bg =
-    size >= 256
-      ? // 512 renders tile at 409.6 → fractional; composite over paper and
-        // let the tile's rounded corners carry the shape.
-        { r: 249, g: 247, b: 244, alpha: 1 }
-      : { r: 249, g: 247, b: 244, alpha: 1 };
   return sharp({
     create: {
       width: size,
       height: size,
       channels: 4,
-      background: bg,
+      // Paper token oklch(0.977 0.005 85) — the glyph tile carries the
+      // rounded shape; the maskable canvas stays flat paper.
+      background: { r: 249, g: 247, b: 244, alpha: 1 },
     },
   }).composite([{ input: glyph, gravity: "centre" }]);
 }
@@ -49,12 +46,15 @@ async function main() {
   mkdirSync(brand, { recursive: true });
 
   // apple-touch-icon 180×180 (opaque paper background, no rounded corners —
-  // iOS masks it).
-  await sharp(iconSvg)
+  // iOS masks it). The copy under src/app is the Next apple-icon file
+  // convention, so the framework emits the apple-touch-icon link.
+  const applePng = await sharp(iconSvg)
     .resize(180, 180, { fit: "cover" })
     .flatten({ background: { r: 249, g: 247, b: 244 } })
     .png()
-    .toFile(path.join(brand, "apple-touch-icon.png"));
+    .toBuffer();
+  await sharp(applePng).toFile(path.join(brand, "apple-touch-icon.png"));
+  await sharp(applePng).toFile(path.join(root, "src", "app", "apple-icon.png"));
 
   // Maskable PWA icons.
   await (await renderMaskable(192)).png().toFile(path.join(brand, "icon-192-maskable.png"));

@@ -5,10 +5,22 @@ import { CommandPalette } from "@/components/editor/command-palette";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
+const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(PUBLIC_BASE_URL ?? "http://localhost:3000"),
   title: "ClaimFlow",
   description:
     "Weekly, evidence-grade divergence research for real-world-asset corridors.",
+  openGraph: {
+    type: "website",
+    siteName: "ClaimFlow",
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/brand/og-image.png"],
+  },
 };
 
 export default async function RootLayout({

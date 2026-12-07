@@ -12,6 +12,7 @@
  *   ink    oklch(0.24 0.007 85)  → #211F1C
  */
 import { mkdirSync } from "node:fs";
+import { copyFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -69,10 +70,15 @@ async function main() {
         .toBuffer(),
     ),
   );
+  const icoPath = path.join(brand, "favicon.ico");
   await sharpIco.sharpsToIco(
     frames.map((b) => sharp(b)),
-    path.join(brand, "favicon.ico"),
+    icoPath,
   );
+  // The copy under src/app is the Next favicon file convention: it serves
+  // /favicon.ico (Safari's default tab fetch — SVG favicons are ignored
+  // there) and emits the sizes=16x16 icon link.
+  await copyFile(icoPath, path.join(root, "src", "app", "favicon.ico"));
 
   // 16px legibility evidence: the exact 16px frame, plus a 4× view of the
   // same frame so the committed check shows pixel-level letterforms.

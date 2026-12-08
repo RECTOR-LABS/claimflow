@@ -129,6 +129,66 @@ describe("buildCycleEvidence consecutive-run measurement", () => {
     expect(report.note).toContain("partial publication detected");
   });
 
+  it("a broken publication inside an EXCLUDED cycle's window surfaces on the enclosing snapshot", () => {
+    // The re-review finding: a discovery: cycle at 22:17 (excluded from the
+    // run sequence) owns no window — its broken publication must attribute
+    // to the enclosing 22:05 snapshot, not vanish into the excluded cycle.
+    const brokenBundle = [{ claimId: "seed-demo-001", bundleHash: "stale-hash" }];
+    const publication = [
+      {
+        claimId: "seed-demo-001",
+        evidenceBundleHash: "live-hash",
+        createdAt: "2026-12-08T22:20:00.000Z",
+      },
+    ];
+    const rows = [
+      ...snapshotCycle("snap-21", 21),
+      ...snapshotCycle("snap-22", 22),
+      ...snapshotCycle("snap-23", 23),
+      ...events("discovery:2026-12-08T22:17:00.000Z", "2026-12-08T22:17:00.000Z", 2),
+    ];
+
+    const report = buildCycleEvidence(rows, publication, brokenBundle, "2026-12-09T00:00:00.000Z");
+    expect(report.consecutiveClean).toBe(1);
+    expect(report.complete).toBe(false);
+    const totalBroken = report.cycles.reduce((n, c) => n + c.brokenPublications, 0);
+    expect(totalBroken).toBe(1);
+    expect(report.note).toContain("partial publication detected");
+    expect(report.note).not.toContain("PRD DoD met");
+    // The excluded cycle itself stays publication-free; dirt landed on the
+    // enclosing snapshot.
+    const dirty = report.cycles.find((c) => c.brokenPublications > 0)!;
+    expect(dirty.cycleId.startsWith("cycle_")).toBe(true);
+  });
+
+  it("a run that reached 3 does not report complete while any publication is broken", () => {
+    // Broken publication inside an excluded cycle at the END of the ledger
+    // (after the last snapshot fired, before generatedAt) — the run over
+    // clean snapshots reaches 3, but totalBroken > 0 must hold the DoD.
+    const brokenBundle = [{ claimId: "seed-demo-001", bundleHash: "stale-hash" }];
+    const publication = [
+      {
+        claimId: "seed-demo-001",
+        evidenceBundleHash: "live-hash",
+        createdAt: "2026-12-08T23:40:00.000Z",
+      },
+    ];
+    const rows = [
+      ...snapshotCycle("snap-21", 21),
+      ...snapshotCycle("snap-22", 22),
+      ...snapshotCycle("snap-23", 23),
+      ...events("revision:2026-12-08T23:35:00.000Z", "2026-12-08T23:35:00.000Z", 2),
+    ];
+
+    const report = buildCycleEvidence(rows, publication, brokenBundle, "2026-12-08T23:50:00.000Z");
+    // The trailing excluded cycle's window rolls into the last snapshot's
+    // window, so 23:05 reads dirty (run 2) — and either way complete must
+    // be false while a publication is broken.
+    expect(report.consecutiveClean).toBe(2);
+    expect(report.complete).toBe(false);
+    expect(report.note).toContain("partial publication detected");
+  });
+
   it("an exact-hourly-gap non-snapshot cycle never counts toward the run", () => {
     // 60-minute gap from the 21:05 snapshot, but it fired at :20 — not the
     // scheduled hourly fire, so it is excluded however clean it is.

@@ -4,9 +4,11 @@
 
 ClaimFlow compiles one narrow, hard-to-fake question — *has one tokenized-RWA issuer's cumulative price path disconnected from the leave-one-out median path of its peer issuers?* — into one reproducible claim edition: one claim card, one short weekly note, one counterargument, and one hash-pinned evidence bundle. It is not a tokenization/venue/holder matrix (the Builder Kit recipe, RWAstats), not a peg-premium monitor (Stocklana), and not a launch-survival board (SHED); the formula, cohort freeze, fail-closed gates, and evidence bundle are the product, not the styling.
 
+[![ClaimFlow edition status](public/brand/readme-badge.svg)](#screenshots)
+
 **Track:** Superteam Earn × CoinGecko "Long Tail" hackathon — Analytics, Data & Media with CoinGecko Data.
 **UI stack (pinned):** shadcn/ui (new-york-v4) + Tailwind CSS v4 (CSS-first `@theme inline`, semantic OKLCH tokens, class dark mode) + Radix UI primitives; Recharts via the shadcn chart kit; Lucide icons; sonner toasts; cmdk command palette. Design language adopted from cal.com (embed/token architecture, MIT), dub (token/motion vocabulary — patterns and values only; dub is AGPL, no source copied), and Tremor Raw (Apache-2.0, copy-in with retained headers) + shadcn/ui (MIT) — see [`docs/DESIGN-ADR.md`](docs/DESIGN-ADR.md) ADR-013.
-**Status:** docs-only baseline. This repository currently contains the complete specification package only. No product code, dependencies, or deployment exist yet; see [Status](#8-status) and [Phased roadmap](#3-phased-roadmap).
+**Status:** implemented end-to-end for the hackathon slice — workspace, publication pipeline, editor, embed, and evidence surfaces build and run locally; see [Setup](#setup-verified-from-a-clean-clone) and [Status](#8-status).
 
 ---
 
@@ -34,6 +36,35 @@ A **Solana newsletter writer or protocol researcher** who publishes weekly about
 | **Hackathon slice (Dec 2026)** | K = 3 multi-RWA watchlist → per-member Solana-deployed target issuer → one canonical computed claim or honest no-claim edition per cycle | Full specification in `docs/PRD.md` §5; hourly snapshot cadence per member (≤ 25 calls/evaluation, ≤ 75/cycle), fail-closed everywhere, deterministic prose templates, deterministic edition selection (ADR-012) |
 | **Production v1** | Self-serve claim generation, watchlist growth beyond K = 3, automated corporate-action feeds, auto-published `latest-verified`, email/RSS delivery, verified-LLM narrative pass | Turns the single-editor publication factory into a product; `docs/PRD.md` §6 |
 | **Growth** | Second claim family (corporate-action-adjusted total return), labeled longitudinal research, API/feeds for other newsletters, i18n embeds | Never widens the judge path; `docs/PRD.md` §7 |
+
+## Build window
+
+All work in this repository was built from **1 Dec 2026** onward. The git history is the record: the repository's first commit is dated 2026-12-04 and every commit, branch, and merged pull request falls inside the hackathon window. Nothing predates the window, and no pre-existing codebase was re-submitted.
+
+## Setup (verified from a clean clone)
+
+Prerequisites: Node.js ~26 and pnpm 9 (the repo pins `packageManager`). The full path was verified end-to-end from a fresh clone — `pnpm install --frozen-lockfile && pnpm build && pnpm start` reached a live app in well under a minute against a warm pnpm content-addressable store (a cold store adds only download time), inside the 15-minute budget.
+
+```bash
+git clone <this repository>
+cd claimflow
+pnpm install --frozen-lockfile
+cp .env.example .env   # names only — fill values outside version control
+pnpm build && pnpm start   # http://localhost:3000
+```
+
+Without a `DATABASE_URL` the app still builds and boots: every data-backed surface renders its designed degraded state — labeled unavailable screens on the workspace, claim card, edition, and evidence pages — never a blank zero or a silent fallback (`.env.example` documents every name; never commit real keys).
+
+With a Postgres database (pooled Neon connection string in `DATABASE_URL`), the seeded demo edition and pipeline are available — each of these steps was run against a live database during verification:
+
+```bash
+npx drizzle-kit migrate      # apply the committed migrations
+pnpm tsx scripts/seed-demo.ts    # publish the synthetic seed edition (seed-demo-001)
+pnpm tsx scripts/run-cycle.ts    # one real watchlist snapshot cycle
+pnpm tsx scripts/run-weekly.ts   # generate the current week's edition draft
+```
+
+The seed edition (`seed-demo-001`) is visibly labeled synthetic everywhere it renders — claim card, embed watermark, and the `_meta` slot of the committed evidence bundle (`evidence/public/seed-demo-001.json`). It is never presented as observed market data.
 
 ## 4. How CoinGecko API is used
 
@@ -77,8 +108,9 @@ The hackathon submission ships **at least one canonical edition**: either the se
 
 ## 8. Status
 
-- **Current:** documentation baseline only — PRD, backend/frontend/UI-UX specs, ADRs. No code, no `package.json`, no deployment.
-- **Next:** RECTOR approval of the open decisions (`docs/DESIGN-ADR.md` §10), Day-1 external gates (`docs/SPEC-BE.md` §3), then the implementation plan. Nothing in this repository authorizes implementation.
+- **Current:** implemented end-to-end for the hackathon slice. The workspace, deterministic pipeline, publication, editor, embed, evidence, and methodology surfaces build green (`pnpm build`), pass the repository's own suite (`pnpm test`), and run locally from a clean clone (see [Setup](#setup-verified-from-a-clean-clone)).
+- **Submission boundary:** the production deployment at https://claimflow.rectorspace.com is SSO-guarded until the boundary flip (a RECTOR-gated step in `docs/plans/2026-12-04-claimflow-implementation-plan.md`); judge-facing verification recorded in this README's reproduction steps was performed against a local production-mode build (`pnpm build && pnpm start`) until the flip.
+- **Next:** boundary flip to public production, demo recording, submission. Nothing in this README authorizes changes outside the recorded plan.
 
 ## 9. Documentation index
 
@@ -127,6 +159,17 @@ Mapped to the track page's exact requirements:
 - [ ] Exactly one complimentary Analyst key; no webhooks; no rate-limit workarounds; no leaked keys; no fabricated results; no recipe reskin.
 - [ ] At least one canonical edition: verified claim or honest no-claim with rejection reason, plus the pinned evidence bundle and independent-review record.
 - [ ] Watchlist (`/`) renders the K = 3 members as fail-closed per-RWA status rows (no blank row), and the deterministic edition selection rule is shown, not hidden.
+
+## Screenshots
+
+The committed badge ([`public/brand/readme-badge.svg`](public/brand/readme-badge.svg), from the Phase-6 brand work) tracks the edition status. Submission screenshots below come from a local production-mode build seeded with the synthetic seed edition plus one real no-claim cycle; the seed edition is visibly labeled synthetic on every surface.
+
+| Surface | Screenshot | What it shows |
+|---|---|---|
+| Cohort review (workspace) | ![Cohort review](docs/design/shots/cohort-review.png) | The K = 3 watchlist as fail-closed per-RWA status rows from a real cycle — each row names its exact state and reason, plus the call-budget dashboard against the cycle cap |
+| Claim card | ![Claim card](docs/design/shots/claim-card.png) | The synthetic seed edition's claim card — headline sentence, computed fields string-matching the evidence bundle, formula block, quote/RPC verification rows, CoinGecko attribution |
+| Solana evidence | ![Solana evidence](docs/design/shots/solana-evidence.png) | The pinned evidence page with the quote-check and mint-check panels open — $100 quote-only Jupiter fields, `getAccountInfo`/`getTokenSupply` results with RPC slots, hash and recompute contract |
+| Weekly edition | ![Weekly edition](docs/design/shots/weekly-edition.png) | The honest no-claim weekly edition — rejection tallies per member, draft-state checklist, attribution |
 
 ## 13. Attribution
 

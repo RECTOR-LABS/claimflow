@@ -1,104 +1,108 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { runCycle } from "@/lib/pipeline/watchlist";
-import { buildCycleFixture } from "../helpers/cycle-fixtures";
+import { describe, expect, it } from "vitest";
+import { reconcileWatchlist } from "@/lib/pipeline/watchlist";
+import { createRepos } from "@/lib/repositories/types";
+import type { WatchlistMember } from "@/config/watchlist";
 
-// Watchlist reconcile (SPEC-BE §3.5, final-review fix wave): the cycle's
-// row materialization is authoritative for the ratified config — a config
-// change re-slots a member with its stored state preserved, a member
-// removed from config is pruned outright, and a re-run is idempotent. The
-// front door serves repos.watchlist.all() raw, so the stored set can never
-// contradict the "K members, one row each" copy.
+// Watchlist reconcile (SPEC-BE §3.5, final-review fix wave): the stored
+// watchlist table mirrors the ratified config exactly — a config change
+// re-slots a member with its stored state preserved, a member removed from
+// config is pruned outright, an unconfigured row never survives, and a
+// re-run is idempotent. Tested against the extracted helper directly over
+// memory repos, so re-slot state preservation is observable without the
+// cycle's status transitions overwriting it.
 
-function setWatchlistEnv(rwaIds: string[]): void {
-  for (const [slot, rwaId] of rwaIds.slice(0, 3).entries()) {
-    process.env[`WATCHLIST_${slot + 1}_ID`] = rwaId;
-  }
+const ROSTER: WatchlistMember[] = [
+  { slot: 1, rwaId: "gold" },
+  { slot: 2, rwaId: "nvidia" },
+  { slot: 3, rwaId: "direxion-daily-semi-bull-3x-etf" },
+];
+
+function repos() {
+  return createRepos("memory");
 }
 
-function clearWatchlistEnv(): void {
-  for (const slot of [1, 2, 3]) delete process.env[`WATCHLIST_${slot}_ID`];
-}
-
-describe("watchlist reconcile", () => {
-  afterEach(() => clearWatchlistEnv());
-
-  it("re-slots a member whose config slot changed, preserving its state, and prunes unconfigured rows", async () => {
-    const fixture = buildCycleFixture({ memberCount: 3 });
-    const [a, b, c] = fixture.members;
-
-    // Stored state from an older config: `b` sits in slot 3 with a blocked
-    // state, and a stale unconfigured row (the production orphan shape)
-    // squats in slot 2.
-    await fixture.repos.watchlist.upsert({
-      rwaId: a.rwaId,
-      slot: 1,
+describe("reconcileWatchlist", () => {
+  it("re-slots a member whose config slot changed, preserving its exact state", async () => {
+    const r = repos();
+    await r.watchlist.upsert({
+      rwaId: "nvidia",
+      slot: 3,
       status: "claim-detected",
-      candidateZ: 2.5,
+      candidateZ: 3.4,
+      lastCycleAt: "2026-12-08T21:05:44.357Z",
     });
-    await fixture.repos.watchlist.upsert({
-      rwaId: b.rwaId,
-      slot: 3,
-      status: "blocked",
-      blockedReason: "SCHEMA_DRIFT",
-    });
-    await fixture.repos.watchlist.upsert({
-      rwaId: "stale-orphan",
+
+    await reconcileWatchlist(r, ROSTER);
+
+    const rows = await r.watchlist.all();
+    expect(rows.map((row) => [row.rwaId, row.slot])).toEqual([
+      ["gold", 1],
+      ["nvidia", 2],
+      ["direxion-daily-semi-bull-3x-etf", 3],
+    ]);
+    const nvidia = rows.find((row) => row.rwaId === "nvidia")!;
+    // The re-slot carries the row whole: status, reason pairing, and the
+    // cycle bookkeeping are exactly what the previous cycle left behind.
+    expect(nvidia.status).toBe("claim-detected");
+    expect(nvidia.candidateZ).toBe(3.4);
+    expect(nvidia.lastCycleAt).toBe("2026-12-08T21:05:44.357Z");
+  });
+
+  it("materializes missing configured rows fresh and prunes unconfigured ones", async () => {
+    const r = repos();
+    // The production orphan shape: a stale id (removed from config) and a
+    // duplicate-slot squatter, with only part of the roster present.
+    await r.watchlist.upsert({ rwaId: "microsoft", slot: 2, status: "blocked", blockedReason: "STALE" });
+    await r.watchlist.upsert({ rwaId: "direxion-daily-semi-bull-3x-etf", slot: 3, status: "monitoring" });
+
+    await reconcileWatchlist(r, ROSTER);
+
+    const rows = await r.watchlist.all();
+    expect(rows.map((row) => row.rwaId)).toEqual([
+      "gold",
+      "nvidia",
+      "direxion-daily-semi-bull-3x-etf",
+    ]);
+    expect(rows.map((row) => row.slot)).toEqual([1, 2, 3]);
+    // New rows materialize in the scheduler's in-flight state.
+    expect(rows.find((row) => row.rwaId === "gold")!.status).toBe("monitoring");
+  });
+
+  it("leaves configured rows untouched when config matches storage", async () => {
+    const r = repos();
+    await r.watchlist.upsert({ rwaId: "gold", slot: 1, status: "blocked", blockedReason: "NO_ROUTE" });
+    await r.watchlist.upsert({ rwaId: "nvidia", slot: 2, status: "no-claim" });
+    await r.watchlist.upsert({ rwaId: "direxion-daily-semi-bull-3x-etf", slot: 3, status: "monitoring" });
+    const snapshot = await r.watchlist.all();
+
+    await reconcileWatchlist(r, ROSTER);
+
+    expect(await r.watchlist.all()).toEqual(snapshot);
+  });
+
+  it("never prunes a configured row, even a blocked one", async () => {
+    const r = repos();
+    await r.watchlist.upsert({
+      rwaId: "nvidia",
       slot: 2,
-      status: "monitoring",
-      lastCycleAt: new Date(0).toISOString(),
-    });
-
-    setWatchlistEnv([a.rwaId, b.rwaId, c.rwaId]);
-    const result = await runCycle({ cycleId: "cycle-reconcile", deps: fixture.deps });
-
-    // Exactly the configured set survives, in config slot order.
-    expect(result.rows.map((row) => row.rwaId)).toEqual([a.rwaId, b.rwaId, c.rwaId]);
-    expect(result.rows.map((row) => row.slot)).toEqual([1, 2, 3]);
-    const stored = await fixture.repos.watchlist.all();
-    expect(stored.map((row) => row.rwaId)).toEqual([a.rwaId, b.rwaId, c.rwaId]);
-    // The orphan is gone outright.
-    expect(stored.some((row) => row.rwaId === "stale-orphan")).toBe(false);
-  });
-
-  it("is idempotent on an immediate re-run", async () => {
-    const fixture = buildCycleFixture({ memberCount: 3 });
-    setWatchlistEnv(fixture.members.map((member) => member.rwaId));
-
-    try {
-      await runCycle({ cycleId: "cycle-reconcile-1", deps: fixture.deps });
-      const first = await fixture.repos.watchlist.all();
-      await runCycle({ cycleId: "cycle-reconcile-2", deps: fixture.deps });
-      const second = await fixture.repos.watchlist.all();
-      expect(second.map((row) => [row.rwaId, row.slot])).toEqual(
-        first.map((row) => [row.rwaId, row.slot]),
-      );
-    } finally {
-      clearWatchlistEnv();
-    }
-  });
-
-  it("materializes missing configured rows fresh and never prunes a configured one", async () => {
-    const fixture = buildCycleFixture({ memberCount: 3 });
-    const [a, b, c] = fixture.members;
-
-    // Only one row exists — and it is blocked; the reconcile must not
-    // remove it (pruning targets unconfigured rwaIds only) while the
-    // missing two are materialized.
-    await fixture.repos.watchlist.upsert({
-      rwaId: c.rwaId,
-      slot: 3,
       status: "blocked",
       blockedReason: "CYCLE_BUDGET_REACHED",
     });
 
-    setWatchlistEnv([a.rwaId, b.rwaId, c.rwaId]);
-    try {
-      await runCycle({ cycleId: "cycle-reconcile-3", deps: fixture.deps });
-      const rows = await fixture.repos.watchlist.all();
-      expect(rows.map((row) => row.rwaId)).toEqual([a.rwaId, b.rwaId, c.rwaId]);
-      expect(rows.map((row) => row.slot)).toEqual([1, 2, 3]);
-    } finally {
-      clearWatchlistEnv();
-    }
+    await reconcileWatchlist(r, ROSTER);
+
+    const rows = await r.watchlist.all();
+    expect(rows.map((row) => row.rwaId)).toEqual(ROSTER.map((member) => member.rwaId));
+    expect(rows.find((row) => row.rwaId === "nvidia")!.status).toBe("blocked");
+  });
+
+  it("is idempotent on a re-run", async () => {
+    const r = repos();
+    await r.watchlist.upsert({ rwaId: "nvidia", slot: 3, status: "claim-detected", candidateZ: 2.2 });
+
+    await reconcileWatchlist(r, ROSTER);
+    const first = await r.watchlist.all();
+    await reconcileWatchlist(r, ROSTER);
+    expect(await r.watchlist.all()).toEqual(first);
   });
 });

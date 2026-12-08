@@ -72,6 +72,39 @@ export type CycleEvidenceReport = {
 const HOURLY_MIN_GAP_MS = 45 * 60 * 1000;
 const HOURLY_MAX_GAP_MS = 75 * 60 * 1000;
 
+/** The hourly snapshot fires at :05 (vercel.json); tolerate dispatcher skew
+ * around that minute when attributing a cycle to the hourly schedule. */
+const SNAPSHOT_MINUTE = 5;
+const SNAPSHOT_MINUTE_TOLERANCE = 9;
+
+/**
+ * Is this cycle one of the hourly snapshot runs (the sequence the PRD DoD
+ * counts)? Two discriminators, documented for the note field:
+ *
+ * 1. Data discriminator — the other scheduled jobs tag their cycles
+ *    distinctly (`discovery:<ts>`, `revision:<ts>`), and the 15-minute
+ *    usage poll records no usage_events rows at all (it bills nothing: its
+ *    `/key` read runs outside any cycle). So any cycle id with one of
+ *    those prefixes is excluded outright.
+ * 2. Cadence attribution — the remaining `cycle_<ts>` ids are
+ *    snapshot-origin only when they STARTED on the hourly schedule (within
+ *    ±9 minutes of the :05 fire). Manual/on-demand `cycle_` runs (scripts/
+ *    run-cycle.ts, the on-demand trigger) and any other interleaved noise
+ *    are excluded, so the measured run is genuinely the scheduled hourly
+ *    sequence — raw array adjacency would reset the run whenever a
+ *    non-hourly cycle lands between two snapshot fires.
+ */
+export function isSnapshotOriginCycle(cycleId: string, startedAt: string): boolean {
+  if (cycleId.startsWith("discovery:") || cycleId.startsWith("revision:")) {
+    return false;
+  }
+  const minute = new Date(startedAt).getUTCMinutes();
+  return (
+    minute <= SNAPSHOT_MINUTE + SNAPSHOT_MINUTE_TOLERANCE ||
+    minute >= 60 - (SNAPSHOT_MINUTE_TOLERANCE - SNAPSHOT_MINUTE)
+  );
+}
+
 /**
  * Group the cycle ledger into per-cycle summaries ordered by start time,
  * check each cycle's publications against the stored bundles, and count the
@@ -133,17 +166,29 @@ export function buildCycleEvidence(
     cycles[i].clean = cycles[i].brokenPublications === 0;
   }
 
-  // Longest run of consecutive hourly clean cycles.
+  // Longest run of consecutive clean hourly SNAPSHOT cycles (PRD DoD):
+  // the run is measured over the snapshot-origin sequence only, with the
+  // 45–75m gap check between consecutive SNAPSHOT fires — interleaved
+  // non-snapshot cycles (usage-cadence noise, manual runs, discovery/
+  // revisions) neither extend nor reset the hourly run. Raw array
+  // adjacency would reset the run every hour such a cycle lands between
+  // two snapshot fires, making the DoD unreachable by construction while
+  // any other job fires.
+  const snapshotCycles = cycles.filter((c) =>
+    isSnapshotOriginCycle(c.cycleId, c.startedAt),
+  );
+  const excluded = cycles.length - snapshotCycles.length;
   let consecutiveClean = 0;
   let run = 0;
-  for (let i = 0; i < cycles.length; i++) {
-    if (!cycles[i].clean) {
+  for (let i = 0; i < snapshotCycles.length; i++) {
+    if (!snapshotCycles[i].clean) {
       run = 0;
       continue;
     }
     if (run > 0) {
       const gapMs =
-        Date.parse(cycles[i].startedAt) - Date.parse(cycles[i - 1].startedAt);
+        Date.parse(snapshotCycles[i].startedAt) -
+        Date.parse(snapshotCycles[i - 1].startedAt);
       if (gapMs < HOURLY_MIN_GAP_MS || gapMs > HOURLY_MAX_GAP_MS) run = 0;
     }
     run++;
@@ -152,13 +197,14 @@ export function buildCycleEvidence(
 
   const complete = consecutiveClean >= 3;
   const totalBroken = cycles.reduce((n, c) => n + c.brokenPublications, 0);
+  const basis = `${consecutiveClean} consecutive clean hourly snapshot cycle(s); ${excluded} non-snapshot-cadence cycle(s) excluded (usage-cadence/manual/discovery/revision runs)`;
   const note = complete
-    ? `${consecutiveClean} consecutive hourly cycles with no partial publication — PRD DoD met`
+    ? `${basis} — PRD DoD met`
     : cycles.length === 0
       ? "no usage_events rows yet — the scheduler has not run"
       : totalBroken > 0
-        ? `${totalBroken} publication(s) reference bundles evidence_bundles does not store — partial publication detected`
-        : `only ${consecutiveClean} consecutive clean hourly cycle(s) accumulated — PRD DoD needs 3; remaining wait noted in the task report`;
+        ? `${totalBroken} publication(s) reference bundles evidence_bundles does not store — partial publication detected; ${basis}`
+        : `PRD DoD needs 3: ${basis}; remaining wait noted in the task report`;
 
   return {
     generatedAt,
@@ -210,13 +256,14 @@ function writeCycles(report: CycleEvidenceReport, outDir: string): string {
   return outPath;
 }
 
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-
 const isDirectInvocation =
   process.argv[1] !== undefined &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isDirectInvocation) {
+  // import.meta.url is a file URL only under direct node/tsx execution;
+  // module consumers (tests) may load this file through other loaders.
+  const repoRoot = fileURLToPath(new URL("..", import.meta.url));
   loadDotEnv(`${repoRoot}/.env`);
   const outDir =
     process.argv[2] ?? path.join(repoRoot, "evidence", "submission");

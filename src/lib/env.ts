@@ -40,10 +40,17 @@ export function optionalEnv(name: string): string | undefined {
  * can never succeed. Values are never exposed, only their presence. Read
  * at request time (the root layout renders per request under the nonce
  * CSP), so a redeploy with the editor env synced flips the flag.
+ *
+ * The session secret must also be usable: iron-session fails closed on a
+ * secret shorter than 32 chars, so a short or placeholder value (an env
+ * pull's `[SENSITIVE]`, for instance) would still surface editor links
+ * whose login can never succeed — it counts as unconfigured here.
  */
 export function editorConfigured(): boolean {
+  const secret = read("EDITOR_SESSION_SECRET");
   return (
     read("EDITOR_PASSWORD") !== undefined &&
-    read("EDITOR_SESSION_SECRET") !== undefined
+    secret !== undefined &&
+    secret.length >= 32
   );
 }

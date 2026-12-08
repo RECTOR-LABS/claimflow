@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-08T20:07:55.110Z",
+  "requiredConsecutive": 3,
+  "consecutiveClean": 1,
+  "complete": false,
+  "note": "only 1 consecutive clean hourly cycle(s) accumulated — PRD DoD needs 3; remaining wait noted in the task report",
+  "cycles": [
+    {
+      "cycleId": "cycle_2026-12-06T10:04:01.783Z",
+      "startedAt": "2026-12-06T10:04:07.136Z",
+      "lastEventAt": "2026-12-06T10:04:11.679Z",
+      "events": 2,
+      "notOkEvents": 2,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-06T10:04:47.006Z",
+      "startedAt": "2026-12-06T10:04:50.830Z",
+      "lastEventAt": "2026-12-06T10:04:55.326Z",
+      "events": 2,
+      "notOkEvents": 2,
+      "publications": 1,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T03:30:53.952Z",
+      "startedAt": "2026-12-08T03:30:58.202Z",
+      "lastEventAt": "2026-12-08T03:31:03.244Z",
+      "events": 2,
+      "notOkEvents": 1,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T03:36:16.630Z",
+      "startedAt": "2026-12-08T03:36:22.078Z",
+      "lastEventAt": "2026-12-08T03:37:05.545Z",
+      "events": 10,
+      "notOkEvents": 0,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    }
+  ]
+}

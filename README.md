@@ -43,7 +43,7 @@ All work in this repository was built from **1 Dec 2026** onward. The git histor
 
 ## Setup (verified from a clean clone)
 
-Prerequisites: Node.js ~26 and pnpm 9 (the repo pins `packageManager`). The full path was verified end-to-end from a fresh clone — `pnpm install --frozen-lockfile && pnpm build && pnpm start` reached a live app in well under a minute against a warm pnpm content-addressable store (a cold store adds only download time), inside the 15-minute budget.
+Prerequisites: Node.js ~26 and pnpm 9 (the repo pins `packageManager`). The full path was verified end-to-end from a tree copy equivalent to a fresh clone (nothing git-dependent) — `pnpm install --frozen-lockfile && pnpm build && pnpm start` reached a live app in well under a minute against a warm pnpm content-addressable store (a cold store adds only download time), inside the 15-minute budget.
 
 ```bash
 git clone <this repository>
@@ -53,7 +53,7 @@ cp .env.example .env   # names only — fill values outside version control
 pnpm build && pnpm start   # http://localhost:3000
 ```
 
-Without a `DATABASE_URL` the app still builds and boots: every data-backed surface renders its designed degraded state — labeled unavailable screens on the workspace, claim card, edition, and evidence pages — never a blank zero or a silent fallback (`.env.example` documents every name; never commit real keys).
+Without a `DATABASE_URL` the app still builds and boots: every data-backed surface renders its designed degraded state — labeled unavailable screens on the workspace, claim card, edition, and evidence pages — while the unauthenticated JSON API routes (e.g. `/api/watchlist`, `/evidence/{id}.json`) return a 5xx without a database connection (a named-error-envelope follow-up is tracked) — never a blank zero or a silent fallback (`.env.example` documents every name; never commit real keys).
 
 With a Postgres database (pooled Neon connection string in `DATABASE_URL`), the seeded demo edition and pipeline are available — each of these steps was run against a live database during verification:
 

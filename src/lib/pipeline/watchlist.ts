@@ -1,4 +1,4 @@
-import { watchlistConfig } from "@/config/watchlist";
+import { watchlistConfig, type WatchlistMember } from "@/config/watchlist";
 import { UsageRecorder } from "@/lib/budget/usage";
 import { KEY_CACHE_KEY } from "@/lib/cg/client";
 import {
@@ -9,6 +9,7 @@ import {
 } from "@/lib/pipeline/edition-select";
 import type { ClaimCandidate, EvalDeps } from "@/lib/pipeline/evaluate";
 import { evaluateMember } from "@/lib/pipeline/evaluate";
+import type { Repos } from "@/lib/repositories/types";
 import type { WatchlistRow } from "@/lib/status";
 import { watchlistRowStatus, type Status } from "@/lib/status";
 
@@ -55,6 +56,38 @@ function isWatchlistStop(status: Status): boolean {
 const PIPELINE_ACTOR = "claimflow-pipeline";
 
 /**
+ * Reconcile the stored rows against the ratified config (§3.5: the
+ * watchlist table mirrors the config exactly — no configured row is ever
+ * missing or blank, and no unconfigured row outlives its slot). Every
+ * configured member gets its row: a missing one is materialized fresh
+ * (`monitoring`, the scheduler's in-flight state), and a member whose slot
+ * moved in config is re-slotted with its exact state preserved — status
+ * transitions belong to the cycle, never to a re-slot. Rows whose rwaId is
+ * absent from config are pruned outright, so a stale or duplicated entry
+ * can never contradict the front door's "one row per member" copy.
+ * Idempotent: a re-run over the same config changes nothing.
+ */
+export async function reconcileWatchlist(
+  repos: Pick<Repos, "watchlist">,
+  members: WatchlistMember[],
+): Promise<void> {
+  const storedRows = await repos.watchlist.all();
+  const byId = new Map(storedRows.map((row) => [row.rwaId, row]));
+  const configuredIds = new Set(members.map((member) => member.rwaId));
+  for (const member of members) {
+    const existing = byId.get(member.rwaId);
+    if (existing === undefined) {
+      await repos.watchlist.upsert({ rwaId: member.rwaId, slot: member.slot, status: "monitoring" });
+    } else if (existing.slot !== member.slot) {
+      await repos.watchlist.upsert({ ...existing, slot: member.slot });
+    }
+  }
+  for (const row of storedRows) {
+    if (!configuredIds.has(row.rwaId)) await repos.watchlist.remove(row.rwaId);
+  }
+}
+
+/**
  * Monday 00:00 UTC of the date's ISO week, as the edition week key
  * (`YYYY-MM-DD`): one draft per ISO week (§9.5).
  */
@@ -83,14 +116,7 @@ export async function runCycle(opts: { cycleId: string; deps: EvalDeps }): Promi
   const breakerOpen = recorder.breakerOpen();
   const members = watchlistConfig().members;
 
-  // Materialize a row for every configured member without one (§3.5: the
-  // scheduler sets `monitoring`; no row is ever missing or blank).
-  const known = new Set((await repos.watchlist.all()).map((row) => row.rwaId));
-  for (const member of members) {
-    if (!known.has(member.rwaId)) {
-      await repos.watchlist.upsert({ rwaId: member.rwaId, slot: member.slot, status: "monitoring" });
-    }
-  }
+  await reconcileWatchlist(repos, members);
 
   const skipped: CycleResult["skipped"] = [];
   const rejections: EditionDraft["rejections"] = [];

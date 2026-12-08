@@ -108,6 +108,13 @@ export type WatchlistRepo = {
     at?: string,
     candidateZ?: number,
   ): Promise<void>;
+  /**
+   * Drop one row outright. The reconcile (SPEC-BE §3.5) uses this to prune
+   * rows whose `rwaId` is no longer in the ratified config — an orphaned
+   * row must never outlive its slot. A no-op when the row is absent, so a
+   * re-run is idempotent.
+   */
+  remove(rwaId: string): Promise<void>;
 };
 
 export type CohortRepo = {

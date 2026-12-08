@@ -72,6 +72,39 @@ export type CycleEvidenceReport = {
 const HOURLY_MIN_GAP_MS = 45 * 60 * 1000;
 const HOURLY_MAX_GAP_MS = 75 * 60 * 1000;
 
+/** The hourly snapshot fires at :05 (vercel.json); tolerate dispatcher skew
+ * around that minute when attributing a cycle to the hourly schedule. */
+const SNAPSHOT_MINUTE = 5;
+const SNAPSHOT_MINUTE_TOLERANCE = 9;
+
+/**
+ * Is this cycle one of the hourly snapshot runs (the sequence the PRD DoD
+ * counts)? Two discriminators, documented for the note field:
+ *
+ * 1. Data discriminator — snapshot cycles are `cycle_<ts>` ids. The other
+ *    scheduled jobs tag theirs distinctly (`discovery:<ts>`,
+ *    `revision:<ts>`), and the 15-minute usage poll records no
+ *    usage_events rows at all (it bills nothing: its `/key` read runs
+ *    outside any cycle). An allowlist on the `cycle_` prefix excludes
+ *    every other tag, known or future.
+ * 2. Cadence attribution — a `cycle_` id is snapshot-origin only when the
+ *    cycle STARTED on the hourly schedule (circular minute-distance ≤ 9
+ *    from the :05 fire). Manual/on-demand `cycle_` runs (scripts/
+ *    run-cycle.ts, the on-demand trigger) that fire within that tolerance
+ *    are indistinguishable from scheduled fires and count as snapshot
+ *    fires — disclosed here and in the note basis. Off-schedule cycles
+ *    are excluded, so the measured run is genuinely the scheduled hourly
+ *    sequence — raw array adjacency would reset the run whenever a
+ *    non-hourly cycle lands between two snapshot fires.
+ */
+export function isSnapshotOriginCycle(cycleId: string, startedAt: string): boolean {
+  if (!cycleId.startsWith("cycle_")) return false;
+  const minute = new Date(startedAt).getUTCMinutes();
+  const after = (minute - SNAPSHOT_MINUTE + 60) % 60;
+  const before = (SNAPSHOT_MINUTE - minute + 60) % 60;
+  return after <= SNAPSHOT_MINUTE_TOLERANCE || before <= SNAPSHOT_MINUTE_TOLERANCE;
+}
+
 /**
  * Group the cycle ledger into per-cycle summaries ordered by start time,
  * check each cycle's publications against the stored bundles, and count the
@@ -107,58 +140,86 @@ export function buildCycleEvidence(
     })
     .sort((a, b) => a.startedAt.localeCompare(b.startedAt));
 
-  // A publication belongs to the cycle whose window contains its createdAt:
-  // from the cycle's start to the next cycle's start (the last cycle owns up
-  // to `generatedAt`). A cycle with no window coverage (publication before
-  // the first cycle) stays unassigned — pre-ledger history, not cycle dirt.
+  // A publication belongs to the snapshot cycle whose window contains its
+  // createdAt. Windows are sliced over the SNAPSHOT-ORIGIN sequence only
+  // (snapshot i owns [startedAt, next snapshot's startedAt); the last
+  // snapshot owns up to max(generatedAt, its own lastEventAt)) — the same
+  // window rule as before, applied to the sequence the run measures. An
+  // excluded (off-cadence or other-job) cycle never owns a window: its
+  // publications are attributed to the ENCLOSING snapshot fire, so dirt
+  // can never be silently absorbed by a cycle the run excludes — the
+  // enclosing snapshot reads dirty and the run resets, exactly as raw
+  // adjacency surfaced it pre-fix. A publication before the first
+  // snapshot's start stays unassigned — pre-ledger history, not cycle
+  // dirt (unchanged doctrine).
   const stored = new Set(
     storedBundles.map((b) => `${b.claimId}\u0000${b.bundleHash}`),
   );
-  for (let i = 0; i < cycles.length; i++) {
-    const windowEnd =
-      i + 1 < cycles.length
-        ? cycles[i + 1].startedAt
-        : generatedAt > cycles[i].lastEventAt
-          ? generatedAt
-          : cycles[i].lastEventAt;
-    for (const pub of publications) {
-      if (pub.createdAt < cycles[i].startedAt || pub.createdAt >= windowEnd) {
-        continue;
-      }
-      cycles[i].publications++;
-      if (!stored.has(`${pub.claimId}\u0000${pub.evidenceBundleHash}`)) {
-        cycles[i].brokenPublications++;
-      }
+  const snapshotCycles = cycles.filter((c) =>
+    isSnapshotOriginCycle(c.cycleId, c.startedAt),
+  );
+  const windowEnd = (index: number): string => {
+    const cycle = snapshotCycles[index];
+    if (index + 1 < snapshotCycles.length) {
+      return snapshotCycles[index + 1].startedAt;
     }
-    cycles[i].clean = cycles[i].brokenPublications === 0;
+    return generatedAt > cycle.lastEventAt ? generatedAt : cycle.lastEventAt;
+  };
+  for (const pub of publications) {
+    const owner = snapshotCycles.findIndex(
+      (cycle, i) =>
+        pub.createdAt >= cycle.startedAt && pub.createdAt < windowEnd(i),
+    );
+    if (owner === -1) continue; // pre-ledger history — no snapshot window covers it
+    snapshotCycles[owner].publications++;
+    if (!stored.has(`${pub.claimId}\u0000${pub.evidenceBundleHash}`)) {
+      snapshotCycles[owner].brokenPublications++;
+    }
+  }
+  for (const cycle of cycles) {
+    cycle.clean = cycle.brokenPublications === 0;
   }
 
-  // Longest run of consecutive hourly clean cycles.
+  // Longest run of consecutive clean hourly SNAPSHOT cycles (PRD DoD):
+  // the run is measured over the snapshot-origin sequence only, with the
+  // 45–75m gap check between consecutive SNAPSHOT fires — interleaved
+  // non-snapshot cycles (usage-cadence noise, manual runs, discovery/
+  // revisions) neither extend nor reset the hourly run. Raw array
+  // adjacency would reset the run every hour such a cycle lands between
+  // two snapshot fires, making the DoD unreachable by construction while
+  // any other job fires.
+  const excluded = cycles.length - snapshotCycles.length;
   let consecutiveClean = 0;
   let run = 0;
-  for (let i = 0; i < cycles.length; i++) {
-    if (!cycles[i].clean) {
+  for (let i = 0; i < snapshotCycles.length; i++) {
+    if (!snapshotCycles[i].clean) {
       run = 0;
       continue;
     }
     if (run > 0) {
       const gapMs =
-        Date.parse(cycles[i].startedAt) - Date.parse(cycles[i - 1].startedAt);
+        Date.parse(snapshotCycles[i].startedAt) -
+        Date.parse(snapshotCycles[i - 1].startedAt);
       if (gapMs < HOURLY_MIN_GAP_MS || gapMs > HOURLY_MAX_GAP_MS) run = 0;
     }
     run++;
     if (run > consecutiveClean) consecutiveClean = run;
   }
 
-  const complete = consecutiveClean >= 3;
   const totalBroken = cycles.reduce((n, c) => n + c.brokenPublications, 0);
+  // The DoD is met only when the run reached 3 AND no partial publication
+  // exists anywhere in the ledger (including inside excluded cycles'
+  // windows, which attribute to their enclosing snapshot) — "PRD DoD met"
+  // must never print while brokenPublications > 0.
+  const complete = consecutiveClean >= 3 && totalBroken === 0;
+  const basis = `${consecutiveClean} consecutive clean hourly snapshot cycle(s); ${excluded} non-snapshot-cadence cycle(s) excluded (off-schedule or other-job runs; their window publications attribute to the enclosing snapshot)`;
   const note = complete
-    ? `${consecutiveClean} consecutive hourly cycles with no partial publication — PRD DoD met`
+    ? `${basis} — PRD DoD met`
     : cycles.length === 0
       ? "no usage_events rows yet — the scheduler has not run"
       : totalBroken > 0
-        ? `${totalBroken} publication(s) reference bundles evidence_bundles does not store — partial publication detected`
-        : `only ${consecutiveClean} consecutive clean hourly cycle(s) accumulated — PRD DoD needs 3; remaining wait noted in the task report`;
+        ? `${totalBroken} publication(s) reference bundles evidence_bundles does not store — partial publication detected; ${basis}`
+        : `PRD DoD needs 3: ${basis}; remaining wait noted in the task report`;
 
   return {
     generatedAt,
@@ -210,13 +271,14 @@ function writeCycles(report: CycleEvidenceReport, outDir: string): string {
   return outPath;
 }
 
-const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-
 const isDirectInvocation =
   process.argv[1] !== undefined &&
   import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isDirectInvocation) {
+  // import.meta.url is a file URL only under direct node/tsx execution;
+  // module consumers (tests) may load this file through other loaders.
+  const repoRoot = fileURLToPath(new URL("..", import.meta.url));
   loadDotEnv(`${repoRoot}/.env`);
   const outDir =
     process.argv[2] ?? path.join(repoRoot, "evidence", "submission");

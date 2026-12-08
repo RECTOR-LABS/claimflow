@@ -108,7 +108,7 @@ The hackathon submission ships **at least one canonical edition**: either the se
 
 ## 8. Status
 
-- **Current:** implemented end-to-end for the hackathon slice. The workspace, deterministic pipeline, publication, editor, embed, evidence, and methodology surfaces build green (`pnpm build`), pass the repository's own suite (`pnpm test`), and run locally from a clean clone (see [Setup](#setup-verified-from-a-clean-clone)).
+- **Current:** implemented end-to-end for the hackathon slice. The workspace, deterministic pipeline, publication, editor, embed, evidence, and methodology surfaces build green (`pnpm build`), pass the repository's own suite (`pnpm test`), and run locally from a clean clone (see [Setup](#setup-verified-from-a-clean-clone)). Each watchlist cycle reconciles the stored rows to the ratified config: every configured member is re-slotted or materialized, and rows no longer in config are pruned outright — the front door always serves exactly one row per configured member.
 - **Submission boundary:** the production deployment at https://claimflow.rectorspace.com is SSO-guarded until the boundary flip (a RECTOR-gated step in `docs/plans/2026-12-04-claimflow-implementation-plan.md`); judge-facing verification recorded in this README's reproduction steps was performed against a local production-mode build (`pnpm build && pnpm start`) until the flip.
 - **Next:** boundary flip to public production, demo recording, submission. Nothing in this README authorizes changes outside the recorded plan.
 

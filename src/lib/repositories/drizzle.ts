@@ -107,6 +107,11 @@ export function createDrizzleRepos(db: NeonDB): Repos {
         throw new Error(`no watchlist row for ${rwaId}`);
       }
     },
+    async remove(rwaId) {
+      await db
+        .delete(schema.watchlistEntries)
+        .where(eq(schema.watchlistEntries.rwaId, rwaId));
+    },
   };
 
   const cohorts: CohortRepo = {

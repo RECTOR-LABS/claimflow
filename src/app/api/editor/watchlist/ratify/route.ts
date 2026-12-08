@@ -41,6 +41,14 @@ export async function POST(
   for (const entry of entries) {
     await deps.repos.watchlist.upsert(entry);
   }
+  // Ratification is authoritative for the roster (§3.5): rows no longer in
+  // config are pruned outright — a stale id must never reappear on the
+  // front door, and the reconcile alone (scheduler-side) must not be the
+  // only prune path.
+  const ratifiedIds = new Set(rwaIds);
+  for (const row of before) {
+    if (!ratifiedIds.has(row.rwaId)) await deps.repos.watchlist.remove(row.rwaId);
+  }
 
   await auditMutation(deps.repos, {
     action: "watchlist.ratify",

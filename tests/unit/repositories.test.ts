@@ -131,6 +131,12 @@ describe("repositories (memory)", () => {
       status: "monitoring",
       lastCycleAt: "2026-12-05T11:00:00.000Z",
     });
+
+    // remove drops the row outright (the reconcile's prune path) and is a
+    // no-op when the row is already absent — idempotent by contract.
+    await repos.watchlist.remove("bitcoin");
+    expect(await repos.watchlist.all()).toEqual([]);
+    await expect(repos.watchlist.remove("bitcoin")).resolves.toBeUndefined();
   });
 
   it("claim insert and byId round-trip", async () => {

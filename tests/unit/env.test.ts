@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { MissingEnvError, optionalEnv, requireEnv } from "@/lib/env";
+import { editorConfigured, MissingEnvError, optionalEnv, requireEnv } from "@/lib/env";
 import { watchlistConfig } from "@/config/watchlist";
 
 // Server-side environment access (SPEC-BE §14): required variables fail
@@ -79,4 +79,35 @@ it("watchlist config keeps ratified slots and flags short lists degraded", () =>
   const single = watchlistConfig();
   expect(single.degraded).toBe(true);
   expect(single.members).toEqual([{ slot: 1, rwaId: "rwa-1" }]);
+});
+
+// editorConfigured (final-review fix wave): public boolean only — presence
+// of both editor variables, with the session secret required to be usable
+// (iron-session fails closed below 32 chars). Placeholder or short values
+// count as unconfigured so the palette never links a login that 500s.
+const EDITOR_VARS = ["EDITOR_PASSWORD", "EDITOR_SESSION_SECRET"] as const;
+const SECRET32 = "a".repeat(32);
+
+it("editorConfigured is true only when both editor variables are usable", () => {
+  for (const name of EDITOR_VARS) {
+    saved.set(name, process.env[name]);
+    setEnv(name, undefined);
+  }
+
+  expect(editorConfigured()).toBe(false);
+
+  setEnv("EDITOR_PASSWORD", "correct-horse");
+  setEnv("EDITOR_SESSION_SECRET", SECRET32);
+  expect(editorConfigured()).toBe(true);
+
+  // iron-session's own floor: a short secret cannot seal a session.
+  setEnv("EDITOR_SESSION_SECRET", "[SENSITIVE]");
+  expect(editorConfigured()).toBe(false);
+  setEnv("EDITOR_SESSION_SECRET", "short-secret");
+  expect(editorConfigured()).toBe(false);
+
+  // Missing password is unconfigured even with a good secret.
+  setEnv("EDITOR_SESSION_SECRET", SECRET32);
+  setEnv("EDITOR_PASSWORD", "");
+  expect(editorConfigured()).toBe(false);
 });

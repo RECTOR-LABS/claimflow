@@ -51,9 +51,21 @@ function Kbd({ children }: { children: string }) {
   );
 }
 
-export function CommandPalette() {
+export function CommandPalette({
+  editorConfigured,
+}: {
+  /**
+   * Public posture flag from the server (`@/lib/env`): when the editor env
+   * is absent, the Editor group degrades away instead of linking to a
+   * sign-in that can never succeed. No secret value crosses this boundary.
+   */
+  editorConfigured: boolean;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const routes = editorConfigured
+    ? ROUTES
+    : ROUTES.filter((route) => route.group === "Public");
 
   const navigate = useCallback(
     (href: string) => {
@@ -80,7 +92,7 @@ export function CommandPalette() {
     if (!open) return;
     const onJump = (event: KeyboardEvent) => {
       if (!event.altKey || event.metaKey || event.ctrlKey) return;
-      const route = ROUTES.find(
+      const route = routes.find(
         (candidate) => candidate.chip.toLowerCase() === event.key.toLowerCase(),
       );
       if (route === undefined) return;
@@ -89,7 +101,7 @@ export function CommandPalette() {
     };
     document.addEventListener("keydown", onJump);
     return () => document.removeEventListener("keydown", onJump);
-  }, [open, navigate]);
+  }, [open, navigate, routes]);
 
   return (
     <>
@@ -114,9 +126,9 @@ export function CommandPalette() {
           <CommandInput placeholder="Search pages…" />
           <CommandList>
             <CommandEmpty>No page matches.</CommandEmpty>
-            {[...new Set(ROUTES.map((route) => route.group))].map((group) => (
+            {[...new Set(routes.map((route) => route.group))].map((group) => (
               <CommandGroup key={group} heading={group}>
-                {ROUTES.filter((route) => route.group === group).map(
+                {routes.filter((route) => route.group === group).map(
                   (route) => (
                     <CommandItem
                       key={route.href}

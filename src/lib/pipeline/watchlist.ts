@@ -83,13 +83,29 @@ export async function runCycle(opts: { cycleId: string; deps: EvalDeps }): Promi
   const breakerOpen = recorder.breakerOpen();
   const members = watchlistConfig().members;
 
-  // Materialize a row for every configured member without one (§3.5: the
-  // scheduler sets `monitoring`; no row is ever missing or blank).
-  const known = new Set((await repos.watchlist.all()).map((row) => row.rwaId));
+  // Reconcile the stored rows against the ratified config (§3.5: the
+  // watchlist table mirrors the config exactly — no configured row is ever
+  // missing or blank, and no unconfigured row outlives its slot). Every
+  // configured member gets its row: a missing one is materialized fresh
+  // (`monitoring`, the scheduler's in-flight state), and a member whose
+  // slot moved in config is re-slotted with its exact state preserved —
+  // status transitions belong to the cycle below, never to a re-slot.
+  // Rows whose rwaId is absent from config are pruned outright, so a stale
+  // or duplicated entry can never contradict the front door's "one row per
+  // member" copy.
+  const storedRows = await repos.watchlist.all();
+  const byId = new Map(storedRows.map((row) => [row.rwaId, row]));
+  const configuredIds = new Set(members.map((member) => member.rwaId));
   for (const member of members) {
-    if (!known.has(member.rwaId)) {
+    const existing = byId.get(member.rwaId);
+    if (existing === undefined) {
       await repos.watchlist.upsert({ rwaId: member.rwaId, slot: member.slot, status: "monitoring" });
+    } else if (existing.slot !== member.slot) {
+      await repos.watchlist.upsert({ ...existing, slot: member.slot });
     }
+  }
+  for (const row of storedRows) {
+    if (!configuredIds.has(row.rwaId)) await repos.watchlist.remove(row.rwaId);
   }
 
   const skipped: CycleResult["skipped"] = [];

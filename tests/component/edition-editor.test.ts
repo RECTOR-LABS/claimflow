@@ -588,7 +588,7 @@ describe("OriginalityRubric", () => {
 
 describe("CommandPalette", () => {
   it("command palette opens with cmd k and lists routes", async () => {
-    render(createElement(CommandPalette));
+    render(createElement(CommandPalette, { editorConfigured: true }));
 
     // the trigger advertises the shortcut
     const trigger = screen.getByTestId("command-palette-trigger");
@@ -614,10 +614,31 @@ describe("CommandPalette", () => {
   });
 
   it("alt+letter shortcuts navigate without typing into the filter", async () => {
-    render(createElement(CommandPalette));
+    render(createElement(CommandPalette, { editorConfigured: true }));
     fireEvent.keyDown(document, { key: "k", metaKey: true, ctrlKey: false });
     const dialog = await screen.findByRole("dialog");
     fireEvent.keyDown(dialog, { key: "w", altKey: true });
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/"));
+  });
+
+  it("hides the editor group when the editor is not configured", async () => {
+    render(createElement(CommandPalette, { editorConfigured: false }));
+    fireEvent.keyDown(document, { key: "k", metaKey: true, ctrlKey: false });
+    const dialog = await screen.findByRole("dialog");
+
+    // The public routes stay reachable; the editor workflow degrades away
+    // entirely — no sign-in link that could never succeed.
+    const options = within(dialog).getAllByRole("option");
+    const labels = options.map((o) => o.textContent);
+    expect(labels.some((t) => t?.includes("Watchlist"))).toBe(true);
+    expect(labels.some((t) => t?.includes("Editor"))).toBe(false);
+    expect(screen.queryByRole("option", { name: /Editor: sign in/ })).toBeNull();
+
+    // The alt+<chip> jump map honors the same posture: the editor chips
+    // (L, R, C, T, P, E) do nothing; a public chip still jumps.
+    fireEvent.keyDown(dialog, { key: "l", altKey: true });
+    expect(router.push).not.toHaveBeenCalledWith("/editor/login");
+    fireEvent.keyDown(dialog, { key: "m", altKey: true });
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/methodology"));
   });
 });

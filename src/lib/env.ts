@@ -31,3 +31,19 @@ export function requireEnv(name: string): string {
 export function optionalEnv(name: string): string | undefined {
   return read(name);
 }
+
+/**
+ * Public, secret-free posture flag: is the editor wired up at all? The
+ * command palette (and any other public surface) uses this to degrade
+ * honestly — the editor workflow is hidden when `EDITOR_PASSWORD` or
+ * `EDITOR_SESSION_SECRET` is absent, instead of linking to a login that
+ * can never succeed. Values are never exposed, only their presence. Read
+ * at request time (the root layout renders per request under the nonce
+ * CSP), so a redeploy with the editor env synced flips the flag.
+ */
+export function editorConfigured(): boolean {
+  return (
+    read("EDITOR_PASSWORD") !== undefined &&
+    read("EDITOR_SESSION_SECRET") !== undefined
+  );
+}

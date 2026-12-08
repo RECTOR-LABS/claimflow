@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { fontDisplay, fontSans } from "@/lib/fonts";
 import { CommandPalette } from "@/components/editor/command-palette";
 import { Toaster } from "@/components/ui/sonner";
+import { editorConfigured } from "@/lib/env";
 import "./globals.css";
 
 const PUBLIC_BASE_URL = process.env.PUBLIC_BASE_URL;
@@ -41,7 +42,7 @@ export default async function RootLayout({
         {children}
         {/* ⌘K navigation on every screen; editor mutations report through
          * sonner (toast.promise) and inline aria-live statuses. */}
-        <CommandPalette />
+        <CommandPalette editorConfigured={editorConfigured()} />
         <Toaster position="bottom-right" />
       </body>
     </html>

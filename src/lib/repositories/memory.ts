@@ -112,6 +112,9 @@ export function createMemoryRepos(): Repos {
       else existing.candidateZ = candidateZ;
       existing.updatedAt = nowIso();
     },
+    async remove(rwaId) {
+      watchlist.delete(rwaId);
+    },
   };
 
   const cohortsRepo = {

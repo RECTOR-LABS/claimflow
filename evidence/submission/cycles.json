@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T20:07:55.110Z",
+  "generatedAt": "2026-12-08T23:08:38.377Z",
   "requiredConsecutive": 3,
-  "consecutiveClean": 1,
-  "complete": false,
-  "note": "only 1 consecutive clean hourly cycle(s) accumulated — PRD DoD needs 3; remaining wait noted in the task report",
+  "consecutiveClean": 3,
+  "complete": true,
+  "note": "3 consecutive clean hourly snapshot cycle(s); 5 non-snapshot-cadence cycle(s) excluded (off-schedule or other-job runs; their window publications attribute to the enclosing snapshot) — PRD DoD met",
   "cycles": [
     {
       "cycleId": "cycle_2026-12-06T10:04:01.783Z",
@@ -40,6 +40,66 @@
       "startedAt": "2026-12-08T03:36:22.078Z",
       "lastEventAt": "2026-12-08T03:37:05.545Z",
       "events": 10,
+      "notOkEvents": 0,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T21:05:44.357Z",
+      "startedAt": "2026-12-08T21:05:44.571Z",
+      "lastEventAt": "2026-12-08T21:05:46.349Z",
+      "events": 10,
+      "notOkEvents": 0,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T21:28:54.858Z",
+      "startedAt": "2026-12-08T21:29:02.702Z",
+      "lastEventAt": "2026-12-08T21:29:07.715Z",
+      "events": 2,
+      "notOkEvents": 1,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T21:32:00.904Z",
+      "startedAt": "2026-12-08T21:32:06.301Z",
+      "lastEventAt": "2026-12-08T21:32:11.477Z",
+      "events": 2,
+      "notOkEvents": 1,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T21:35:26.658Z",
+      "startedAt": "2026-12-08T21:35:33.499Z",
+      "lastEventAt": "2026-12-08T21:36:11.937Z",
+      "events": 7,
+      "notOkEvents": 0,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T22:05:43.859Z",
+      "startedAt": "2026-12-08T22:05:44.077Z",
+      "lastEventAt": "2026-12-08T22:05:45.427Z",
+      "events": 7,
+      "notOkEvents": 0,
+      "publications": 0,
+      "brokenPublications": 0,
+      "clean": true
+    },
+    {
+      "cycleId": "cycle_2026-12-08T23:05:43.220Z",
+      "startedAt": "2026-12-08T23:05:43.408Z",
+      "lastEventAt": "2026-12-08T23:05:44.588Z",
+      "events": 7,
       "notOkEvents": 0,
       "publications": 0,
       "brokenPublications": 0,

@@ -20,7 +20,14 @@ export async function generateMetadata({
   params: Promise<{ week: string }>;
 }): Promise<Metadata> {
   const { week } = await params;
-  return { title: `Edition ${week} · ClaimFlow` };
+  // SPEC-FE §2 (plan Task 42): the page carries the canonical social-sharing
+  // URL of the one publication — same value the publish pipeline pins as
+  // the edition's canonicalUrl.
+  return {
+    title: `Edition ${week} · ClaimFlow`,
+    alternates: { canonical: `/editions/${week}` },
+    openGraph: { url: `/editions/${week}` },
+  };
 }
 
 export default async function EditionPage({

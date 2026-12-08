@@ -18,7 +18,14 @@ export async function generateMetadata({
   params: Promise<{ claimId: string }>;
 }): Promise<Metadata> {
   const { claimId } = await params;
-  return { title: `Evidence ${claimId} · ClaimFlow` };
+  // SPEC-FE §2 (plan Task 42): the evidence page carries the canonical
+  // social-sharing URL of the publication it evidences — same value the
+  // publish pipeline pins for the claim.
+  return {
+    title: `Evidence ${claimId} · ClaimFlow`,
+    alternates: { canonical: `/evidence/${claimId}` },
+    openGraph: { url: `/evidence/${claimId}` },
+  };
 }
 
 export default async function EvidencePage({

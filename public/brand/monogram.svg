@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ClaimFlow monogram">
+    <!-- Layer motif: the mark's two back layers, echoed behind the letters -->
+    <g transform="translate(18.4 2.4) scale(0.5)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.45">
+        <path d="M18 10H20A2 2 0 0 1 22 12V20A2 2 0 0 1 20 22H12A2 2 0 0 1 10 20V18"/>
+        <path d="M14 6H16A2 2 0 0 1 18 8V16A2 2 0 0 1 16 18H8A2 2 0 0 1 6 16V14"/>
+    </g>
+    <text x="15" y="24" text-anchor="middle" font-family="Source Serif 4, Georgia, 'Times New Roman', serif" font-weight="700" font-size="17" fill="currentColor">CF</text>
+</svg>

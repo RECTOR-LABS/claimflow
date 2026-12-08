@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+    <!-- Favicon tile: ink-on-paper (light-default tokens, baked — SPEC-UIUX §12) -->
+    <rect width="32" height="32" rx="7" fill="#F9F7F4"/>
+    <g transform="translate(17.8 2.2) scale(0.5)" fill="none" stroke="#211F1C" stroke-width="2" stroke-linecap="round" opacity="0.45">
+        <path d="M18 10H20A2 2 0 0 1 22 12V20A2 2 0 0 1 20 22H12A2 2 0 0 1 10 20V18"/>
+        <path d="M14 6H16A2 2 0 0 1 18 8V16A2 2 0 0 1 16 18H8A2 2 0 0 1 6 16V14"/>
+    </g>
+    <text x="15" y="23.5" text-anchor="middle" font-family="Source Serif 4, Georgia, 'Times New Roman', serif" font-weight="700" font-size="17" fill="#211F1C">CF</text>
+</svg>

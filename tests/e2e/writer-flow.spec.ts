@@ -18,9 +18,11 @@ test("five minute writer flow", async ({ page }) => {
   // 1. The watchlist front door: three members, one designed state each.
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "ClaimFlow" })).toBeVisible();
-  await expect(page.getByText("claim-detected")).toBeVisible();
-  await expect(page.getByText(STALE_CACHE_COPY)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Budget" })).toBeVisible();
+  await expect(page.getByText("Claim detected")).toBeVisible();
+  await expect(page.getByText(STALE_CACHE_COPY).first()).toBeVisible();
+  await expect(page.getByTestId("watchlist-summary")).toContainText(
+    "each for a named reason",
+  );
 
   // 2. A row links into its workspace (SPEC-FE §3).
   await page.getByRole("link", { name: GOLD }).click();
@@ -28,7 +30,7 @@ test("five minute writer flow", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Synthetic Gold" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cohort review" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Evaluation status" })).toBeVisible();
-  await expect(page.getByText("Passed every gate")).toBeVisible();
+  await expect(page.getByText("Passed every gate").first()).toBeVisible();
 
   // 3. The claim card for the published seed claim.
   await page.goto(`/claims/${SEED_CLAIM}`);

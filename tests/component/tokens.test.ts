@@ -91,7 +91,7 @@ describe("hallmark stamp", () => {
     for (const [name, css] of [["tokens.css", tokensCss], ["globals.css", globalsCss]] as const) {
       const first = css.split("\n").map((line) => line.trim()).find((line) => line.length > 0) ?? "";
       expect(first, `${name} line 1 is not the stamp`).toMatch(/^\/\*\s*Hallmark\b/);
-      expect(first, `${name} stamp names the editorial genre`).toMatch(/genre:\s*editorial/);
+      expect(first, `${name} stamp names the console genre`).toMatch(/genre:\s*console/);
     }
   });
 });

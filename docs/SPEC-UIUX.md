@@ -13,34 +13,48 @@
 4. **Citable at a glance.** The claim card is the marketing asset: it must look at home embedded in a newsletter — claim sentence first, numbers labeled, counterargument present, evidence one click away.
 5. **Attribution near data, always.** CoinGecko/GeckoTerminal marks appear where the data they credit appears (`SPEC-FE.md` §7).
 
+## 1.5 Reader-first hierarchy
+
+ClaimFlow's reading order is a **two-layer reader** (`../../.long-tail-review/2026-12-09-two-layer-reader-design.md` — repo-external review document, APPROVED by RECTOR 2026-12-09). Layer 1 is the reading surface for the non-expert; layer 2 is the evidence surface for the researcher.
+
+- **Summary first.** Every front door opens with a one-line status summary derived from the member states — counts plus the dominant state (e.g. *"Nothing is publishable yet — 3 of 3 members are blocked, each for a named reason."*). Mixed states say the mix; it never says "all good" unless all are.
+- **A human sentence per item.** Each watchlist row leads with what happened in plain words, then a "Checked … ago" freshness line.
+- **The dividing line.** Machine-coded material moves to layer 2: status enum codes, hashes, raw config fields, call budgets/counts. Human-readable evidence stays at layer 1: prose, plain-language facts with sources, labeled charts and stats, attribution, honesty banners.
+- **Codes live only in layer 2.** An enum code string (e.g. `SOLANA_TARGET_REQUIRED`) renders verbatim only inside its row's "Technical detail" disclosure, with its consequence and next action in the current §5 wording. Layer 1 carries the plain label with icon + color.
+- **Reader vocabulary.** Layer 1 terms: `Slot 1` → "Member 1 of 3"; "Last cycle" → "Checked"; K = 3 members → "3 RWA candidates watched". Layer 2 keeps the exact internal names.
+- **Status is never color-only:** icon + plain label + color (§10 unchanged).
+- **Telemetry leaves the reading surfaces.** Call budgets and counts stay public on `/methodology` — off `/`, off `/rwa/{id}`, off all reading surfaces.
+- **Honesty is not softened.** A blocked member says "blocked" in plain words at layer 1; synthetic labels and attribution stay visible.
+- **Precedence.** Where an earlier line of this spec requires machine-coded material in the first view, this section supersedes it and moves that material to layer 2; where an earlier line requires human-readable evidence, it stands. `SPEC-BE.md` lines are never superseded.
+
 ## 2. Information architecture
 
 ```
 Public                          Editor (auth + CSRF)
 ├─ /  watchlist                 ├─ /editor/login
-│   ├─ per-RWA evidence rows    ├─ /editor/watchlist    (ratify K = 3 dossier)
-│   ├─ status + blockedReason   ├─ /editor/cohort        (ratify dossier per member)
-│   └─ budget widget            ├─ /editor/issuers       (terms review)
-├─ /rwa/{id}  workspace         ├─ /editor/claims/{id}   (approve/reject + rubric)
-│   ├─ methodology summary      └─ /editor/editions/{w}  (prose-only approval)
+│   ├─ summary line + per-RWA  ├─ /editor/watchlist    (ratify K = 3 dossier)
+│   │     plain rows            ├─ /editor/cohort        (ratify dossier per member)
+│   └─ Technical detail        ├─ /editor/issuers       (terms review)
+│         disclosure per row   ├─ /editor/claims/{id}   (approve/reject + rubric)
+├─ /rwa/{id}  workspace         └─ /editor/editions/{w}  (prose-only approval)
+│   ├─ methodology summary (plain first, codes one click down)
 │   ├─ RWA selector
 │   ├─ cohort review
-│   ├─ evaluation status
-│   └─ API budget widget
+│   └─ evaluation status
 ├─ /claims/{id}  claim card
 ├─ /evidence/{id}  inspector (+ .json)
 ├─ /editions/{week}  weekly edition
-├─ /embed/{id}  script-free embed
-└─ /methodology  static reference
+├─ /embed/{id}  script-free embed (plain headline + plain status line above the card; technical fields link out)
+└─ /methodology  static reference (+ the cycle/endpoint budget panel — the budget's only home)
 ```
 
-All public routes are views of the same one-target evaluation/publication; the watchlist is the aggregated front door over the K = 3 members (one "state of the evidence" row each), linking into the per-RWA workspaces. Navigation is flat: watchlist ↔ workspace ↔ claim card ↔ evidence ↔ edition, plus a persistent methodology link. The embed links out; it contains no site chrome.
+All public routes are views of the same one-target evaluation/publication; the watchlist is the aggregated front door over the K = 3 members (one plain "state of the evidence" row each), linking into the per-RWA workspaces. Navigation is flat: watchlist ↔ workspace ↔ claim card ↔ evidence ↔ edition, plus a persistent methodology link. The embed links out; it contains no site chrome. Budget telemetry renders only on `/methodology` (§1.5).
 
 ## 3. Canonical user flow — the writer's five minutes (UX script)
 
 This section (§3) is the canonical walkthrough script; the demo storyboard (§7) follows it:
 
-1. **Open watchlist** — the `/` front door: the K = 3 members' "state of the evidence" rows (status, blocked reasons, candidate `|z|`), methodology link, current API budget across the watchlist.
+1. **Open watchlist** — the `/` front door: the one-line status summary ("3 RWA candidates watched" plus the dominant state), then the K = 3 members' plain rows (name, plain status label, one human sentence each, "Checked … ago", a "Technical detail" disclosure per row), and the methodology link. No budget telemetry here — it lives on `/methodology` (§1.5).
 2. **Select canonical RWA** — from a watchlist row into the per-RWA workspace; `/rwas/list` powers the selector; selection reveals canonical ID, asset type, token count, issuer count, networks.
 3. **Build candidate cohort** — one token per issuer by highest fresh 24h USD volume; ≥ 4 issuers required; target must be Solana-deployed.
 4. **Review eligibility** — issuer names, networks, current/pending multiplier status, unit-consistency status, exclusions **with reasons**.
@@ -60,21 +74,21 @@ This section (§3) is the canonical walkthrough script; the demo storyboard (§7
 
 | Screen | Must show | Failure/empty design |
 |---|---|---|
-| Watchlist (`/`) | Per-RWA "state of the evidence" rows — the K = 3 members, one row each: RWA, status (`monitoring` / `no-claim` / `claim-detected` / `blocked`), `blockedReason` with the exact datum, last cycle time, candidate `|z|` when detected, cycle budget (≤ 75 calls/cycle) | Every row renders a designed state (`SPEC-FE.md` §5); a blocked row names its §9.2 reason; no blank or generic row; all-members-blocked (e.g. `COINGECKO_REQUIRED`) renders the hard stop on every row |
-| Workspace | Methodology summary, formula version, budget (calls by endpoint, remaining, 14-day projection across the whole watchlist), RWA selector, cohort table, evaluation status | Pre-ratification gate checklist; `COINGECKO_REQUIRED` hard-stop explainer; insufficient-cohort message with N-found/4-required and per-issuer exclusion reasons |
+| Watchlist (`/`) | One-line status summary, then per-RWA plain rows — the K = 3 members, one row each: name, plain status label (icon + color + label), the human sentence for its state, "Checked … ago", and a "Technical detail" disclosure (the status enum, `blockedReason` code with the exact datum, consequence, next action — current §5 wording); candidate `|z|` when detected. No cycle budget on the front door — the budget panel is on `/methodology` | Every row renders a designed state (`SPEC-FE.md` §5); a blocked row names its reason in plain words, code inside the disclosure; no blank or generic row; all-members-blocked (e.g. `COINGECKO_REQUIRED`) renders the hard stop's plain sentence on every row |
+| Workspace | Methodology summary (plain sentence first, formula version and technical detail one click down), RWA selector, cohort table, evaluation status — no budget widget; the cycle/endpoint budget and its 14-day projection render on `/methodology` | Pre-ratification gate checklist; `COINGECKO_REQUIRED` hard-stop explainer (plain sentence first, code in the disclosure); insufficient-cohort message with N-found/4-required and per-issuer exclusion reasons |
 | Cohort review | Issuers, tokens, networks, Solana deployment marker, volume/spread vs floors, multiplier status, unit status | Excluded issuers named with reason codes; floors displayed inline |
 | Evaluation detail | Peer-path table, divergence chart, baseline (m, MAD), robust score, persistence snapshots, source-call manifest | Per-status state (§5); stale coins aged visibly; no mixed-cohort series ever rendered |
-| Claim card | Anatomy per `SPEC-FE.md` §4 | Any non-`VERIFIED` status renders its gallery state instead of a card |
-| Evidence inspector | Bundle tree, hashes, per-field provenance, download, recomputation guide | Missing/`STALE_CACHE` bundle states; revision links with changed buckets |
-| Weekly edition | Claim or no-claim outcome + rejection reason, methodology, attribution, editor checklist | Honest no-claim layout (§6) |
-| Embed | Card anatomy, script-free, dark/light | Stale banner with visible age when newest evaluation is stale/missing |
-| Methodology | Formula, units, cohort rules, gates, thresholds, prohibited terms | Static; versioned with `formulaVersion` |
+| Claim card | Anatomy per `SPEC-FE.md` §4: headline sentence, labeled chart and stats stay visible; raw context fields (formula version, cohort hash) and verification fields (RPC slots) render as one muted technical line linking to the evidence page | Any non-`VERIFIED` status renders its gallery state's plain sentence instead of a card, code in the disclosure |
+| Evidence inspector | One-sentence plain intro at the top, then the layer-2 surface unchanged: bundle tree, hashes, per-field provenance, download, recomputation guide | Missing/`STALE_CACHE` bundle states; revision links with changed buckets |
+| Weekly edition | Claim or no-claim outcome + rejection reasons (human sentence as the visible row label, enum code inside the row's disclosure), methodology, attribution, editor checklist | Honest no-claim layout (§6) |
+| Embed | Card anatomy, script-free, dark/light — **augmented, not stripped** (§1.4): one plain headline + one plain status line are added above the existing card; no disclosure inside the iframe (it cannot grow) — technical fields become a link-out to the evidence page; chart, numbers, counterargument stay | Stale banner with visible age when newest evaluation is stale/missing |
+| Methodology | Formula, units, cohort rules, gates, thresholds, prohibited terms, **and the cycle/endpoint budget panel** (the telemetry home per §1.5) | Static; versioned with `formulaVersion` |
 
 Charts are deliberately minimal (descope #4): **one** divergence chart — server-rendered SVG in the embed, workspace-only client chart — plus the peer-path table. No rich dashboards.
 
 ## 5. Failure gallery (one designed state per `SPEC-BE.md` §9.2 row)
 
-The product's differentiator made visible. Each state: **name** (status enum text), **explanation** (what failed, with the exact datum), **consequence** (publication blocked / paused / superseded), **next action**. Copy is plain, specific, and threshold-honest. The gallery applies per-RWA: a watchlist row blocked at any step renders its gallery state inline on the `/` front door, and the other members' rows are unaffected (failure isolation).
+The product's differentiator made visible. Each state: **visible label** (the human sentence — plain, specific, threshold-honest), with **consequence** (publication blocked / paused / superseded) and **next action**, plus the status enum code and the exact datum inside the row's "Technical detail" disclosure (§1.5: codes live only in layer 2). The gallery applies per-RWA: a watchlist row blocked at any step renders its gallery state's plain sentence inline on the `/` front door (code inside the row's disclosure), and the other members' rows are unaffected (failure isolation).
 
 | Trigger | State copy pattern |
 |---|---|
@@ -98,8 +112,8 @@ The product's differentiator made visible. Each state: **name** (status enum tex
 | Revision pending | Old/new hashes + changed buckets, both versions linked |
 | Editor numeric edit | Rejected + audited, shown inline |
 | No-claim week | §6 below — first-class content |
-| Watchlist row blocked | Same gallery state as the blocking §9.2 status, rendered inline on the member's row with the exact datum — never "member unavailable" |
-| Cycle budget reached | "Cycle budget (≤ 75 calls) reached: {RWA} skipped this cycle" — the member is skipped whole, never partially evaluated |
+| Watchlist row blocked | Same gallery state as the blocking §9.2 status: the human sentence visible inline on the member's row (plain status label, "Checked … ago"), the enum code + exact datum + consequence + next action inside the row's "Technical detail" disclosure — never "member unavailable" |
+| Cycle budget reached | Visible on the row: plain sentence "{Member} was skipped this cycle — the watchlist's call budget ran out, and members are skipped whole, never partially evaluated." The budget detail (≤ 75 calls/cycle, per-endpoint counts) renders on `/methodology`'s budget panel, one click away — the front door carries no budget telemetry (§1.5) |
 | Two members detected | Watchlist shows both candidates' `|z|`; the §9.5 selection (strongest `|z|`, then cohort 24h volume) names the published edition — the rule is shown, not hidden |
 
 ## 6. No-claim is first-class
@@ -108,21 +122,21 @@ The modal honest output must read as **rigor, not absence**:
 
 - The edition opens with the evidence-bar statement: "The target did not meet the evidence bar this week," followed by the rejection reason(s) in the gallery's voice.
 - On an all-K-no-claim cycle, the no-claim edition covers every watchlist member with its own rejection reason; the watchlist view shows the same per-row state — the honest negative is consistent across surfaces.
-- The **"state of the evidence"** block carries the week's aggregate, deterministic facts — structural breaks, stale venues, spread percentiles across each cohort, bucket counts — so a no-claim week still delivers shareable insight (deterministic, no invented claims).
+- The **"state of the evidence"** block carries the week's aggregate, deterministic facts — structural breaks, stale venues, spread percentiles across each cohort, bucket counts — so a no-claim week still delivers shareable insight (deterministic, no invented claims). Per-member rejection tallies show the **human sentence as the visible row label**; the enum code moves into the row's "Technical detail" disclosure (§1.5).
 - No padding with other issuers or marginal claims; no convergence hints; attribution and methodology sections render identically to a claim week.
 
 ## 7. Demo-storyboard alignment (≤ 180 s)
 
-UI must make each storyboard beat **one screen deep** — no navigation hunting on camera:
+UI must make each storyboard beat **one screen deep** — no navigation hunting on camera. Per the reader-first hierarchy (§1.5), "one screen deep" means *the plain layer is visible without scrolling; technical detail is one click away and may be opened on camera* (the beat-5 accordion precedent). Anchors are the plain rows and opened disclosures, never enum-first states:
 
 | Beat | Screen | UI requirement |
 |---|---|---|
-| 0:00–0:20 problem/user | Watchlist + differentiation line | One-sentence differentiation visible above the fold; the K = 3 "state of the evidence" rows show breadth in one viewport (68-submission field ⇒ stated in first screen) |
+| 0:00–0:20 problem/user | Watchlist + differentiation line | One-sentence differentiation visible above the fold; the one-line status summary + the K = 3 plain rows (human sentence + "Checked … ago" each) show breadth in one viewport without scrolling (68-submission field ⇒ stated in the first screen); codes stay inside the rows' disclosures |
 | 0:20–0:45 select RWA | Watchlist row → workspace selector | Canonical ID, cohort, Solana markers, exclusions in one viewport |
 | 0:45–1:10 eligibility gates | Cohort review | Unit/corporate-action statuses, base hour, bucket count visible without scrolling |
 | 1:10–1:35 compute | Evaluation detail | Paths, median, divergence, robust score, three-snapshot persistence |
 | 1:35–2:00 Solana proof | Verification panel | Quote route, `outUsdValue`, price impact, RPC slot, decimals/supply, actual difference — visually central (meaningful-use scoring) |
-| 2:00–2:20 failure path | Gallery state | Forced stale/no-route/unit-unverified state blocking publication, **plus the Monday job generating the edition draft** |
+| 2:00–2:20 failure path | Gallery state | A blocked member's plain row visible without scrolling — human sentence + plain "Blocked" label — with its "Technical detail" disclosure **opened on camera** to show the enum code + exact datum (the §1.5 layering made visible), **plus the Monday job generating the edition draft** |
 | 2:20–2:40 publish | Edition + card | Card + weekly note, counterargument, attribution, evidence link |
 | 2:40–2:55 reproduce | Evidence inspector | Recompute from pinned bundle; embed refresh shows it did not silently change |
 | 2:55–3:00 close | README | Public repo, call budget, differentiation sentence |
@@ -147,7 +161,7 @@ Rule: the demo includes ≥ 1 rejected/no-claim path and never cuts from failure
 
 ## 10. Accessibility (WCAG 2.1 AA)
 
-Same bar as `SPEC-FE.md` §8, from the design side: keyboard-complete flows; status never color-only (enum text + icon + color); AA contrast in both embed themes; 360px card without horizontal scroll; the claim sentence as first content element (screen-reader priority); tables with captions; focus visible on all interactive elements; no essential content behind animation or client JS.
+Same bar as `SPEC-FE.md` §8, from the design side: keyboard-complete flows; status never color-only (plain label + icon + color; §1.5); AA contrast in both embed themes; 360px card without horizontal scroll; the claim sentence as first content element on the card (screen-reader priority); on the embed the plain headline and status line open the card ahead of the sentence `h1` (all inside the self-contained `.cf-embed` article); tables with captions; focus visible on all interactive elements; no essential content behind animation or client JS.
 
 ## 11. Design language (adopted system)
 
@@ -167,7 +181,7 @@ Tiers are declared once in `tokens.css` (`:root` + `.dark`, OKLCH) and exposed v
 | Content | `foreground` / `subtle` / `muted` / `emphasis` | headings `foreground-emphasis`; body `foreground`; descriptions `subtle`; placeholders/disabled `muted` |
 | Border | `subtle` / `default` / `emphasis` | dividers `subtle`; inputs/cards `default`; hover/focus `emphasis` |
 | Brand quad | `primary` / `primary-emphasis` / `primary-subtle` / `primary-text` | `primary-text` auto-picked black/white by WCAG ≥ 4.5:1 |
-| Status pairs | `info` / `success` / `warning` / `destructive` — each `*-subtle` (washes, badges bg) + `*-emphasis` (badge text, CTAs) | status enum maps: `monitoring`=info, `claim-detected`=success, `blocked`/`no-claim`=warning/destructive per §9.2 reason severity; status is **never color-only** (enum text + icon) |
+| Status pairs | `info` / `success` / `warning` / `destructive` — each `*-subtle` (washes, badges bg) + `*-emphasis` (badge text, CTAs) | status enum maps: `monitoring`=info, `claim-detected`=success, `blocked`/`no-claim`=warning/destructive per §9.2 reason severity; status is **never color-only** (plain label + icon; §1.5) |
 | Visualization | `chart-1` … `chart-7` (+ `muted` for empty frames) | divergence target vs peer-median series; per-chart scoped via `ChartStyle` |
 
 Claim card register: **monochrome-first** — `background`/`foreground`/`border` + brand quad only; status pairs appear solely on the verification row and evidence grade. It must stay legible screenshotted into a newsletter.
@@ -214,6 +228,8 @@ A published claim assembles itself as **one inspectable artifact**: on `/claims/
 
 ### 11.7 Cross-track register differentiation
 
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
+
 Judging penalizes recipe reskins, so the four slate entries must be visibly divergent. ClaimFlow's register is the **light-default editorial research journal**: monochrome-first chrome, serif display face (e.g. Source Serif 4 or Newsreader) over Inter UI, crisp radii (base 4px / 10px buttons / 2xl cards), warm paper-tinted neutrals. Deliberate contrast with the other three entries: StockSense (light-default consumer, emerald/teal brand, friendly radii), TraceWhy (dark-default evidence document, black/white inversion + mono accents), LPVerdict (dark-default pure-black terminal). The token **SCHEMA** is shared across the slate; the token **VALUES** (brand hue, radius scale, type pairing, default theme) are per-repo and deliberately divergent — no two repos ship identical theme files.
 
 ### 11.8 Constraints carried forward
@@ -223,6 +239,8 @@ Judging penalizes recipe reskins, so the four slate entries must be visibly dive
 - Charts deliberately minimal (descope #4 unchanged): one divergence chart + peer-path table; Tremor Tracker/BarList appear only as micro-viz (stage progression, rejection breakdowns), never as dashboard furniture.
 
 ## 12. Brand assets (normative)
+
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
 
 Production domain: **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1 — `docs/DESIGN-ADR.md` ADR-014). All brand assets reference this domain in canonical links, embeds, and og-image metadata.
 
@@ -240,4 +258,4 @@ Production domain: **https://claimflow.rectorspace.com** (Vercel Pro custom doma
 4. og-image 1200×630 using the claim-card motif (§11.1): production URL, one claim sentence headline in the display serif, monochrome-first with the status accent.
 5. README badge variant (lockup + edition status, shields-style width) for the repository header.
 
-**Usage rules.** Monochrome-first everywhere; color enters only through the token file (`background`/`foreground`/`border` + brand quad) — never hardcoded hex. Legibility at 16px is a hard requirement for mark, monogram, and favicon. Light and dark variants ship together; the og-image and badges are light-default. No asset mixes in CoinGecko/GeckoTerminal marks (§9 attribution stays separate and unmodified).
+**Usage rules.** Monochrome-first everywhere; color enters only through the token file (`background`/`foreground`/`border` + brand quad) — never hardcoded hex. Legibility at 16px is a hard requirement for mark, monogram, and favicon. Light and dark variants ship together; the shipped og-image is the dark-field glass composition with the differentiation headline in system sans (the dynamic `src/app/opengraph-image.tsx` route is the asset of record). No asset mixes in CoinGecko/GeckoTerminal marks (§9 attribution stays separate and unmodified).

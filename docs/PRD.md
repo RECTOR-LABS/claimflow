@@ -32,10 +32,13 @@ All illustrative numbers are synthetic and labeled as such; no synthetic result 
 
 ## 2. Target users
 
+**The reader is a two-layer reader** (see the "Reader-first hierarchy" section of `SPEC-UIUX.md`). The front door serves a **non-expert first**: within ten seconds of landing, without scrolling or clicking, they can answer what ClaimFlow is, whether anything is true or publishable right now, and — if not — why not, in plain human sentences derived from the typed states. Machine-coded material (status enum codes, hashes, raw config fields, call budgets) never leads the reading; it lives one interaction down, in disclosures and on the methodology/evidence surfaces. The researcher's depth is fully preserved at that second layer.
+
 | User | Need served | Primary workflow |
 |---|---|---|
+| **Non-expert reader** (first layer) | A ten-second plain-language answer on any front door: what is this, is anything true/publishable, and if not, why not | Reads the front door: one-line status summary + one plain sentence per watchlist member; opens a "Technical detail" disclosure only if curious |
 | **Solana newsletter writer** (primary) | A defensible, citable claim with a counterargument and a reproduction path | Five-minute walkthrough: select RWA → review cohort → inspect evidence → publish one edition (§3 of `SPEC-UIUX.md`) |
-| **Protocol researcher** (secondary) | Peer-relative issuer behavior evidence, independently verifiable | Open evidence bundle, recompute offline, cite |
+| **Protocol researcher** (second layer) | Peer-relative issuer behavior evidence, independently verifiable | Open the technical disclosures and evidence bundle, recompute offline, cite — enum codes, hashes, and budgets stay verbatim here |
 
 Explicit non-users: traders seeking signals (no execution, no targets), casual price-watchers (not a chart product), and anyone needing wallet interaction (read-only by design).
 
@@ -160,7 +163,7 @@ Anti-goals (failure even if technically working): pretty-but-empty cards; fabric
 
 ## 9. Success metrics
 
-**Hackathon (definition of done, artifact-demonstrated):** judge path end-to-end; ≥ 100 complete buckets or honest `INSUFFICIENT_DATA`; independent recomputation reproduces 100% of published headline values; all `SPEC-BE.md` §9.2 failure paths tested and visible; zero leaked secrets; ≥ 8/10 originality rubric on any published claim; attribution on 100% of data surfaces; a second person reproduces from a clean clone in ≤ 15 minutes; 14-day projected usage < 60,000 calls across the whole watchlist (≤ 75 per hourly cycle) with per-endpoint breakdown and `/key` evidence; ≥ 3 consecutive scheduled evaluation cycles across the watchlist with no partial publication; the K = 3 watchlist rendered with per-RWA status rows (no blank row); at least one honest edition (verified claim **or** documented no-claim).
+**Hackathon (definition of done, artifact-demonstrated):** judge path end-to-end; ≥ 100 complete buckets or honest `INSUFFICIENT_DATA`; independent recomputation reproduces 100% of published headline values; all `SPEC-BE.md` §9.2 failure paths tested and visible; zero leaked secrets; ≥ 8/10 originality rubric on any published claim; attribution on 100% of data surfaces; a second person reproduces from a clean clone in ≤ 15 minutes; 14-day projected usage < 60,000 calls across the whole watchlist (≤ 75 per hourly cycle) with the per-endpoint breakdown satisfied on `/methodology` (the budget panel) plus `/key` evidence; ≥ 3 consecutive scheduled evaluation cycles across the watchlist with no partial publication; the K = 3 watchlist rendered with per-RWA status rows (no blank row); at least one honest edition (verified claim **or** documented no-claim).
 
 **Production v1:** one claim cited by an external writer (the headline metric); embed views; writer return rate; no-claim-week engagement with the "state of the evidence" summary; share of publications auto-published without human gate; false-negative/positive behavior of thresholds versus the published power analysis.
 

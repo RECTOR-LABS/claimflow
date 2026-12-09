@@ -3,8 +3,9 @@ import { EPSILON, MAD_SCALE } from "@/lib/formula/constants";
 // The recomputation guide (SPEC-BE §12): the public procedure, rendered from
 // the docs copy of record — how a stranger re-derives divergence, robust
 // score, and persistence from `buckets` + `cohortHash` + `formulaVersion`
-// alone, without access to any private session. Editorial register, serif
-// heading over Inter body; the formula line is monospace and tabular. Any
+// alone, without access to any private session. Editorial register per
+// design.md: Space Grotesk (`font-display`) heading over body text; the
+// formula line is monospace and tabular. Any
 // difference between a reader's re-derivation and `computed` is shown,
 // never hidden.
 

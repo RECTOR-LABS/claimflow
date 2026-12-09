@@ -17,9 +17,10 @@ export const EVIDENCE_BAR_STATEMENT =
 /** The rejection reason only the watchlist row contract admits (§3.5). */
 const BUDGET_REASON = "CYCLE_BUDGET_REACHED";
 
-/** The budget value's gallery voice — the §5 state's explanation copy. */
-const BUDGET_VOICE =
-  "Cycle budget (≤ 75 calls) reached: the member is skipped whole — never partially evaluated.";
+/** The budget value's voice — the §5 state's plain sentence; the ≤ 75
+ * calls figure lives only on /methodology's budget panel (§1.5). */
+export const BUDGET_VOICE =
+  "Cycle budget reached: the member is skipped whole — never partially evaluated.";
 
 /** One member outcome: the §9.2 value or the row contract's budget value. */
 export type EditionRejection = {

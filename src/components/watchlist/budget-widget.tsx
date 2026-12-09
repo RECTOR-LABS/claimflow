@@ -25,7 +25,7 @@ export async function BudgetWidget({
       <section
         className={
           className ??
-          "rounded-2xl border border-border-subtle bg-muted/40 p-4 text-sm text-foreground-subtle"
+          "glass-panel rounded-2xl p-4 text-sm text-foreground-subtle"
         }
       >
         <h2 className="font-display text-base text-foreground-emphasis">Budget</h2>
@@ -48,7 +48,7 @@ export async function BudgetWidget({
   return (
     <section
       className={
-        className ?? "rounded-2xl border border-border-subtle bg-muted/40 p-4 text-sm"
+        className ?? "glass-panel rounded-2xl p-4 text-sm"
       }
     >
       <h2 className="font-display text-base text-foreground-emphasis">Budget</h2>

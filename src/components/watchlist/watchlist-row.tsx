@@ -1,14 +1,18 @@
 import Link from "next/link";
+import { CircleDashed, CircleSlash, ShieldAlert, TrendingUp } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { formatRobustScore, formatAge } from "@/lib/format";
-import type { WatchlistRowStatus } from "@/lib/status";
-import { StatusState, type StatusOrBudget, type ThresholdRow } from "@/components/states/status-state";
+import { formatRobustScore } from "@/lib/format";
+import { checkedLine, MEMBER_COUNT, plainRowLabel } from "@/lib/reader";
+import { statusMessage, type WatchlistRowStatus } from "@/lib/status";
+import { StatusState, budgetMemberSentence, type StatusOrBudget, type ThresholdRow } from "@/components/states/status-state";
 
-// The watchlist "state of the evidence" row (SPEC-BE §3.5, SPEC-UIUX §4):
-// one of the K = 3 members, always naming its exact state. A blocked member
-// renders its gallery state inline (failure isolation); no row is ever blank
-// or generic.
+// The watchlist "state of the evidence" row (SPEC-UIUX §4, reader-first
+// plan): two layers. Layer 1 is the reading surface — the plain editorial
+// chip, the membership line, the human sentence, and the freshness line.
+// Layer 2 is the native <details> disclosure holding the technical gallery
+// state. A blocked thing says "Blocked"; no row is ever blank or generic.
+// Script-free: the disclosure is native markup, no client JS.
 
 export type WatchlistRowData = {
   rwaId: string;
@@ -26,69 +30,87 @@ const STATE_TONES: Record<WatchlistRowStatus, string> = {
   blocked: "bg-warning-subtle text-warning-emphasis",
 };
 
+const STATE_ICONS: Record<WatchlistRowStatus, typeof CircleDashed> = {
+  monitoring: CircleDashed,
+  "no-claim": CircleSlash,
+  "claim-detected": TrendingUp,
+  blocked: ShieldAlert,
+};
+
 export function WatchlistRow({
   row,
   thresholds,
   className,
 }: {
   row: WatchlistRowData;
-  /** Gate thresholds rendered inside a blocked row's gallery state. */
+  /** Gate thresholds rendered inside a blocked row's disclosure state. */
   thresholds?: ThresholdRow[];
   className?: string;
 }) {
+  const Icon = STATE_ICONS[row.status];
   return (
     <li
+      data-testid="reader-row"
       className={cn(
-        "flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-start sm:gap-4",
+        "flex flex-col gap-3 px-4 py-4",
         className,
       )}
     >
-      <div className="sm:w-48 sm:shrink-0">
+      <div>
         {/* SPEC-FE §3: the front door links into each per-RWA workspace;
          * the member id is the link, so the row's name survives focus. */}
-        <Link
-          href={`/rwa/${row.rwaId}`}
-          className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-foreground hover:underline"
-        >
-          {row.rwaId}
-        </Link>
-        <p className="mt-1 flex items-center gap-2 text-xs text-foreground-subtle">
-          <span>Slot {row.slot}</span>
+        <p className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/rwa/${row.rwaId}`}
+            className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-primary-emphasis hover:underline focus-visible:glow-accent"
+          >
+            {row.rwaId}
+          </Link>
           <span
             className={cn(
-              "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
+              STATE_CHIP,
               STATE_TONES[row.status],
             )}
           >
-            {row.status}
+            <Icon className="size-3.5" aria-hidden="true" />
+            {plainRowLabel(row.status)}
           </span>
         </p>
-        {row.lastCycleAt ? (
-          <p className="mt-1 text-xs tabular-nums text-foreground-muted">
-            Last cycle {formatAge(row.lastCycleAt, new Date().toISOString())}
-          </p>
-        ) : null}
+        <p className="mt-1 text-xs text-foreground-subtle">
+          Member {row.slot} of {MEMBER_COUNT}
+        </p>
+        {layerOne(row)}
+        <p className="mt-1 text-xs tabular-nums text-foreground-muted">
+          {checkedLine(row.lastCycleAt, new Date().toISOString())}
+        </p>
+        <details className="mt-1">
+          <summary className="cursor-pointer rounded-md px-1 py-0.5 text-xs text-foreground-subtle hover:text-foreground focus-visible:glow-accent">
+            Technical detail
+          </summary>
+          <div className="mt-2">{disclosure(row, thresholds)}</div>
+        </details>
       </div>
-      <div className="min-w-0 flex-1">{rowBody(row, thresholds)}</div>
     </li>
   );
 }
 
-function rowBody(row: WatchlistRowData, thresholds?: ThresholdRow[]) {
+/* Status chip (design.md §6): token-mapped wash + emphasis text, plain
+ * editorial label always present — status is never color-only. */
+const STATE_CHIP =
+  "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-glass-border";
+
+/** Layer-1 reading surface: the human sentence for this row's state. */
+function layerOne(row: WatchlistRowData) {
   switch (row.status) {
     case "monitoring":
-      return (
-        <p className="text-sm text-foreground-subtle">
-          Evaluation in flight — the scheduled cycle is gathering this member&apos;s
-          evidence (prices → cohort → evaluation → persistence). Nothing partial is
-          published mid-run.
-        </p>
-      );
+      return null;
     case "no-claim":
-      return <StatusState status="NO_CLAIM" />;
+      return (
+        <p className="mt-2 text-sm text-foreground">{statusMessage("NO_CLAIM")}</p>
+      );
     case "claim-detected":
       return (
-        <div>
+        <div className="mt-2">
           <p className="text-sm text-foreground">
             Candidate dislocation detected: the selection rule (strongest{" "}
             <span className="tabular-nums">|z|</span>, then cohort 24 h volume) names
@@ -101,6 +123,39 @@ function rowBody(row: WatchlistRowData, thresholds?: ThresholdRow[]) {
           </p>
         </div>
       );
+    case "blocked":
+      return (
+        <p className="mt-2 text-sm text-foreground">
+          {row.blockedReason === "CYCLE_BUDGET_REACHED"
+            ? budgetMemberSentence(row.rwaId)
+            : statusMessage(row.blockedReason ?? "UPSTREAM_UNAVAILABLE")}
+        </p>
+      );
+  }
+}
+
+/** Layer-2 disclosure content: the designed gallery state per row status. */
+function disclosure(row: WatchlistRowData, thresholds?: ThresholdRow[]) {
+  switch (row.status) {
+    case "monitoring":
+      return (
+        <div>
+          <p className="text-sm text-foreground-subtle">
+            Evaluation in flight — the scheduled cycle is gathering this member&apos;s
+            evidence (prices → cohort → evaluation → persistence). Nothing partial is
+            published mid-run.
+          </p>
+          <p className="mt-2">
+            <span className="rounded-md bg-muted/60 px-2 py-0.5 font-mono text-xs text-foreground-subtle">
+              {row.status}
+            </span>
+          </p>
+        </div>
+      );
+    case "no-claim":
+      return <StatusState status="NO_CLAIM" />;
+    case "claim-detected":
+      return <StatusState status="VERIFIED" />;
     case "blocked":
       return (
         <StatusState

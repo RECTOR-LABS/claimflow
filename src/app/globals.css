@@ -1,7 +1,7 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: ClaimFlow warm-paper journal (pinned by SPEC-UIUX §11.7)
- * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: ink-on-warm-paper token system, serif display over Inter
- * states: hover, focus-visible, disabled, open/closed · axes: light/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the monochrome ink brand quad on the warm-85 paper axis no dealt theme ships */
+/* Hallmark · shape: app screen · genre: console · theme: ClaimFlow dark-field console (pinned by design.md, RECTOR-ratified 2026-12-09 — Bubblemaps register, derived original)
+ * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: vivid-evidence-on-near-black token system, glass panels over a dark field, glow not fill
+ * states: hover, focus-visible, disabled, open/closed · axes: dark-default/rounded-sans/console · posture: instrument-panel · contrast: pass · v3.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the seven-hue bubble ramp and glass-alpha surfaces on the single near-black field */
 @import "tailwindcss";
 @import "../../styles/tokens.css";
 @import "tw-animate-css";
@@ -189,6 +189,39 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Register utilities (design.md §2/§6): glass panels and accent glows.
+ * Colors resolve through tokens only; glow fades animate opacity, never
+ * box-shadow interpolation. */
+@utility glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+@utility glass-panel-raised {
+  background: var(--glass-bg-raised);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+@utility glow-accent {
+  box-shadow: var(--glow-accent);
+}
+
+@utility glow-accent-soft {
+  box-shadow: var(--glow-accent-soft);
+}
+
+@utility accent-wash {
+  background-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    var(--primary-subtle),
+    transparent
+  );
 }
 
 @layer base {

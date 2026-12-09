@@ -40,7 +40,7 @@ export function DayOneGateStatus({ className }: { className?: string } = {}) {
         title="No ratified cohort yet"
         body="No frozen cohort is available for this workspace yet: the Day-1 gates below may not all have cleared, or the cohort service may be unreachable. No evidence is presented before ratification."
       />
-      <div className="mt-4 rounded-2xl border border-border-subtle bg-muted/40 p-4">
+      <div className="mt-4 glass-panel rounded-2xl p-4">
         <h3 className="font-display text-base text-foreground-emphasis">
           Day-1 gate checklist
         </h3>
@@ -73,7 +73,7 @@ export function InsufficientCohortNotice({
   return (
     <section
       className={
-        className ?? "rounded-2xl border border-border-subtle bg-muted/40 p-4"
+        className ?? "glass-panel rounded-2xl p-4"
       }
     >
       <h3 className="font-display text-base text-foreground-emphasis">

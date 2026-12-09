@@ -157,7 +157,7 @@ Reusable primitives, required on every data surface:
 - **Contrast:** AA for text and UI components in both embed variants (dark/light).
 - **360px claim card:** the card renders without horizontal scrolling at 360 CSS px (embed contract); tables collapse to stacked definition lists.
 - **Motion/no-JS:** no essential content depends on animation or client JS; the embed works fully without scripts.
-- **Screen-reader semantics:** one `h1` per page; the claim sentence is the first content element on card/embed; evidence tables have captions; `aria-live` only for editor validation.
+- **Screen-reader semantics:** one `h1` per page; the claim sentence is the first content element on the card; on the embed the plain headline and status line open the card ahead of the sentence `h1` (all inside the self-contained `.cf-embed` article); evidence tables have captions; `aria-live` only for editor validation.
 
 ## 9. Performance & embed constraints
 
@@ -174,6 +174,8 @@ Reusable primitives, required on every data surface:
 - **Fixtures:** sanitized recorded payloads only; every fixture visibly labeled synthetic; no real keys anywhere.
 
 ## 11. Content Security Policy (per-surface matrix)
+
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
 
 Normative. Radix primitives inject runtime inline `style=` attributes (popper `--radix-*` positioning, RemoveScroll body padding) and Next 15 SSR inlines flight-data `<script>` tags — a bare strict CSP fails on the first real render. Policies are therefore split per surface:
 

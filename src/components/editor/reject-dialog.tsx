@@ -103,7 +103,7 @@ export function RejectDialog({
           {REJECT_REASONS.map((value) => (
             <Label
               key={value}
-              className="flex cursor-pointer items-start gap-2 rounded-md p-2 font-normal transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50"
+              className="flex cursor-pointer items-start gap-2 rounded-md p-2 font-normal transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle has-[:focus-visible]:border-border-emphasis has-[:focus-visible]:glow-accent"
             >
               <RadioGroupItem
                 value={value}

@@ -27,7 +27,7 @@ forced states lived only in the dev database between the two statements.
 
 ![Watchlist front door with forced STALE_CACHE (gold, slot 1) and NO_ROUTE (microsoft, slot 2) gallery states, nvidia on its real SOLANA_TARGET_REQUIRED row](rehearsal-stale-cache-no-route.png)
 
-Rendered copy from the capture (verbatim from the page):
+Rendered copy from the capture — the 2026-12-08 **Task-44 enum-first render** (verbatim from the page; this is the pre-amendment register):
 
 > **gold** — Slot 1 · `blocked` · STALE_CACHE
 > Only a stale cached response is available — it can be inspected but cannot create a new live claim.
@@ -44,9 +44,25 @@ Rendered copy from the capture (verbatim from the page):
 > Consequence: Publication is blocked for this member and this cohort version.
 > Next action: Select a Solana-deployed target in the workspace.
 
-The copy matches `src/lib/status.ts` `statusMessage` and the gallery contract
-in `src/components/states/status-state.tsx` (name → explanation → consequence
-→ next action), threshold-honest, no apologies, no prohibited terms.
+**Target register after the reader-first amendment** (`SPEC-UIUX.md` §1.5) — to be re-captured on the same fixture toggle; the plain sentence leads, the enum code renders only inside each row's "Technical detail" disclosure, and the row gains its real "Checked … ago" freshness:
+
+> **Gold** — Member 1 of 3 · **Blocked**
+> Only a stale cached response is available — it can be inspected but cannot create a new live claim.
+> Checked {age} ago · Technical detail ▸ `blocked` · STALE_CACHE
+>
+> **Microsoft** — Member 2 of 3 · **Blocked**
+> No route exists for the check size — no publication, and no fallback to an older quote.
+> Checked {age} ago · Technical detail ▸ `blocked` · NO_ROUTE
+>
+> **Nvidia** — Member 3 of 3 · **Blocked**
+> This target is not a Solana deployment — select a Solana-deployed target or stop.
+> Checked {age} ago · Technical detail ▸ `blocked` · SOLANA_TARGET_REQUIRED
+
+The plain sentences above are the §5 gallery copy (`src/lib/status.ts`
+`statusMessage`); once the disclosure layer lands, each row renders
+sentence → consequence → next action at layer 1 with the enum code + exact
+datum in its "Technical detail" disclosure — threshold-honest, no apologies,
+no prohibited terms.
 
 ## Transition check (§7 rule)
 

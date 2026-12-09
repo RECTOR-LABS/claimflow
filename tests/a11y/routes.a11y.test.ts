@@ -1,6 +1,5 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
 import axe from "axe-core";
 import type { AxeResults } from "axe-core";
 
@@ -41,24 +40,8 @@ vi.mock("next/navigation", async (importOriginal) => ({
   }),
 }));
 
-// WatchlistPage and RwaPage render <BudgetWidget /> as JSX; React cannot
-// render the async server component in jsdom, so the sweep stubs it (the
-// widget itself is axe-checked against the real component in
-// tests/component/watchlist-states.test.ts).
-const stub = vi.hoisted(() => ({ budgetWidget: false }));
-vi.mock("@/components/watchlist/budget-widget", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/components/watchlist/budget-widget")
-    >();
-  return {
-    ...actual,
-    BudgetWidget: () =>
-      stub.budgetWidget
-        ? createElement("section", { "data-testid": "budget-widget-stub" })
-        : actual.BudgetWidget(),
-  };
-});
+// The budget panel lives only on /methodology now; its axe coverage runs
+// against the real component in tests/component/methodology.test.ts.
 
 // ——— seeded fixtures (visibly synthetic, the FE contract wire shapes) ——
 
@@ -88,6 +71,12 @@ const watchlist = {
       status: "no-claim" as const,
     },
   ],
+};
+
+const usage = {
+  calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+  remaining: 49_958,
+  projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
 };
 
 const rwas = {
@@ -464,17 +453,18 @@ const ROUTES: RouteSpec[] = [
   {
     name: "/ (watchlist)",
     render: async () => {
-      stub.budgetWidget = true;
       serve({ "/api/watchlist": watchlist });
       const { container } = render(await WatchlistPage());
       return container;
     },
-    probe: () => screen.getByRole("heading", { name: "ClaimFlow" }),
+    probe: () => {
+      screen.getByRole("heading", { name: "ClaimFlow" });
+      return screen.getByTestId("watchlist-summary");
+    },
   },
   {
     name: "/rwa/[id] (workspace)",
     render: async () => {
-      stub.budgetWidget = true;
       serve({
         "/api/rwas": rwas,
         [`/api/rwas/${RWA_ID}/cohort`]: cohort,
@@ -525,11 +515,16 @@ const ROUTES: RouteSpec[] = [
   {
     name: "/methodology",
     render: async () => {
-      serve({});
+      // The route is request-time now: it renders the real budget panel
+      // over the usage fixture.
+      serve({ "/api/key-usage": usage });
       const { container } = render(await MethodologyPage());
       return container;
     },
-    probe: () => screen.getByText("mispricing"),
+    probe: () => {
+      screen.getByText("mispricing");
+      return screen.getByText("37,800");
+    },
   },
   {
     name: "/embed/[claimId] (embed document)",
@@ -565,7 +560,6 @@ describe("public routes axe sweep", () => {
     cleanup();
     vi.useRealTimers();
     vi.resetAllMocks();
-    stub.budgetWidget = false;
   });
 
   for (const route of ROUTES) {
@@ -584,7 +578,7 @@ describe("public routes axe sweep", () => {
 /** The page's focusable elements, in DOM (default tab) order. */
 function focusables(root: HTMLElement): HTMLElement[] {
   const nodes = root.querySelectorAll<HTMLElement>(
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), summary:not([tabindex="-1"])',
   );
   return [...new Set([...nodes])];
 }
@@ -593,11 +587,9 @@ describe("watchlist keyboard walkthrough", () => {
   afterEach(() => {
     cleanup();
     vi.resetAllMocks();
-    stub.budgetWidget = false;
   });
 
-  it("tab order follows DOM order over the row links, budget widget and methodology link", async () => {
-    stub.budgetWidget = true;
+  it("tab order follows DOM order over the row links, attribution and methodology link", async () => {
     serve({ "/api/watchlist": watchlist });
     const { container } = render(await WatchlistPage());
     expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
@@ -609,6 +601,38 @@ describe("watchlist keyboard walkthrough", () => {
     );
     expect(rowLinks).toHaveLength(watchlist.rows.length);
 
+    // Native disclosures are keyboard-reachable: every row's summary shows
+    // up in the focusable scan, in DOM order, and each takes focus.
+    const summaries = focusable.filter((el) => el.tagName === "SUMMARY");
+    expect(summaries).toHaveLength(watchlist.rows.length);
+    for (let i = 1; i < summaries.length; i += 1) {
+      expect(
+        summaries[i - 1].compareDocumentPosition(summaries[i]) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    for (const summary of summaries) {
+      expect(summary.textContent).toBe("Technical detail");
+      summary.focus();
+      expect(document.activeElement).toBe(summary);
+    }
+
+    // jsdom keeps closed-<details> content in the DOM but does not apply
+    // visibility: open each disclosure before asserting its StatusState
+    // gallery content.
+    const rows = screen.getAllByTestId("reader-row");
+    for (const rowEl of rows) {
+      const details = rowEl.querySelector("details");
+      if (!(details instanceof HTMLDetailsElement)) throw new Error("no disclosure");
+      details.open = true;
+    }
+    const blockedRow = rows.find((el) =>
+      el.textContent?.includes("synthetic-nvidia"),
+    )!;
+    expect(
+      within(blockedRow).getByText("STALE_CACHE"),
+    ).toBeTruthy();
+
     // Default tab order is document order: assert the collected order is
     // non-decreasing by document position (no DOM-order inversions).
     for (let i = 1; i < focusable.length; i += 1) {
@@ -619,10 +643,10 @@ describe("watchlist keyboard walkthrough", () => {
     }
 
     // Walk focus through the page exactly as Tab does and confirm every
-    // stop is reachable: rows first, then the budget widget's section, the
-    // attribution link, and finally the persistent methodology link.
+    // stop is reachable: rows first, then the attribution link, and finally
+    // the persistent methodology link (the budget panel now lives on
+    // /methodology, not on this page).
     const methodology = screen.getByRole("link", { name: "Methodology" });
-    const budget = screen.getByTestId("budget-widget-stub");
     const attribution = screen.getByRole("link", {
       name: /Data powered by CoinGecko/,
     });
@@ -631,11 +655,7 @@ describe("watchlist keyboard walkthrough", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      rowLinks[rowLinks.length - 1].compareDocumentPosition(budget) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      budget.compareDocumentPosition(methodology) &
+      rowLinks[rowLinks.length - 1].compareDocumentPosition(attribution) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 

@@ -35,7 +35,7 @@ export default async function EditorLoginPage() {
       <footer className="mt-10 border-t border-border-subtle pt-4">
         <Link
           href="/"
-          className="text-xs text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="text-xs text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:glow-accent"
         >
           Back to the watchlist
         </Link>

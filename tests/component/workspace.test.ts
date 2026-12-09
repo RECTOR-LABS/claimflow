@@ -1,5 +1,5 @@
-import { render, screen, cleanup } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, cleanup, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import axe from "axe-core";
 import type { AxeResults } from "axe-core";
@@ -16,8 +16,8 @@ import {
 } from "@/components/workspace/cohort-table";
 import { EvaluationStatus } from "@/components/workspace/evaluation-status";
 import { FloorWarnings } from "@/components/workspace/floor-warnings";
-import { BudgetWidget } from "@/components/watchlist/budget-widget";
 import { statusMessage } from "@/lib/status";
+import { workspaceLead } from "@/lib/reader";
 import { formatUsd } from "@/lib/format";
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
 import { apiFetch, ApiContractError } from "@/lib/api/client";
@@ -28,24 +28,6 @@ vi.mock("@/lib/api/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/client")>()),
   apiFetch: vi.fn(),
 }));
-
-// RwaPage renders <BudgetWidget /> as JSX; React cannot render the async
-// server component in jsdom, so page tests stub it (the widget's own
-// degradation is exercised against the real component below).
-const stub = vi.hoisted(() => ({ budgetWidget: false }));
-vi.mock("@/components/watchlist/budget-widget", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/components/watchlist/budget-widget")
-    >();
-  return {
-    ...actual,
-    BudgetWidget: () =>
-      stub.budgetWidget
-        ? createElement("section", { "data-testid": "budget-widget-stub" })
-        : actual.BudgetWidget(),
-  };
-});
 
 // Create elements without JSX: vitest compiles .ts (not .tsx) here, and the
 // brief pins this exact filename.
@@ -106,7 +88,6 @@ const minutesAgoIso = (min: number) =>
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
-  stub.budgetWidget = false;
 });
 
 describe("InsufficientCohortNotice", () => {
@@ -142,15 +123,40 @@ describe("EvaluationStatus", () => {
     expect(screen.getByText(/23 min ago/)).toBeTruthy();
   });
 
-  it("renders the §9.2 status with its message, never color-only", () => {
+  it("renders the §9.2 status: the typed message at layer 1, the enum inside the disclosure", () => {
     render(
       createElement(EvaluationStatus, {
         evaluation: evaluation({ status: "INSUFFICIENT_DATA" }),
         now: NOW,
       }),
     );
-    expect(screen.getByText("INSUFFICIENT_DATA")).toBeTruthy();
-    expect(screen.getByText(statusMessage("INSUFFICIENT_DATA"))).toBeTruthy();
+    const details = document.querySelector("details");
+    expect(details).toBeTruthy();
+    expect(details!.open).toBe(false);
+    // the typed sentence leads at layer 1 (the gallery state repeats it inside)
+    const outside = screen
+      .getAllByText(statusMessage("INSUFFICIENT_DATA"))
+      .filter((el) => !details!.contains(el));
+    expect(outside.length).toBeGreaterThanOrEqual(1);
+    // the enum lives in the disclosure, not on the lead layer
+    expect(within(details!).getByText("INSUFFICIENT_DATA")).toBeTruthy();
+  });
+
+  it("evaluation status disclosure carries the enum, gate outcome and cohort hash", () => {
+    render(
+      createElement(EvaluationStatus, {
+        evaluation: evaluation({
+          cohortHash: "0f1e2d3c4b5a6978",
+          gate: { status: "LOW_LIQUIDITY" },
+        }),
+        now: NOW,
+      }),
+    );
+    const details = document.querySelector("details");
+    expect(details).toBeTruthy();
+    expect(within(details!).getByText("NO_CLAIM")).toBeTruthy();
+    expect(within(details!).getByText("0f1e2d3c4b5a")).toBeTruthy();
+    expect(within(details!).getByText("LOW_LIQUIDITY")).toBeTruthy();
   });
 });
 
@@ -264,18 +270,19 @@ describe("RwaPage", () => {
         return Promise.reject(new ApiContractError(`unmocked path ${path}`));
       });
 
-  beforeEach(() => {
-    stub.budgetWidget = true;
-  });
-
-  it("renders selector, cohort review, evaluation status and budget", async () => {
+  it("renders plain lead, selector, cohort review and evaluation status", async () => {
     serveFixtures();
     render(await RwaPage({ params: Promise.resolve({ id: "wrapped-bitcoin" }) }));
     expect(screen.getByRole("heading", { name: "Wrapped Bitcoin" })).toBeTruthy();
-    expect(screen.getByTestId("budget-widget-stub")).toBeTruthy();
+    // the lead is a plain sentence derived from the typed state, not the enum
+    expect(screen.getByTestId("workspace-lead").textContent).toBe(
+      workspaceLead("NO_CLAIM"),
+    );
     expect(screen.getByRole("link", { name: /Tether Gold/ })).toBeTruthy();
     expect(screen.getByText("issuer-a")).toBeTruthy();
-    expect(screen.getByText("NO_CLAIM")).toBeTruthy();
+    // the budget widget and its ≤ 75 figure are off the workspace entirely
+    expect(screen.queryByText(/≤ 75/)).toBeNull();
+    expect(screen.queryByText(/Budget/i)).toBeNull();
   });
 
   it("no cohort (pre-ratification) renders the day-1 gate status, never a broken look", async () => {
@@ -314,19 +321,16 @@ describe("RwaPage", () => {
   });
 });
 
-describe("BudgetWidget degradation", () => {
-  it("rejected usage degrades to the labeled budget-unavailable state", async () => {
-    vi.mocked(apiFetch).mockRejectedValue(
-      new ApiContractError("GET /api/key-usage failed with status 503"),
-    );
-    render(await BudgetWidget());
-    expect(screen.getByText(/Budget unavailable/)).toBeTruthy();
-    expect(screen.getByText(/≤ 25 external calls per member per evaluation/)).toBeTruthy();
-  });
-});
-
 describe("MethodologyPage", () => {
   it("renders the formula constants, gates and prohibited terms", async () => {
+    // The route is request-time now: BudgetWidget reads /api/key-usage at
+    // render; serve the usage ledger fixture (pattern of
+    // tests/component/methodology.test.ts).
+    vi.mocked(apiFetch).mockResolvedValue({
+      calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+      remaining: 49_958,
+      projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
+    });
     render(await MethodologyPage());
     expect(screen.getByText("0.0001")).toBeTruthy();
     expect(screen.getByText("1.4826")).toBeTruthy();

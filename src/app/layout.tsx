@@ -16,11 +16,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "ClaimFlow",
-    images: [{ url: "/brand/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/brand/og-image.png"],
   },
 };
 
@@ -36,7 +34,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable}`}
+      className={`dark ${fontDisplay.variable} ${fontSans.variable}`}
     >
       <body className="antialiased">
         {children}

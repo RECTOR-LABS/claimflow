@@ -1,56 +1,67 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: ClaimFlow warm-paper journal (pinned by SPEC-UIUX §11.7)
- * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: ink-on-warm-paper token system, serif display over Inter
- * states: hover, focus-visible, disabled, open/closed · axes: light/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the monochrome ink brand quad on the warm-85 paper axis no dealt theme ships */
+/* Hallmark · shape: app screen · genre: console · theme: ClaimFlow dark-field console (pinned by design.md, RECTOR-ratified 2026-12-09 — Bubblemaps register, derived original)
+ * nav: app shell — top bar, wordmark, one primary action · footer: colophon row on public claim pages · signature: vivid-evidence-on-near-black token system, glass panels over a dark field, glow not fill
+ * states: hover, focus-visible, disabled, open/closed · axes: dark-default/rounded-sans/console · posture: instrument-panel · contrast: pass · v3.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the register pins every axis; carried variety with the seven-hue bubble ramp and glass-alpha surfaces on the single near-black field */
 /* Single source of truth for both themes (SPEC-FE §1.2). Shared with the embed
  * scope as same-origin external CSS: custom properties only below the theme
- * block — the embed never imports this file's Tailwind consumers. */
+ * block — the embed never imports this file's Tailwind consumers.
+ * Register lock (design.md §2): the app defaults dark via `.dark` on <html>;
+ * `:root` carries the derived light counterpart so the embed keeps its light
+ * default. Token NAMES are the §11.1 vocabulary — unchanged schema, new values. */
 
 :root {
   color-scheme: light;
 
-  /* backgrounds */
-  --background: oklch(0.977 0.005 85);
-  --muted: oklch(0.951 0.006 85);
-  --subtle: oklch(0.932 0.006 85);
-  --emphasis: oklch(0.9 0.008 85);
-  --inverted: oklch(0.22 0.006 85);
+  /* backgrounds — light counterpart of the dark field (same hue family) */
+  --background: oklch(0.965 0.006 275);
+  --muted: oklch(0.935 0.007 275);
+  --subtle: oklch(0.905 0.008 275);
+  --emphasis: oklch(0.865 0.009 275);
+  --inverted: oklch(0.21 0.014 275);
 
   /* content */
-  --foreground: oklch(0.24 0.007 85);
-  --foreground-subtle: oklch(0.45 0.008 85);
-  --foreground-muted: oklch(0.58 0.008 85);
-  --foreground-emphasis: oklch(0.16 0.006 85);
+  --foreground: oklch(0.25 0.010 275);
+  --foreground-subtle: oklch(0.42 0.010 275);
+  --foreground-muted: oklch(0.55 0.010 275);
+  --foreground-emphasis: oklch(0.16 0.010 275);
 
   /* borders */
-  --border-subtle: oklch(0.905 0.006 85);
-  --border-default: oklch(0.87 0.007 85);
-  --border-emphasis: oklch(0.78 0.009 85);
+  --border-subtle: oklch(0.90 0.008 275);
+  --border-default: oklch(0.85 0.009 275);
+  --border-emphasis: oklch(0.74 0.010 275);
 
-  /* brand quad — monochrome ink */
-  --primary: oklch(0.22 0.006 85);
-  --primary-emphasis: oklch(0.14 0.006 85);
-  --primary-subtle: oklch(0.93 0.007 85);
-  --primary-text: oklch(0.977 0.005 85);
+  /* brand quad — electric cyan-blue */
+  --primary: oklch(0.62 0.13 235);
+  --primary-emphasis: oklch(0.55 0.14 235);
+  --primary-subtle: oklch(0.93 0.03 235);
+  --primary-text: oklch(0.16 0.010 275);
 
-  /* status pairs — muted, low-chroma */
-  --info-subtle: oklch(0.95 0.02 240);
-  --info-emphasis: oklch(0.45 0.05 240);
-  --success-subtle: oklch(0.95 0.03 150);
-  --success-emphasis: oklch(0.47 0.06 150);
-  --warning-subtle: oklch(0.95 0.04 75);
-  --warning-emphasis: oklch(0.55 0.09 75);
-  --destructive-subtle: oklch(0.95 0.03 25);
-  --destructive-emphasis: oklch(0.5 0.13 25);
+  /* status pairs — light washes over the cool field */
+  --info-subtle: oklch(0.94 0.025 235);
+  --info-emphasis: oklch(0.50 0.10 235);
+  --success-subtle: oklch(0.94 0.035 150);
+  --success-emphasis: oklch(0.50 0.10 150);
+  --warning-subtle: oklch(0.94 0.045 80);
+  --warning-emphasis: oklch(0.55 0.11 80);
+  --destructive-subtle: oklch(0.94 0.035 25);
+  --destructive-emphasis: oklch(0.52 0.14 25);
 
-  /* series — target ink, peer median, ink ramp, one warm accent */
-  --chart-1: oklch(0.22 0.006 85);
-  --chart-2: oklch(0.55 0.008 85);
-  --chart-3: oklch(0.35 0.007 85);
-  --chart-4: oklch(0.45 0.008 85);
-  --chart-5: oklch(0.65 0.009 85);
-  --chart-6: oklch(0.78 0.01 85);
-  --chart-7: oklch(0.6 0.09 60);
+  /* series — bubble ramp, dark-field values tuned for the light counterpart */
+  --chart-1: oklch(0.58 0.13 235);
+  --chart-2: oklch(0.52 0.14 295);
+  --chart-3: oklch(0.55 0.14 340);
+  --chart-4: oklch(0.55 0.12 150);
+  --chart-5: oklch(0.62 0.12 80);
+  --chart-6: oklch(0.58 0.13 50);
+  --chart-7: oklch(0.60 0.11 210);
+
+  /* glass surfaces — light counterpart (white-alpha over the light field) */
+  --glass-bg: oklch(1 0 0 / 0.55);
+  --glass-bg-raised: oklch(1 0 0 / 0.75);
+  --glass-border: oklch(0.55 0.010 275 / 0.18);
+  --glass-highlight: oklch(1 0 0 / 0.65);
+  --glow-accent: 0 0 0 1px oklch(0.62 0.13 235 / 0.28), 0 0 20px oklch(0.62 0.13 235 / 0.20);
+  --glow-accent-soft: 0 0 40px oklch(0.62 0.13 235 / 0.10);
 
   /* shadcn copy-in compatibility: stock variable names resolve onto the
    * §11.1 vocabulary, so the added components read only declared tokens. */
@@ -60,7 +71,7 @@
   --popover-foreground: var(--foreground);
   --secondary: var(--subtle);
   --secondary-foreground: var(--foreground);
-  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
+  --muted-foreground: var(--foreground-subtle); /* 0.42/0.73 tier: ~7.5:1 on the light field, ~7.9:1 in dark — AA for the text-sm/xs copy-in uses */
   --accent: var(--subtle);
   --accent-foreground: var(--foreground);
   --destructive: var(--destructive-emphasis);
@@ -76,48 +87,56 @@
 .dark {
   color-scheme: dark;
 
-  /* backgrounds */
-  --background: oklch(0.19 0.006 85);
-  --muted: oklch(0.24 0.006 85);
-  --subtle: oklch(0.28 0.007 85);
-  --emphasis: oklch(0.32 0.008 85);
-  --inverted: oklch(0.955 0.006 85);
+  /* backgrounds — the locked near-black field, hue-275 cast */
+  --background: oklch(0.165 0.014 275);
+  --muted: oklch(0.205 0.014 275);
+  --subtle: oklch(0.245 0.015 275);
+  --emphasis: oklch(0.295 0.016 275);
+  --inverted: oklch(0.955 0.008 275);
 
   /* content */
-  --foreground: oklch(0.93 0.007 85);
-  --foreground-subtle: oklch(0.72 0.008 85);
-  --foreground-muted: oklch(0.6 0.008 85);
-  --foreground-emphasis: oklch(0.98 0.005 85);
+  --foreground: oklch(0.93 0.008 275);
+  --foreground-subtle: oklch(0.73 0.010 275);
+  --foreground-muted: oklch(0.60 0.010 275);
+  --foreground-emphasis: oklch(0.98 0.006 275);
 
   /* borders */
-  --border-subtle: oklch(0.28 0.006 85);
-  --border-default: oklch(0.33 0.007 85);
-  --border-emphasis: oklch(0.45 0.009 85);
+  --border-subtle: oklch(0.28 0.014 275);
+  --border-default: oklch(0.34 0.014 275);
+  --border-emphasis: oklch(0.46 0.015 275);
 
-  /* brand quad — ink inverted to paper */
-  --primary: oklch(0.93 0.007 85);
-  --primary-emphasis: oklch(0.98 0.005 85);
-  --primary-subtle: oklch(0.28 0.007 85);
-  --primary-text: oklch(0.19 0.006 85);
+  /* brand quad — electric cyan-blue on the dark field */
+  --primary: oklch(0.72 0.13 235);
+  --primary-emphasis: oklch(0.80 0.12 235);
+  --primary-subtle: oklch(0.30 0.05 235);
+  --primary-text: oklch(0.165 0.014 275);
 
-  /* status pairs — dark washes, lighter emphasis for contrast */
-  --info-subtle: oklch(0.26 0.02 240);
-  --info-emphasis: oklch(0.7 0.06 240);
-  --success-subtle: oklch(0.26 0.03 150);
-  --success-emphasis: oklch(0.72 0.07 150);
-  --warning-subtle: oklch(0.27 0.04 75);
-  --warning-emphasis: oklch(0.76 0.09 75);
-  --destructive-subtle: oklch(0.26 0.05 25);
-  --destructive-emphasis: oklch(0.68 0.12 25);
+  /* status pairs — bright emphasis for badge text and glow, dark washes for fills */
+  --info-subtle: oklch(0.28 0.045 235);
+  --info-emphasis: oklch(0.78 0.09 235);
+  --success-subtle: oklch(0.27 0.05 150);
+  --success-emphasis: oklch(0.80 0.10 150);
+  --warning-subtle: oklch(0.28 0.06 80);
+  --warning-emphasis: oklch(0.82 0.11 80);
+  --destructive-subtle: oklch(0.27 0.06 25);
+  --destructive-emphasis: oklch(0.72 0.13 25);
 
-  /* series — ink ramp inverted for dark ground */
-  --chart-1: oklch(0.93 0.007 85);
-  --chart-2: oklch(0.6 0.008 85);
-  --chart-3: oklch(0.8 0.006 85);
-  --chart-4: oklch(0.7 0.007 85);
-  --chart-5: oklch(0.5 0.008 85);
-  --chart-6: oklch(0.4 0.009 85);
-  --chart-7: oklch(0.7 0.09 60);
+  /* series — the bubble ramp: vivid, mutually distinguishable on the field */
+  --chart-1: oklch(0.78 0.11 235);
+  --chart-2: oklch(0.72 0.14 295);
+  --chart-3: oklch(0.74 0.14 340);
+  --chart-4: oklch(0.75 0.13 150);
+  --chart-5: oklch(0.80 0.12 80);
+  --chart-6: oklch(0.74 0.13 50);
+  --chart-7: oklch(0.76 0.11 210);
+
+  /* glass surfaces — translucent panels over the field */
+  --glass-bg: oklch(0.24 0.014 275 / 0.55);
+  --glass-bg-raised: oklch(0.30 0.015 275 / 0.65);
+  --glass-border: oklch(0.85 0.010 275 / 0.10);
+  --glass-highlight: oklch(0.95 0.008 275 / 0.16);
+  --glow-accent: 0 0 0 1px oklch(0.72 0.13 235 / 0.30), 0 0 24px oklch(0.72 0.13 235 / 0.22);
+  --glow-accent-soft: 0 0 48px oklch(0.72 0.13 235 / 0.12);
 
   /* shadcn copy-in compatibility (redeclared so aliases re-resolve here) */
   --card: var(--background);
@@ -126,7 +145,7 @@
   --popover-foreground: var(--foreground);
   --secondary: var(--subtle);
   --secondary-foreground: var(--foreground);
-  --muted-foreground: var(--foreground-subtle); /* 0.45/0.72 tier: ~5:1 on paper, ~6.3:1 in dark — AA for the text-sm/xs copy-in uses */
+  --muted-foreground: var(--foreground-subtle); /* 0.42/0.73 tier: ~7.5:1 on the light field, ~7.9:1 in dark — AA for the text-sm/xs copy-in uses */
   --accent: var(--subtle);
   --accent-foreground: var(--foreground);
   --destructive: var(--destructive-emphasis);
@@ -172,6 +191,12 @@
   --color-chart-6: var(--chart-6);
   --color-chart-7: var(--chart-7);
 
+  /* glass/glow surface tokens (design.md §2) */
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-bg-raised: var(--glass-bg-raised);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+
   /* shadcn stock utility names (same aliases, exposed as utilities) */
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -188,10 +213,10 @@
   --color-ring: var(--ring);
   --color-primary-foreground: var(--primary-foreground);
 
-  /* type: Source Serif 4 display over Inter UI (next/font variables) */
-  --font-display: var(--font-source-serif-4);
+  /* type: Space Grotesk display over Inter UI (next/font variables) */
+  --font-display: var(--font-display-face);
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-source-serif-4);
+  --font-heading: var(--font-display-face);
 
   /* radii: 4px base · 10px buttons and inputs · 2xl (16px) cards */
   --radius-sm: 4px;

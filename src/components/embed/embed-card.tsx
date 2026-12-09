@@ -6,9 +6,11 @@ import { cn } from "@/lib/utils";
 
 import { escapeHtml } from "@/components/embed/escape-html";
 import { embedSvgChart } from "@/components/embed/svg-chart";
+import { EMBED_PLAIN_HEADLINE, embedPlainStatus } from "@/lib/reader";
 
-// The embed card (plan Task 32, SPEC-FE §1.5): the ClaimCard anatomy
-// (Task 22) mirrored manually as server-rendered markup. This surface is a
+// The embed card (plan Task 32, SPEC-FE §1.5; reader-first plan Task 8): a
+// related-but-not-identical rendering of the ClaimCard anatomy as
+// server-rendered markup. This surface is a
 // string builder, not a React component — Next's app routes are React
 // Server Components, where react-dom/server is unsupported by design, and
 // the embed must never carry client React or hydration markup anyway
@@ -20,10 +22,15 @@ import { embedSvgChart } from "@/components/embed/svg-chart";
 // fully formed (§11.4).
 //
 // Computed values render through the shared formatters and only from the
-// claim/bundle pair the route validated (PRD §11); the anatomy order is the
-// ClaimCard's, fixed: sentence → sign+numbers → chart → context row →
-// verification row → counterargument → attribution. The `classNames` escape
-// hatch mirrors `<ClaimCard>`'s §1.5 prop, merged last via cn().
+// claim/bundle pair the route validated (PRD §11). The reader-first plan
+// Task 8 changed the anatomy: the plain headline and status line open the
+// card, the context row drops Formula and Cohort hash, the verification row
+// drops RPC slots, and those technical fields render as the link-out to the
+// evidence page below the verification row. What remains follows the
+// ClaimCard's order: headline → status → sentence → sign+numbers → chart →
+// context row → verification row → tech link → counterargument →
+// attribution. The `classNames` escape hatch mirrors `<ClaimCard>`'s §1.5
+// prop, merged last via cn().
 
 /** The synthetic-data extension slot (Task 36): the one permitted extra
  * key on a stored bundle, read raw before contract validation. */
@@ -57,11 +64,15 @@ function cell(label: string, value: string): string {
 /** The embed card markup: one `.cf-embed` article, self-contained. */
 export function embedCardMarkup(input: EmbedCardInput): string {
   const { claim, bundle, meta, staleBanner, classNames } = input;
-  const shortCohortHash = claim.cohortHash.slice(0, 8);
 
-  // (1) claim sentence — first content element, h1-priority
+  // (1) plain headline + status line (reader-first plan Task 8): plain
+  // prose at the top of the card, before the sentence heading; technical
+  // detail renders as the link-out below the verification row — no
+  // disclosure inside the iframe.
   let html =
     `<article class="${escapeHtml(cn("cf-embed", classNames?.card))}" data-testid="embed-card">` +
+    `<p class="cf-embed__headline" data-testid="embed-headline">${escapeHtml(EMBED_PLAIN_HEADLINE)}</p>` +
+    `<p class="cf-embed__status" data-testid="embed-status-line">${escapeHtml(embedPlainStatus(claim))}</p>` +
     `<h1 class="${escapeHtml(cn("cf-embed__sentence", classNames?.claimSentence))}" data-testid="embed-claim-sentence">` +
     `${escapeHtml(claim.claimSentence)}</h1>`;
 
@@ -87,10 +98,10 @@ export function embedCardMarkup(input: EmbedCardInput): string {
     stat("Persistence snapshots", escapeHtml(String(claim.persistenceCount))) +
     `</dl>`;
 
-  // (2b) the pinned divergence path, server-rendered SVG
+  // (3) the pinned divergence path, server-rendered SVG
   html += embedSvgChart(bundle) ?? "";
 
-  // (3) context row
+  // (4) context row
   html +=
     `<dl class="cf-embed__context" aria-label="Claim context">` +
     cell("As of", `<time dateTime="${escapeHtml(claim.asOf)}">${escapeHtml(claim.asOf)}</time>`) +
@@ -99,18 +110,13 @@ export function embedCardMarkup(input: EmbedCardInput): string {
       `<time dateTime="${escapeHtml(claim.completedAt)}">${escapeHtml(claim.completedAt)}</time>`,
     ) +
     cell("Base hour", formatBaseHour(claim.baseHour)) +
-    cell("Formula", escapeHtml(claim.formulaVersion)) +
-    cell(
-      "Cohort hash",
-      `<code class="cf-embed__code" title="${escapeHtml(claim.cohortHash)}">${escapeHtml(shortCohortHash)}</code>`,
-    ) +
     cell(
       "Evidence",
       `<span class="cf-embed__grade">Evidence grade ${escapeHtml(claim.evidenceGrade)}</span>`,
     ) +
     `</dl>`;
 
-  // (4) verification row — mirrored from VerificationRow (Task 22)
+  // (5) verification row — mirrored from VerificationRow (Task 22)
   html +=
     `<section class="${escapeHtml(cn("cf-embed__verification", classNames?.verificationRow))}" aria-label="Independent verification">`;
   const verification = claim.verification;
@@ -128,7 +134,6 @@ export function embedCardMarkup(input: EmbedCardInput): string {
         "Quote difference",
         `${escapeHtml(formatPct(verification.quoteDifference))} vs tolerance ${escapeHtml(formatPct(verification.quoteTolerance))}`,
       ) +
-      cell("RPC slots", escapeHtml(verification.rpcSlots.join(" · "))) +
       cell("Decimals", decimals) +
       cell(
         "Venue freshness",
@@ -138,7 +143,14 @@ export function embedCardMarkup(input: EmbedCardInput): string {
   }
   html += `</section>`;
 
-  // (5) counterargument block — always present, mirrored
+  // (6) technical fields link-out (reader-first plan Task 8): formula
+  // version, cohort hash, and RPC slots live on the evidence page, not in
+  // the iframe.
+  html +=
+    `<p class="cf-embed__tech-link" data-testid="embed-tech-link">Formula version, cohort hash, and RPC slots: ` +
+    `<a href="/evidence/${escapeHtml(claim.claimId)}" target="_blank" rel="noopener">view the evidence bundle</a></p>`;
+
+  // (7) counterargument block — always present, mirrored
   html +=
     `<section class="${escapeHtml(cn("cf-embed__counter", classNames?.counterargument))}" aria-label="Counterarguments">` +
     `<h2 class="cf-embed__heading">Counterargument</h2>`;
@@ -155,10 +167,13 @@ export function embedCardMarkup(input: EmbedCardInput): string {
   }
   html += `</section>`;
 
-  // (6) evidence link + attribution + watermark
+  // (8) evidence link + attribution + watermark
   html +=
     `<footer class="${escapeHtml(cn("cf-embed__footer", classNames?.attribution))}" data-testid="embed-attribution">` +
-    `<a class="cf-embed__evidence-link" href="/evidence/${escapeHtml(claim.claimId)}">Evidence bundle</a>` +
+    // target="_blank" + rel="noopener": a click inside a publisher's iframe
+    // must open a new tab — navigating the frame itself hits the app CSP's
+    // frame-ancestors 'none' and replaces the embed with a refusal page.
+    `<a class="cf-embed__evidence-link" href="/evidence/${escapeHtml(claim.claimId)}" target="_blank" rel="noopener">Evidence bundle</a>` +
     `<a class="cf-embed__attribution" href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener noreferrer">` +
     `<img class="cf-embed__brand" src="/brand/coingecko-mark.svg" alt="CoinGecko" width="16" height="16">` +
     `<span>Data powered by CoinGecko</span></a>`;

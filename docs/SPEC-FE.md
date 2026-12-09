@@ -175,6 +175,8 @@ Reusable primitives, required on every data surface:
 
 ## 11. Content Security Policy (per-surface matrix)
 
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
+
 Normative. Radix primitives inject runtime inline `style=` attributes (popper `--radix-*` positioning, RemoveScroll body padding) and Next 15 SSR inlines flight-data `<script>` tags — a bare strict CSP fails on the first real render. Policies are therefore split per surface:
 
 ### 11.1 Embed surface (`/embed/[claimId]`, `/evidence/[id].json`, widget HTML)

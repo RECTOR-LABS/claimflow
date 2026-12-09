@@ -228,6 +228,8 @@ A published claim assembles itself as **one inspectable artifact**: on `/claims/
 
 ### 11.7 Cross-track register differentiation
 
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
+
 Judging penalizes recipe reskins, so the four slate entries must be visibly divergent. ClaimFlow's register is the **light-default editorial research journal**: monochrome-first chrome, serif display face (e.g. Source Serif 4 or Newsreader) over Inter UI, crisp radii (base 4px / 10px buttons / 2xl cards), warm paper-tinted neutrals. Deliberate contrast with the other three entries: StockSense (light-default consumer, emerald/teal brand, friendly radii), TraceWhy (dark-default evidence document, black/white inversion + mono accents), LPVerdict (dark-default pure-black terminal). The token **SCHEMA** is shared across the slate; the token **VALUES** (brand hue, radius scale, type pairing, default theme) are per-repo and deliberately divergent — no two repos ship identical theme files.
 
 ### 11.8 Constraints carried forward

@@ -65,7 +65,7 @@ function cell(label: string, value: string): string {
 export function embedCardMarkup(input: EmbedCardInput): string {
   const { claim, bundle, meta, staleBanner, classNames } = input;
 
-  // (0) plain headline + status line (reader-first plan Task 8): plain
+  // (1) plain headline + status line (reader-first plan Task 8): plain
   // prose at the top of the card, before the sentence heading; technical
   // detail renders as the link-out below the verification row — no
   // disclosure inside the iframe.
@@ -98,10 +98,10 @@ export function embedCardMarkup(input: EmbedCardInput): string {
     stat("Persistence snapshots", escapeHtml(String(claim.persistenceCount))) +
     `</dl>`;
 
-  // (2b) the pinned divergence path, server-rendered SVG
+  // (3) the pinned divergence path, server-rendered SVG
   html += embedSvgChart(bundle) ?? "";
 
-  // (3) context row
+  // (4) context row
   html +=
     `<dl class="cf-embed__context" aria-label="Claim context">` +
     cell("As of", `<time dateTime="${escapeHtml(claim.asOf)}">${escapeHtml(claim.asOf)}</time>`) +
@@ -116,7 +116,7 @@ export function embedCardMarkup(input: EmbedCardInput): string {
     ) +
     `</dl>`;
 
-  // (4) verification row — mirrored from VerificationRow (Task 22)
+  // (5) verification row — mirrored from VerificationRow (Task 22)
   html +=
     `<section class="${escapeHtml(cn("cf-embed__verification", classNames?.verificationRow))}" aria-label="Independent verification">`;
   const verification = claim.verification;
@@ -143,14 +143,14 @@ export function embedCardMarkup(input: EmbedCardInput): string {
   }
   html += `</section>`;
 
-  // (4b) technical fields link-out (reader-first plan Task 8): formula
+  // (6) technical fields link-out (reader-first plan Task 8): formula
   // version, cohort hash, and RPC slots live on the evidence page, not in
   // the iframe.
   html +=
     `<p class="cf-embed__tech-link" data-testid="embed-tech-link">Formula version, cohort hash, and RPC slots: ` +
     `<a href="/evidence/${escapeHtml(claim.claimId)}" target="_blank" rel="noopener">view the evidence bundle</a></p>`;
 
-  // (5) counterargument block — always present, mirrored
+  // (7) counterargument block — always present, mirrored
   html +=
     `<section class="${escapeHtml(cn("cf-embed__counter", classNames?.counterargument))}" aria-label="Counterarguments">` +
     `<h2 class="cf-embed__heading">Counterargument</h2>`;
@@ -167,7 +167,7 @@ export function embedCardMarkup(input: EmbedCardInput): string {
   }
   html += `</section>`;
 
-  // (6) evidence link + attribution + watermark
+  // (8) evidence link + attribution + watermark
   html +=
     `<footer class="${escapeHtml(cn("cf-embed__footer", classNames?.attribution))}" data-testid="embed-attribution">` +
     // target="_blank" + rel="noopener": a click inside a publisher's iframe

@@ -36,10 +36,6 @@ const T = {
   glowAccentSoft: "0 0 48px oklch(0.72 0.13 235 / 0.12)",
 };
 
-// PRD.md §3.2 one-line differentiation, verbatim.
-const DIFFERENTIATION =
-  "ClaimFlow compiles cross-issuer RWA return-path dislocations into reproducible claims; it is not a tokenization/venue/holder matrix and not a peg monitor.";
-
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });

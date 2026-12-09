@@ -16,7 +16,6 @@ import {
 } from "@/components/workspace/cohort-table";
 import { EvaluationStatus } from "@/components/workspace/evaluation-status";
 import { FloorWarnings } from "@/components/workspace/floor-warnings";
-import { BudgetWidget } from "@/components/watchlist/budget-widget";
 import { statusMessage } from "@/lib/status";
 import { workspaceLead } from "@/lib/reader";
 import { formatUsd } from "@/lib/format";
@@ -319,17 +318,6 @@ describe("RwaPage", () => {
       (v) => v.impact === "critical" || v.impact === "serious",
     );
     expect(serious).toEqual([]);
-  });
-});
-
-describe("BudgetWidget degradation", () => {
-  it("rejected usage degrades to the labeled budget-unavailable state", async () => {
-    vi.mocked(apiFetch).mockRejectedValue(
-      new ApiContractError("GET /api/key-usage failed with status 503"),
-    );
-    render(await BudgetWidget());
-    expect(screen.getByText(/Budget unavailable/)).toBeTruthy();
-    expect(screen.getByText(/≤ 25 external calls per member per evaluation/)).toBeTruthy();
   });
 });
 

@@ -45,7 +45,7 @@ function PinnedField({ label, value }: { label: string; value: string }) {
 
 function DriftNote({ body }: { body: string }) {
   return (
-    <p className="mt-3 max-w-prose rounded-lg border border-border-subtle bg-muted/40 p-3 text-sm text-foreground">
+    <p className="glass-panel mt-3 max-w-prose rounded-lg p-3 text-sm text-foreground">
       {body}
     </p>
   );
@@ -189,7 +189,7 @@ export default async function EditorCohortPage() {
             cta={
               <Link
                 href="/editor/watchlist"
-                className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent"
               >
                 To the watchlist ratification
               </Link>

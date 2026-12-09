@@ -44,7 +44,7 @@ export default async function EditorIssuersPage() {
             cta={
               <Link
                 href="/editor/watchlist"
-                className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent"
               >
                 Back to the watchlist
               </Link>

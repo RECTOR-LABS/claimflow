@@ -122,7 +122,7 @@ export default async function EditorClaimReviewPage({
             cta={
               <Link
                 href="/editor/watchlist"
-                className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent"
               >
                 Back to the watchlist
               </Link>
@@ -170,7 +170,7 @@ export default async function EditorClaimReviewPage({
             {warnings.map((warning) => (
               <li
                 key={warning.text}
-                className="max-w-prose rounded-lg border border-border-subtle bg-muted/40 p-3 text-sm text-foreground"
+                className="glass-panel max-w-prose rounded-lg p-3 text-sm text-foreground"
               >
                 <span
                   className={`mr-2 inline-block rounded-md px-2 py-0.5 font-mono text-xs ${

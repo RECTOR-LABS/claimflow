@@ -86,7 +86,7 @@ export default async function EditorClaimsIndexPage() {
                       <Link
                         href={`/editor/claims/${encodeURIComponent(row.claimId)}`}
                         data-testid={`review-${row.claimId}`}
-                        className="text-sm text-foreground underline underline-offset-4 transition-colors hover:text-foreground-emphasis focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="text-sm text-foreground underline underline-offset-4 transition-colors hover:text-foreground-emphasis focus-visible:glow-accent"
                       >
                         Review claim
                       </Link>

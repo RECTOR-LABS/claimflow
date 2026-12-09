@@ -23,7 +23,7 @@ export function EditorNav({ current }: { current?: string }) {
           key={route.href}
           href={route.href}
           aria-current={current === route.href ? "page" : undefined}
-          className="inline-flex items-center gap-1.5 text-xs text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex items-center gap-1.5 text-xs text-foreground-subtle underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:glow-accent"
         >
           {route.label}
           <kbd className="rounded-sm border border-border-subtle bg-muted px-1 py-0.5 font-mono text-xs text-foreground-subtle">

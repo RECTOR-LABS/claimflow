@@ -1,13 +1,13 @@
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 
-/** Display face for headings and published claim titles (SPEC-UIUX §11.7). */
-export const fontDisplay = Source_Serif_4({
+/** Display face for headings and published claim titles (design.md §3 — locked dark-field register). */
+export const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-source-serif-4",
+  variable: "--font-display-face",
   display: "swap",
 });
 
-/** UI face for chrome, body copy and controls (SPEC-UIUX §11.7). */
+/** UI face for chrome, body copy and controls (design.md §3). */
 export const fontSans = Inter({
   subsets: ["latin"],
   variable: "--font-inter",

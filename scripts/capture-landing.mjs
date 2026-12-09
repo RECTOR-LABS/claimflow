@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Landing capture (plan Task 22/25a): screenshots the public front door at
-// 1280x800 in the light (default) and dark (`.dark` on <html>) themes so the
-// batch-boundary design reviews and submission shots come from one known-good
-// command. Local tooling only — points at a locally running build.
+// Landing capture (plan Task 22/25a, dark-default register per design.md):
+// screenshots the public front door at 1280x800 in the locked dark register
+// (default) and the derived light counterpart (removing `.dark`) so the
+// batch-boundary design reviews and submission shots come from one
+// known-good command. Local tooling only — points at a locally running build.
 //
 // Usage: node scripts/capture-landing.mjs [--url http://localhost:3000] [--out docs/design/shots]
 
@@ -27,19 +28,20 @@ try {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(`${base}/`, { waitUntil: "networkidle" });
 
-  const light = resolve(out, `landing-${width}x${height}.png`);
-  await page.screenshot({ path: light });
-  console.log(`captured ${light}`);
-
-  // Dark theme: the shared token file keys both themes off `.dark` on <html>.
-  await page.evaluate(() => document.documentElement.classList.add("dark"));
-  await page.waitForTimeout(100);
   const dark = resolve(out, `landing-${width}x${height}-dark.png`);
   await page.screenshot({ path: dark });
   console.log(`captured ${dark}`);
 
+  // Light counterpart: the shared token file keys the counterpart theme off
+  // the absence of `.dark` on <html>.
+  await page.evaluate(() => document.documentElement.classList.remove("dark"));
+  await page.waitForTimeout(100);
+  const light = resolve(out, `landing-${width}x${height}-light.png`);
+  await page.screenshot({ path: light });
+  console.log(`captured ${light}`);
+
   // Cheap size guard so a runaway shot never lands in the repo unnoticed.
-  for (const path of [light, dark]) {
+  for (const path of [dark, light]) {
     if (statSync(path).size === 0) {
       throw new Error(`capture produced an empty file: ${path}`);
     }

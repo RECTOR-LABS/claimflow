@@ -48,7 +48,7 @@ export function WatchlistRow({
          * the member id is the link, so the row's name survives focus. */}
         <Link
           href={`/rwa/${row.rwaId}`}
-          className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-primary-emphasis hover:underline focus-visible:glow-accent"
         >
           {row.rwaId}
         </Link>
@@ -56,7 +56,7 @@ export function WatchlistRow({
           <span>Slot {row.slot}</span>
           <span
             className={cn(
-              "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
+              STATE_CHIP,
               STATE_TONES[row.status],
             )}
           >
@@ -73,6 +73,11 @@ export function WatchlistRow({
     </li>
   );
 }
+
+/* Status chip (design.md §6): token-mapped wash + emphasis text, enum text
+ * always present — status is never color-only. */
+const STATE_CHIP =
+  "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-glass-border";
 
 function rowBody(row: WatchlistRowData, thresholds?: ThresholdRow[]) {
   switch (row.status) {

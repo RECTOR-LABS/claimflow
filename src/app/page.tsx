@@ -7,10 +7,12 @@ import { EmptyScreen } from "@/components/states/empty-screen";
 import { WatchlistRow } from "@/components/watchlist/watchlist-row";
 import { BudgetWidget } from "@/components/watchlist/budget-widget";
 
-// The watchlist front door (SPEC-UIUX §4): the K = 3 "state of the evidence"
-// rows, the cycle budget, and attribution — one screen deep, every row a
-// designed state. Fail closed to the labeled unavailable state, never a 500
-// or a partial render.
+// The watchlist front door (SPEC-UIUX §4, dark-field register per design.md):
+// the K = 3 "state of the evidence" rows, the cycle budget, and attribution —
+// one screen deep, every row a designed state. Fail closed to the labeled
+// unavailable state, never a 500 or a partial render. Glass panels float on
+// the near-black field; status and emphasis arrive as accent glow, never as
+// color alone (enum text + icon carry the state).
 
 export default async function WatchlistPage() {
   const data = await apiFetch("/api/watchlist", WatchlistResponseSchema).catch(
@@ -20,8 +22,10 @@ export default async function WatchlistPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <header className="motion-safe:animate-fade-in-up">
-        <h1 className="font-display text-2xl text-foreground-emphasis">ClaimFlow</h1>
+      <header className="accent-wash motion-safe:animate-fade-in-up">
+        <h1 className="font-display text-2xl text-foreground-emphasis">
+          ClaimFlow
+        </h1>
         <p className="mt-1 text-sm text-foreground-subtle">
           Weekly, evidence-grade divergence research for real-world-asset
           corridors: one formula, frozen cohorts, every failure named.
@@ -51,7 +55,7 @@ export default async function WatchlistPage() {
               cta={
                 <Link
                   href="/methodology"
-                  className="rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted"
+                  className="glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent"
                 >
                   Read the methodology
                 </Link>
@@ -59,7 +63,7 @@ export default async function WatchlistPage() {
             />
           </div>
         ) : (
-          <ol className="mt-3 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-background">
+          <ol className="glass-panel mt-3 divide-y divide-glass-border rounded-2xl">
             {rows.map((row) => (
               <WatchlistRow key={`${row.slot}-${row.rwaId}`} row={row} />
             ))}
@@ -77,14 +81,14 @@ export default async function WatchlistPage() {
         </h2>
         <p className="mt-1 text-xs text-foreground-muted">2:51</p>
         <video
-          className="mt-3 aspect-video w-full rounded-2xl border border-border-subtle bg-muted/50"
+          className="glass-panel mt-3 aspect-video w-full rounded-2xl"
           src="https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4"
           controls
           preload="metadata"
         />
       </section>
 
-      <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-4">
+      <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-glass-border pt-4">
         <CoinGeckoAttribution />
         <Link
           href="/methodology"

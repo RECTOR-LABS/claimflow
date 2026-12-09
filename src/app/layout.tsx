@@ -36,7 +36,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontDisplay.variable} ${fontSans.variable}`}
+      className={`dark ${fontDisplay.variable} ${fontSans.variable}`}
     >
       <body className="antialiased">
         {children}

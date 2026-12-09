@@ -12,3 +12,7 @@ next-env.d.ts
 test-results/
 playwright-report/
 
+
+# Demo recorder script is tracked; env values, cookies, captures stay local
+.demo-video/*
+!.demo-video/record.mjs

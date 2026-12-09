@@ -68,6 +68,19 @@ export default async function WatchlistPage() {
       </section>
 
       <section className="mt-6">
+        <h2 className="font-display text-lg text-foreground-emphasis">
+          Demo recording
+        </h2>
+        <p className="mt-1 text-xs text-foreground-muted">2:51</p>
+        <video
+          className="mt-3 aspect-video w-full rounded-2xl border border-border-subtle bg-muted/50"
+          src="https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4"
+          controls
+          preload="metadata"
+        />
+      </section>
+
+      <section className="mt-6">
         <BudgetWidget />
       </section>
 

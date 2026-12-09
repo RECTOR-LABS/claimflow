@@ -8,8 +8,10 @@ import { WatchlistRow } from "@/components/watchlist/watchlist-row";
 import { summarizeWatchlist } from "@/lib/reader";
 
 // The watchlist front door (SPEC-UIUX §4, dark-field register per design.md):
-// the K = 3 "state of the evidence" rows, the cycle budget, and attribution —
-// one screen deep, every row a designed state. Fail closed to the labeled
+// the K = 3 "state of the evidence" rows, the one-sentence watchlist summary
+// line, and attribution — one screen deep, every row a designed state, with
+// the technical §9.2 codes tucked into per-row disclosures. The call budget
+// lives on /methodology. Fail closed to the labeled
 // unavailable state, never a 500 or a partial render. Glass panels float on
 // the near-black field; status and emphasis arrive as accent glow, never as
 // color alone (enum text + icon carry the state).

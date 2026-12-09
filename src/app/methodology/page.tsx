@@ -11,11 +11,13 @@ import { VENUE_FLOORS } from "@/lib/cohort/venues";
 import { formatFloorThreshold, formatPct } from "@/lib/format";
 import { BudgetWidget } from "@/components/watchlist/budget-widget";
 
-// The static methodology reference (SPEC-FE §2, /methodology): the formula
+// The methodology reference (SPEC-FE §2, /methodology): the formula
 // with its exact constants, units, cohort rules, gates, thresholds, and the
-// editorial vocabulary policy — versioned with FORMULA_VERSION. No data
-// fetching; every number renders from the pinned constant modules, never
-// re-authored here.
+// editorial vocabulary policy — versioned with FORMULA_VERSION. The reference
+// content renders from the pinned constant modules, never re-authored here;
+// the call-budget panel is the one request-time read (`/api/key-usage`),
+// fetched by BudgetWidget at request time and degraded to its labeled
+// unavailable state when the ledger is unreachable.
 
 const EXCESS_BP = Math.round(EXCESS_GATE * 10_000);
 

@@ -9,6 +9,7 @@ import {
 import { FORMULA_VERSION } from "@/lib/cohort/freeze";
 import { VENUE_FLOORS } from "@/lib/cohort/venues";
 import { formatFloorThreshold, formatPct } from "@/lib/format";
+import { BudgetWidget } from "@/components/watchlist/budget-widget";
 
 // The static methodology reference (SPEC-FE §2, /methodology): the formula
 // with its exact constants, units, cohort rules, gates, thresholds, and the
@@ -50,7 +51,7 @@ export const metadata = {
     "The return-path divergence formula: constants, units, cohort rules, gates and thresholds.",
 };
 
-export default function MethodologyPage() {
+export default async function MethodologyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
       <header className="motion-safe:animate-fade-in-up">
@@ -144,6 +145,13 @@ export default function MethodologyPage() {
             ))}
           </tbody>
         </table>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-display text-lg text-foreground-emphasis">
+          Call budget
+        </h2>
+        <div className="mt-3">{await BudgetWidget()}</div>
       </section>
 
       <section className="mt-8">

@@ -90,6 +90,12 @@ const watchlist = {
   ],
 };
 
+const usage = {
+  calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+  remaining: 49_958,
+  projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
+};
+
 const rwas = {
   rwas: [
     { id: RWA_ID, symbol: "SYNGLD", name: "Synthetic Gold", assetType: "RWA" },
@@ -525,7 +531,9 @@ const ROUTES: RouteSpec[] = [
   {
     name: "/methodology",
     render: async () => {
-      serve({});
+      // The route is request-time now: it renders the real budget panel
+      // over the usage fixture (the stub stays reserved for the workspace).
+      serve({ "/api/key-usage": usage });
       const { container } = render(await MethodologyPage());
       return container;
     },
@@ -596,8 +604,7 @@ describe("watchlist keyboard walkthrough", () => {
     stub.budgetWidget = false;
   });
 
-  it("tab order follows DOM order over the row links, budget widget and methodology link", async () => {
-    stub.budgetWidget = true;
+  it("tab order follows DOM order over the row links, attribution and methodology link", async () => {
     serve({ "/api/watchlist": watchlist });
     const { container } = render(await WatchlistPage());
     expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
@@ -619,10 +626,10 @@ describe("watchlist keyboard walkthrough", () => {
     }
 
     // Walk focus through the page exactly as Tab does and confirm every
-    // stop is reachable: rows first, then the budget widget's section, the
-    // attribution link, and finally the persistent methodology link.
+    // stop is reachable: rows first, then the attribution link, and finally
+    // the persistent methodology link (the budget panel now lives on
+    // /methodology, not on this page).
     const methodology = screen.getByRole("link", { name: "Methodology" });
-    const budget = screen.getByTestId("budget-widget-stub");
     const attribution = screen.getByRole("link", {
       name: /Data powered by CoinGecko/,
     });
@@ -631,11 +638,7 @@ describe("watchlist keyboard walkthrough", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      rowLinks[rowLinks.length - 1].compareDocumentPosition(budget) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      budget.compareDocumentPosition(methodology) &
+      rowLinks[rowLinks.length - 1].compareDocumentPosition(attribution) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 

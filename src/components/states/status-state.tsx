@@ -32,12 +32,23 @@ function toneFor(status: StatusOrBudget): keyof typeof TONES {
 function explanationFor(status: StatusOrBudget, detail?: string): string {
   if (status === "CYCLE_BUDGET_REACHED") {
     return (
-      "Cycle budget (≤ 75 calls) reached: the member is skipped whole — " +
-      "never partially evaluated." +
+      "Cycle budget reached: the member is skipped whole — never partially evaluated." +
       (detail ? ` ${detail}` : "")
     );
   }
   return statusMessage(status) + (detail ? ` ${detail}` : "");
+}
+
+/**
+ * The member-named budget skip sentence, shared by the row's layer-1
+ * paragraph and StatusState's disclosure rendering — one template, one
+ * voice (Task 7 owns the long-form BUDGET_VOICE in prose/no-claim.ts).
+ */
+export function budgetMemberSentence(member: string): string {
+  return (
+    `${member} was skipped this cycle — the watchlist's call budget ran ` +
+    "out, and members are skipped whole, never partially evaluated."
+  );
 }
 
 function consequenceFor(status: StatusOrBudget): string {
@@ -91,7 +102,7 @@ function nextActionFor(status: StatusOrBudget): string {
     case "NO_CLAIM":
       return "No action — the honest negative is the outcome this cycle, stated with its reason.";
     case "CYCLE_BUDGET_REACHED":
-      return "The next cycle evaluates this member afresh within the ≤ 75-call budget.";
+      return "The next cycle evaluates this member afresh within the call budget.";
   }
 }
 
@@ -113,7 +124,7 @@ export function StatusState({
   const isHardStop = status === "COINGECKO_REQUIRED" || status === "SCHEMA_DRIFT";
   const explanation =
     isBudget && member
-      ? `Cycle budget (≤ 75 calls) reached: ${member} skipped this cycle — skipped whole, never partially evaluated.`
+      ? budgetMemberSentence(member)
       : explanationFor(status, detail);
 
   return (

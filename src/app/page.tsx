@@ -5,7 +5,7 @@ import { apiFetch } from "@/lib/api/client";
 import { CoinGeckoAttribution } from "@/components/attribution/coingecko-attribution";
 import { EmptyScreen } from "@/components/states/empty-screen";
 import { WatchlistRow } from "@/components/watchlist/watchlist-row";
-import { BudgetWidget } from "@/components/watchlist/budget-widget";
+import { summarizeWatchlist } from "@/lib/reader";
 
 // The watchlist front door (SPEC-UIUX §4, dark-field register per design.md):
 // the K = 3 "state of the evidence" rows, the cycle budget, and attribution —
@@ -39,6 +39,11 @@ export default async function WatchlistPage() {
           </h2>
           <p className="text-xs text-foreground-muted">K = 3 members, one row each</p>
         </div>
+        {rows.length > 0 ? (
+          <p data-testid="watchlist-summary" className="mt-2 text-sm text-foreground">
+            {summarizeWatchlist(rows)}
+          </p>
+        ) : null}
         {rows.length === 0 ? (
           <div className="mt-3">
             <EmptyScreen
@@ -69,10 +74,6 @@ export default async function WatchlistPage() {
             ))}
           </ol>
         )}
-      </section>
-
-      <section className="mt-6">
-        <BudgetWidget />
       </section>
 
       <section className="mt-6">

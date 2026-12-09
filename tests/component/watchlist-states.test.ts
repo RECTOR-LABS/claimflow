@@ -1,5 +1,5 @@
-import { render, screen, cleanup } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, cleanup, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Fragment, createElement } from "react";
 import axe from "axe-core";
 import type { AxeResults } from "axe-core";
@@ -12,35 +12,15 @@ import { WatchlistRow } from "@/components/watchlist/watchlist-row";
 import { EmptyScreen } from "@/components/states/empty-screen";
 import { STATUS_VALUES, statusMessage } from "@/lib/status";
 import { formatRobustScore } from "@/lib/format";
-import { BudgetWidget } from "@/components/watchlist/budget-widget";
+import { checkedLine, plainRowLabel, summarizeWatchlist } from "@/lib/reader";
 import WatchlistPage from "@/app/page";
 import { GeckoTerminalAttribution } from "@/components/attribution/gecko-terminal-attribution";
-import { apiFetch, ApiContractError } from "@/lib/api/client";
+import { apiFetch } from "@/lib/api/client";
 
 vi.mock("@/lib/api/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/client")>()),
   apiFetch: vi.fn(),
 }));
-
-// WatchlistPage renders <BudgetWidget /> as JSX; React cannot render the
-// async server component in jsdom, so the page tests flip stubBudgetWidget
-// to route the JSX element to a stub (the widget itself is exercised
-// against the real component in "BudgetWidget" above, which awaits it
-// directly).
-const stub = vi.hoisted(() => ({ budgetWidget: false }));
-vi.mock("@/components/watchlist/budget-widget", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/components/watchlist/budget-widget")
-    >();
-  return {
-    ...actual,
-    BudgetWidget: () =>
-      stub.budgetWidget
-        ? createElement("section", { "data-testid": "budget-widget-stub" })
-        : actual.BudgetWidget(),
-  };
-});
 
 // Create elements without JSX: vitest compiles .ts (not .tsx) here, and the
 // brief pins this exact filename.
@@ -51,10 +31,25 @@ const row = (over: Partial<Parameters<typeof WatchlistRow>[0]["row"]> = {}) => (
   ...over,
 });
 
+/** Layer-1 text of a reader row: the row clone minus every details subtree
+ * (jsdom keeps closed-<details> content in the DOM, so absence must be
+ * asserted by region, never by whole-render query). */
+function layer1Text(rowEl: HTMLElement): string {
+  const clone = rowEl.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll("details").forEach((d) => d.remove());
+  return clone.textContent ?? "";
+}
+
+/** The row's single disclosure element. */
+function disclosureOf(rowEl: HTMLElement): HTMLDetailsElement {
+  const el = rowEl.querySelector("details");
+  if (!(el instanceof HTMLDetailsElement)) throw new Error("no disclosure");
+  return el;
+}
+
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
-  stub.budgetWidget = false;
 });
 
 describe("WatchlistRow", () => {
@@ -74,12 +69,15 @@ describe("WatchlistRow", () => {
         }),
       ),
     );
-    // monitoring shows pipeline progress, never a blank row
+    // plain editorial chip labels per state
+    expect(screen.getByText(plainRowLabel("monitoring"))).toBeTruthy();
+    expect(screen.getByText(plainRowLabel("no-claim"))).toBeTruthy();
+    expect(screen.getByText(plainRowLabel("claim-detected"))).toBeTruthy();
+    // human sentences at layer 1 (the disclosure repeats the gallery copy)
     expect(screen.getByText(/evaluation in flight/i)).toBeTruthy();
-    // no-claim shows the rejection reason
-    expect(screen.getByText(statusMessage("NO_CLAIM"))).toBeTruthy();
-    // claim-detected shows the candidate |z| via the shared formatter
-    expect(screen.getByText(`|z| = ${formatRobustScore(3.42)}`)).toBeTruthy();
+    const rows = screen.getAllByTestId("reader-row");
+    expect(layer1Text(rows[1])).toContain(statusMessage("NO_CLAIM"));
+    expect(layer1Text(rows[2])).toContain(`|z| = ${formatRobustScore(3.42)}`);
   });
 
   it("blocked row shows the §9.2 reason text with visible thresholds", () => {
@@ -91,9 +89,18 @@ describe("WatchlistRow", () => {
         ],
       }),
     );
-    expect(screen.getByText(statusMessage("LOW_LIQUIDITY"))).toBeTruthy();
-    expect(screen.getByText("$8,214")).toBeTruthy();
-    expect(screen.getByText("≥ $10,000")).toBeTruthy();
+    const rowEl = screen.getByTestId("reader-row");
+    // layer 1: the human sentence, never the enum code
+    expect(layer1Text(rowEl)).toContain(statusMessage("LOW_LIQUIDITY"));
+    expect(layer1Text(rowEl)).not.toContain("LOW_LIQUIDITY");
+    // disclosure: the enum code and the gate thresholds
+    const detailsEl = disclosureOf(rowEl);
+    expect(within(detailsEl).getByText("LOW_LIQUIDITY")).toBeTruthy();
+    expect(within(detailsEl).getByText("$8,214")).toBeTruthy();
+    expect(within(detailsEl).getByText("≥ $10,000")).toBeTruthy();
+    // opening the disclosure renders the enum code visibly
+    detailsEl.open = true;
+    expect(screen.getByText("LOW_LIQUIDITY")).toBeTruthy();
   });
 
   it("blocked row never renders blank", () => {
@@ -101,23 +108,35 @@ describe("WatchlistRow", () => {
       render(createElement(WatchlistRow, { row: row({ blockedReason: status }) }));
       const reason = statusMessage(status);
       expect(reason.length).toBeGreaterThan(0);
-      expect(screen.getByText(reason)).toBeTruthy();
+      expect(layer1Text(screen.getByTestId("reader-row"))).toContain(reason);
       cleanup();
     }
-  });
-
-  it("cycle budget skip renders the budget copy on the row", () => {
     render(
       createElement(WatchlistRow, {
         row: row({ blockedReason: "CYCLE_BUDGET_REACHED" }),
       }),
     );
     expect(
-      screen.getByText(
-        /Cycle budget \(≤ 75 calls\) reached: wrapped-bitcoin skipped this cycle/,
-      ),
-    ).toBeTruthy();
-    expect(screen.getByText(/skipped whole, never partially evaluated/i)).toBeTruthy();
+      layer1Text(screen.getByTestId("reader-row")),
+    ).toContain(
+      "wrapped-bitcoin was skipped this cycle — the watchlist's call budget ran out, and members are skipped whole, never partially evaluated.",
+    );
+  });
+
+  it("cycle budget skip renders the budget copy on the row", () => {
+    const { container } = render(
+      createElement(WatchlistRow, {
+        row: row({ blockedReason: "CYCLE_BUDGET_REACHED" }),
+      }),
+    );
+    const rowEl = screen.getByTestId("reader-row");
+    expect(
+      layer1Text(rowEl),
+    ).toMatch(
+      /wrapped-bitcoin was skipped this cycle — the watchlist's call budget ran out, and members are skipped whole, never partially evaluated\./,
+    );
+    // the ≤ 75 figure left the reading surfaces (it lives on /methodology)
+    expect(container.textContent).not.toContain("≤ 75");
   });
 
   it("all-members-blocked renders the hard stop on every row", () => {
@@ -130,8 +149,14 @@ describe("WatchlistRow", () => {
         createElement(WatchlistRow, { row: row({ slot: 3, blockedReason: "COINGECKO_REQUIRED" }) }),
       ),
     );
+    // the Hard stop chip lives inside each disclosure — open all three
+    for (const rowEl of screen.getAllByTestId("reader-row")) {
+      disclosureOf(rowEl).open = true;
+    }
     expect(screen.getAllByText("Hard stop")).toHaveLength(3);
-    expect(screen.getAllByText(statusMessage("COINGECKO_REQUIRED"))).toHaveLength(3);
+    for (const rowEl of screen.getAllByTestId("reader-row")) {
+      expect(within(rowEl).getAllByText(statusMessage("COINGECKO_REQUIRED")).length).toBeGreaterThan(0);
+    }
   });
 });
 
@@ -150,39 +175,15 @@ describe("EmptyScreen", () => {
   });
 });
 
-describe("BudgetWidget", () => {
-  const usage = {
-    calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
-    remaining: 49_958,
-    projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
-  };
-
-  it("resolved usage renders the ledger, remaining and projection", async () => {
-    vi.mocked(apiFetch).mockResolvedValue(usage);
-    render(await BudgetWidget());
-    expect(screen.getByText("42")).toBeTruthy();
-    expect(screen.getByText("49,958")).toBeTruthy();
-    expect(screen.getByText("37,800")).toBeTruthy();
-  });
-
-  it("rejected usage degrades to the labeled budget-unavailable state", async () => {
-    vi.mocked(apiFetch).mockRejectedValue(
-      new ApiContractError("GET /api/key-usage failed with status 503"),
-    );
-    render(await BudgetWidget());
-    expect(screen.getByText(/Budget unavailable/)).toBeTruthy();
-    expect(screen.getByText(/≤ 25 external calls per member per evaluation/)).toBeTruthy();
-    expect(screen.getByText(/≤ 75 per cycle/)).toBeTruthy();
-  });
-});
-
 describe("WatchlistPage", () => {
-  beforeEach(() => {
-    stub.budgetWidget = true;
-  });
   const watchlist = {
     rows: [
-      { rwaId: "wrapped-bitcoin", slot: 1 as const, status: "monitoring" },
+      {
+        rwaId: "wrapped-bitcoin",
+        slot: 1 as const,
+        status: "monitoring" as const,
+        lastCycleAt: new Date().toISOString(),
+      },
       {
         rwaId: "tokenized-gold",
         slot: 2 as const,
@@ -197,19 +198,12 @@ describe("WatchlistPage", () => {
       },
     ],
   };
-  const usage = {
-    calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
-    remaining: 49_958,
-    projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
-  };
-  /** Mock apiFetch to serve both page reads from the fixtures above. */
+  /** Mock apiFetch to serve the page read from the fixture above. */
   const serveFixtures = () =>
     vi
       .mocked(apiFetch)
       .mockImplementation((path) =>
-        path === "/api/watchlist"
-          ? Promise.resolve(watchlist)
-          : Promise.resolve(usage),
+        path === "/api/watchlist" ? Promise.resolve(watchlist) : Promise.reject(new Error(`unexpected read: ${path}`)),
       );
 
   it("attribution is present on the page", async () => {
@@ -231,14 +225,31 @@ describe("WatchlistPage", () => {
     expect(screen.getByAltText("GeckoTerminal")).toBeTruthy();
   });
 
-  it("renders the sorted evidence rows over the fixtures", async () => {
+  it("renders the sorted evidence rows with the summary line over the fixtures", async () => {
     serveFixtures();
     render(await WatchlistPage());
     expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
     expect(screen.getByText("wrapped-bitcoin")).toBeTruthy();
     expect(screen.getByText("tokenized-gold")).toBeTruthy();
-    expect(screen.getByText(statusMessage("LOW_LIQUIDITY"))).toBeTruthy();
     expect(screen.getByText(`|z| = ${formatRobustScore(3.42)}`)).toBeTruthy();
+
+    // the one-sentence summary over the mixed fixture
+    expect(screen.getByTestId("watchlist-summary").textContent).toBe(
+      summarizeWatchlist(watchlist.rows),
+    );
+
+    // reader-row markup: membership line, freshness line, disclosure
+    const rows = screen.getAllByTestId("reader-row");
+    expect(rows).toHaveLength(3);
+    const blockedRow = rows.find((el) => layer1Text(el).includes(statusMessage("LOW_LIQUIDITY")));
+    expect(blockedRow).toBeTruthy();
+    expect(layer1Text(blockedRow)).not.toContain("LOW_LIQUIDITY");
+    expect(screen.getByText("Member 1 of 3")).toBeTruthy();
+    expect(screen.getByText(/Checked .* ago\./)).toBeTruthy();
+    for (const rowEl of rows) {
+      const summary = rowEl.querySelector("details > summary");
+      expect(summary?.textContent).toBe("Technical detail");
+    }
   });
 
   it("axe reports zero critical or serious violations on the rendered page", async () => {
@@ -246,23 +257,6 @@ describe("WatchlistPage", () => {
     const { container } = render(await WatchlistPage());
     // Render-presence guard: a silently empty render must not pass the gate.
     expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
-    expect(screen.getByTestId("budget-widget-stub")).toBeTruthy();
-    const { promise, resolve, reject } = Promise.withResolvers<AxeResults>();
-    axe.run(
-      container,
-      { resultTypes: ["violations"] },
-      (err, r) => (err ? reject(err) : resolve(r)),
-    );
-    const results = await promise;
-    const serious = results.violations.filter(
-      (v) => v.impact === "critical" || v.impact === "serious",
-    );
-    expect(serious).toEqual([]);
-  });
-
-  it("axe reports zero critical or serious violations on the budget widget", async () => {
-    vi.mocked(apiFetch).mockResolvedValue(usage);
-    const { container } = render(await BudgetWidget());
     const { promise, resolve, reject } = Promise.withResolvers<AxeResults>();
     axe.run(
       container,

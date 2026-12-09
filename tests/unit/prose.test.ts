@@ -168,7 +168,7 @@ describe("prose", () => {
     });
     expect(budgetEdition).toContain("nvidia");
     expect(budgetEdition).toContain(
-      "Cycle budget (≤ 75 calls) reached: the member is skipped whole — never partially evaluated.",
+      "Cycle budget reached: the member is skipped whole — never partially evaluated.",
     );
   });
 

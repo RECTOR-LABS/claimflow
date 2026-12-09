@@ -40,6 +40,7 @@ import { OriginalityRubric } from "@/components/editor/originality-rubric";
 import { CommandPalette } from "@/components/editor/command-palette";
 import { ApiContractError, apiFetch } from "@/lib/api/client";
 import { requireEditor } from "@/lib/session";
+import { statusMessage } from "@/lib/status";
 import { redirect } from "next/navigation";
 
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
@@ -203,12 +204,43 @@ describe("EditionPage", () => {
       }),
     ).toBeTruthy();
 
-    // the BarList micro-viz carries the deterministic rejection tallies
+    // the BarList micro-viz carries the deterministic rejection tallies;
+    // the visible row label is the typed sentence, never the §9.2 enum
     const viz = screen.getByTestId("state-of-evidence");
-    expect(within(viz).getByText("INSUFFICIENT_DATA")).toBeTruthy();
-    expect(within(viz).getByText("STALE")).toBeTruthy();
+    expect(
+      within(viz).getByText(statusMessage("INSUFFICIENT_DATA")),
+    ).toBeTruthy();
+    expect(within(viz).getByText(statusMessage("STALE"))).toBeTruthy();
     expect(within(viz).getByText("1 member outcome")).toBeTruthy();
     expect(within(viz).getByText("2 member outcomes")).toBeTruthy();
+  });
+
+  it("enum codes live in the tally rows' disclosures", async () => {
+    vi.mocked(apiFetch).mockResolvedValue(noClaimEdition() as never);
+    render(
+      await EditionPage({ params: Promise.resolve({ week: "2026-12-01" }) }),
+    );
+
+    const rows = within(
+      screen.getByTestId("state-of-evidence"),
+    ).getAllByRole("listitem");
+    // 3 rejections collapse into 2 deterministic tally rows
+    expect(rows).toHaveLength(2);
+    for (const row of rows) {
+      // presence: the enum code is exactly the disclosure's content
+      const rowDetails = row.querySelector("details");
+      expect(rowDetails).toBeTruthy();
+      const code = within(rowDetails!).getByText(
+        /^(INSUFFICIENT_DATA|STALE)$/,
+      ).textContent;
+      // absence by region: the visible row (clone minus its details
+      // subtree) speaks the human sentence — the bare code is gone
+      const clone = row.cloneNode(true) as HTMLElement;
+      clone.querySelector("details")?.remove();
+      expect(clone.textContent).not.toContain(code);
+      // the hover title attribute is retired with the gallery voice
+      expect(clone.querySelector("[title]")).toBeNull();
+    }
   });
 
   it("unknown week renders the designed unavailable state, never a 500", async () => {

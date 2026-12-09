@@ -43,7 +43,7 @@ function EditionChecklist({ edition }: { edition: EditionPayload }) {
     <aside
       data-testid="editor-checklist"
       aria-label="Editorial checklist"
-      className="mt-8 max-w-prose rounded-2xl border border-border-subtle bg-muted/40 p-5 text-sm"
+      className="glass-panel mt-8 max-w-prose rounded-2xl p-5 text-sm"
     >
       <h2 className="font-display text-base text-foreground-emphasis">
         Editorial checklist
@@ -81,7 +81,7 @@ function EditionChecklist({ edition }: { edition: EditionPayload }) {
             <dd className="text-right">
               <a
                 href={edition.canonicalUrl}
-                className="text-foreground underline underline-offset-4 transition-colors hover:text-foreground-emphasis focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="text-foreground underline underline-offset-4 transition-colors hover:text-foreground-emphasis focus-visible:glow-accent"
               >
                 {edition.canonicalUrl}
               </a>
@@ -94,7 +94,7 @@ function EditionChecklist({ edition }: { edition: EditionPayload }) {
             {claim !== null && claim !== undefined ? (
               <Link
                 href={`/evidence/${claim.claimId}`}
-                className="rounded-lg border border-border-subtle px-3 py-1.5 text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="glass-panel rounded-lg px-3 py-1.5 text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent"
               >
                 Evidence bundle
               </Link>

@@ -27,16 +27,17 @@ failure did not silently become a success.
 | 6 | Failure path + Monday draft | 2:00–2:20 | Gallery state on `/`, then editor edition draft | `/` then `/editor/editions/2026-12-07` | (a) A blocked member's plain row — human sentence + "Blocked" label, visible without scrolling (forced states — see `rehearsal-notes.md`) — with its "Technical detail" disclosure **opened on camera** to show the enum code (`STALE_CACHE` / `NO_ROUTE`) + exact datum; (b) the editor's draft checklist for the Monday 09:00 UTC edition draft | Show the blocked row's plain sentence, open the disclosure on camera (one click), then the Monday job's draft (selected claim or no-claim outcome + editor checklist); the editor approves without touching numbers. |
 | 7 | Publish card + edition | 2:20–2:40 | Claim card, then weekly edition | `/claims/seed-demo-001` then `/editions/2026-12-07` | The claim card headline sentence (first content element), then the edition's evidence-bar statement + per-member rejection tallies | Deliver the narrated transition first (rule above), then the card (headline, formula block, counterargument, attribution, evidence link), then the edition. **Dev holds only the honest no-claim edition** (`claim = NULL`, unpublished draft, rejections = 3 × `SOLANA_TARGET_REQUIRED`); a claim edition would require `run-weekly` against a cycle with a verified candidate, which the dev DB cannot produce today (all members blocked at the Solana gate). This matches the README's own weekly-edition screenshot — the honest no-claim edition is the submission story. |
 | 8 | Reproduce + unchanged embed | 2:40–2:55 | Evidence inspector, then embed | `/evidence/seed-demo-001.json` then `/embed/seed-demo-001` | The bundle hash + recompute contract; the embed's server-SVG divergence chart + stale banner after refresh | Recompute from the pinned bundle; refresh the embed and show it did not silently change (script-free, dark/light). |
-| 9 | Close on README | 2:55–3:00 | Public repo README | the repo root | The differentiation sentence + call-budget statement | Land on the README: public repo, call budget, differentiation — same sentence the video opened with. |
+| 9 | Close on README | 2:55–3:00 | Rendered README (the repository's README as the forge renders it — the README preview view, not raw markdown) | the repo root | The differentiation sentence + call-budget statement | Land on the rendered README: public repo, call budget, differentiation — same sentence the video opened with. The rendered README shows the demo section and the reproduction steps as the judge will see them. |
 
-## Dev-build URL verification (this lane, 2026-12-08)
+## Dev-build URL verification (this lane, 2026-12-08; re-verified against the preview after P0/P1 land — Task 13 runs the check outside cron minutes)
 
 Every beat URL was opened once against the dev build and its rendered copy
 read back:
 
 | URL | Result |
 |---|---|
-| `/` | 200 — differentiation line, K = 3 rows, budget widget (as observed 2026-12-08; the reader-first amendment, `SPEC-UIUX.md` §1.5, moves the summary line + plain rows in and the budget widget out to `/methodology` before the re-record) |
+| `/` | 200 — summary line + plain rows + disclosures; no budget on the page (post-P0 observation; the reader-first amendment, `SPEC-UIUX.md` §1.5, moved the budget widget out to `/methodology`) |
+| `/methodology` | 200 — the budget panel's home (post-P0; budget telemetry lives here, one click from the plain layer) |
 | `/rwa/gold` | 200 — but renders "No ratified cohort yet" + Day-1 gate checklist: dev `canonical_rwas` is empty (`GET /api/rwas` → `{"rwas":[]}`), so the selector is empty and the Cohort review / Evaluation status sections do not render |
 | `/editor/cohort` | 500 without an editor session (`requireEditor`) — editor-only ratification console, not a demo screen |
 | `/editor/editions/2026-12-07` (beat 6) | 200 **with an editor session** (logged in via `POST /api/editor/login` with a dev-only `EDITOR_PASSWORD`/`EDITOR_SESSION_SECRET`); renders: "Edition 2026-12-07 — The editor approves, never authors numbers (PRD §11): the prose field is editable, every computed field stays read-only, and the approval is audited. Computed fields: read-only … Prose: the only editable surface …" with the draft prose preview ("The target did not meet the evidence bar this week. ## Why each member fell short …"). Without a session the page does not render — `requireEditor()` gates it; see preconditions below. |
@@ -66,7 +67,8 @@ The list and `README.md` agree on:
 
 - **Docs flow** — README §Setup documents `seed-demo.ts` → `run-cycle.ts` →
   `run-weekly.ts`; beats 2–7 walk exactly that pipeline against the seeded
-  dev DB, and beat 9 closes on the README's own reproduction section.
+  dev DB, and beat 9 closes on the README's rendered view (the README
+  preview, not raw markdown).
 - **`/evidence/{claimId}.json`** — beat 8 uses the hash-pinned
   `evidence-schema@1` artifact the README's reproduction section names
   (`GET /evidence/seed-demo-001.json`); the bundle is committed to the repo,

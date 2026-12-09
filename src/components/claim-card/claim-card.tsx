@@ -70,13 +70,11 @@ export function ClaimCard({
   claim: ClaimPayload;
   classNames?: ClaimCardClassNames;
 }) {
-  const shortCohortHash = claim.cohortHash.slice(0, 8);
-
   return (
     <article
       data-testid="claim-card"
       className={cn(
-        "max-w-full rounded-2xl border border-border-subtle bg-background p-6 break-words sm:p-8",
+        "glass-panel max-w-full rounded-2xl p-6 break-words sm:p-8",
         REVEAL_CARD,
         classNames?.card,
       )}
@@ -143,12 +141,6 @@ export function ClaimCard({
           <time dateTime={claim.completedAt}>{claim.completedAt}</time>
         </ContextCell>
         <ContextCell label="Base hour">{formatBaseHour(claim.baseHour)}</ContextCell>
-        <ContextCell label="Formula">{claim.formulaVersion}</ContextCell>
-        <ContextCell label="Cohort hash">
-          <code className="font-mono text-xs" title={claim.cohortHash}>
-            {shortCohortHash}
-          </code>
-        </ContextCell>
         <div className="min-w-0">
           <dt className="text-xs text-foreground-muted">Evidence</dt>
           <dd className="mt-0.5">
@@ -170,6 +162,31 @@ export function ClaimCard({
           className={cn(REVEAL_VERIFICATION, classNames?.verificationRow)}
         />
       </div>
+
+      <p
+        data-testid="technical-line"
+        className="mt-3 text-xs text-foreground-muted"
+      >
+        Technical detail: formula{" "}
+        <span className="font-mono">{claim.formulaVersion}</span>
+        {" · "}cohort{" "}
+        <span className="font-mono break-all">{claim.cohortHash}</span>
+        {claim.verification && (
+          <>
+            {" · "}RPC slots{" "}
+            <span className="font-mono tabular-nums">
+              {claim.verification.rpcSlots.join(" · ")}
+            </span>
+          </>
+        )}
+        {" · "}
+        <Link
+          href={`/evidence/${claim.claimId}`}
+          className="underline underline-offset-4 hover:text-foreground focus-visible:glow-accent"
+        >
+          full evidence
+        </Link>
+      </p>
 
       {/* (5) counterargument block — always present */}
       <div className="mt-4">

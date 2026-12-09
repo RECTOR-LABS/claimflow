@@ -111,16 +111,14 @@ describe("ClaimCard", () => {
     expect(label).toBeTruthy();
   });
 
-  it("context row shows asOf completedAt base hour formula version cohort hash and evidence grade", () => {
+  it("context row keeps the human-readable context", () => {
     renderCard();
     const context = screen.getByTestId("context-row").textContent ?? "";
     expect(context).toContain("2026-12-05T12:00:00.000Z");
     expect(context).toContain("2026-12-05T12:03:00.000Z");
     expect(context).toContain("14:00 UTC");
-    expect(context).toContain("v1.2.0");
-    expect(context).toContain("c0ffee12");
-    // The full cohortHash stays legible for assistive tech.
-    expect(screen.getByTitle("c0ffee1234567890abcdef")).toBeTruthy();
+    expect(context).not.toContain("v1.2.0");
+    expect(context).not.toContain("c0ffee12");
     const grade = screen.getByTestId("evidence-grade");
     expect(grade.textContent).toBe("Evidence grade A");
   });
@@ -132,18 +130,38 @@ describe("ClaimCard", () => {
     expect(context).not.toContain("1796709600000");
   });
 
-  it("verification row shows quote difference tolerance rpc slots and decimals", () => {
+  it("verification row shows quote difference tolerance decimals and freshness", () => {
     renderCard();
     const row = screen.getByTestId("verification-row").textContent ?? "";
     expect(row).toContain(formatPct(-0.004));
     expect(row).toContain(formatPct(0.011));
-    expect(row).toContain("314159265");
-    expect(row).toContain("314159266");
+    expect(row).not.toContain("314159265");
     expect(row).toContain("agree");
     // Venue freshness: the venue-data age rendered against completion.
     expect(row).toContain(
       formatAge("2026-12-05T12:02:18.000Z", "2026-12-05T12:03:00.000Z"),
     );
+  });
+
+  it("technical line carries formula version cohort hash and rpc slots with the evidence link", () => {
+    renderCard();
+    const line = screen.getByTestId("technical-line").textContent ?? "";
+    expect(line).toContain("v1.2.0");
+    expect(line).toContain("c0ffee1234567890abcdef");
+    expect(line).toContain("314159265");
+    expect(line).toContain("314159266");
+    const link = screen.getByTestId("technical-line").querySelector(
+      'a[href="/evidence/claim-test-001"]',
+    );
+    expect(link).toBeTruthy();
+  });
+
+  it("technical line omits rpc slots when verification is absent", () => {
+    renderCard({ verification: undefined });
+    const line = screen.getByTestId("technical-line").textContent ?? "";
+    expect(line).toContain("v1.2.0");
+    expect(line).toContain("c0ffee1234567890abcdef");
+    expect(line).not.toContain("314159265");
   });
 
   it("a missing verification payload renders the labeled unavailable state, never invented numbers", () => {

@@ -3,10 +3,11 @@ import type { ClaimVerification } from "@/lib/api/contracts";
 import { cn } from "@/lib/utils";
 
 // The verification row (SPEC-FE §4 item 4): the independent-check evidence —
-// quote difference vs tolerance, the recorded RPC slots, the decimals
-// agreement, and the venue-data freshness at completion. This row and the
-// evidence grade carry the card's only status pairs (SPEC-UIUX §11.1); every
-// state is named in text, never color-only.
+// quote difference vs tolerance, the decimals agreement, and the venue-data
+// freshness at completion. The recorded RPC slots render on the card's
+// muted technical line. This row and the evidence grade carry the card's
+// only status pairs (SPEC-UIUX §11.1); every state is named in text, never
+// color-only.
 
 const DECIMALS_TONE = {
   agree: "bg-success-subtle text-success-emphasis",
@@ -35,7 +36,7 @@ export function VerificationRow({
     <section
       data-testid="verification-row"
       aria-label="Independent verification"
-      className={cn("border-t border-border-subtle pt-4", className)}
+      className={cn("glass-panel rounded-2xl p-4", className)}
     >
       {verification === undefined ? (
         <p className="text-sm text-foreground-subtle">
@@ -43,12 +44,11 @@ export function VerificationRow({
           this claim carries no recorded quote or mint check.
         </p>
       ) : (
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
           <Cell label="Quote difference">
             {formatPct(verification.quoteDifference)} vs tolerance{" "}
             {formatPct(verification.quoteTolerance)}
           </Cell>
-          <Cell label="RPC slots">{verification.rpcSlots.join(" · ")}</Cell>
           <Cell label="Decimals">
             <span
               className={cn(

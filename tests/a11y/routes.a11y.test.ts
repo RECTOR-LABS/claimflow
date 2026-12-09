@@ -1,6 +1,5 @@
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createElement } from "react";
 import axe from "axe-core";
 import type { AxeResults } from "axe-core";
 

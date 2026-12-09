@@ -36,8 +36,8 @@ read back:
 
 | URL | Result |
 |---|---|
-| `/` | 200 — summary line + plain rows + disclosures; no budget on the page (post-P0 observation; the reader-first amendment, `SPEC-UIUX.md` §1.5, moved the budget widget out to `/methodology`) |
-| `/methodology` | 200 — the budget panel's home (post-P0; budget telemetry lives here, one click from the plain layer) |
+| `/` | 200 — summary line + plain rows + disclosures; no budget on the page (post-P0 observation; the reader-first amendment, `SPEC-UIUX.md` §1.5, moved the budget widget out to `/methodology`) (confirmed by the Task 13 preview check, 2026-12-09) |
+| `/methodology` | 200 — the budget panel's home (post-P0; budget telemetry lives here, one click from the plain layer) (confirmed by the Task 13 preview check, 2026-12-09) |
 | `/rwa/gold` | 200 — but renders "No ratified cohort yet" + Day-1 gate checklist: dev `canonical_rwas` is empty (`GET /api/rwas` → `{"rwas":[]}`), so the selector is empty and the Cohort review / Evaluation status sections do not render |
 | `/editor/cohort` | 500 without an editor session (`requireEditor`) — editor-only ratification console, not a demo screen |
 | `/editor/editions/2026-12-07` (beat 6) | 200 **with an editor session** (logged in via `POST /api/editor/login` with a dev-only `EDITOR_PASSWORD`/`EDITOR_SESSION_SECRET`); renders: "Edition 2026-12-07 — The editor approves, never authors numbers (PRD §11): the prose field is editable, every computed field stays read-only, and the approval is audited. Computed fields: read-only … Prose: the only editable surface …" with the draft prose preview ("The target did not meet the evidence bar this week. ## Why each member fell short …"). Without a session the page does not render — `requireEditor()` gates it; see preconditions below. |

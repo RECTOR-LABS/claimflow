@@ -55,12 +55,14 @@ Layer 1 = reading surface (default, visible). Layer 2 = evidence surface (native
 | `Slot {n}` | `Member {n} of 3` |
 | `Last cycle {formatAge}` | `Checked {formatAge}` (e.g. `Checked 3 min ago.`) |
 | K = 3 members | `3 RWA candidates` (inside the summary sentences) |
-| row status `monitoring` | label **Checking now**, `RefreshCw` icon, info tone |
-| row status `no-claim` | label **No claim**, `Minus` icon, warning tone |
-| row status `claim-detected` | label **Claim detected**, `BadgeCheck` icon, success tone |
-| row status `blocked` | label **Blocked**, `Ban` icon, warning tone |
+| row status `monitoring` | label **Checking now**, `CircleDashed` icon, info tone |
+| row status `no-claim` | label **No claim**, `CircleSlash` icon, warning tone |
+| row status `claim-detected` | label **Claim detected**, `TrendingUp` icon, success tone |
+| row status `blocked` | label **Blocked**, `ShieldAlert` icon, warning tone |
 | `blockedReason` §9.2 code | the `statusMessage()` sentence visible; the code verbatim inside the row's "Technical detail" disclosure |
 | call budgets/counts | the `/methodology` budget panel only |
+
+Icon column amended 2026-12-09: shipped register icons per design.md (`src/components/watchlist/watchlist-row.tsx`); labels/tones unchanged.
 
 **Front-door summary line** — derived by `summarizeWatchlist(rows)` from the row states alone (exact strings pinned in Task 1): counts plus dominant state; mixed states say the mix; never claims publication — `claim-detected` is "a candidate claim", eligibility only.
 

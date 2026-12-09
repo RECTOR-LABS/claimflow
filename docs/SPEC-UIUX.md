@@ -161,7 +161,7 @@ Rule: the demo includes ≥ 1 rejected/no-claim path and never cuts from failure
 
 ## 10. Accessibility (WCAG 2.1 AA)
 
-Same bar as `SPEC-FE.md` §8, from the design side: keyboard-complete flows; status never color-only (plain label + icon + color; §1.5); AA contrast in both embed themes; 360px card without horizontal scroll; the claim sentence as first content element (screen-reader priority); tables with captions; focus visible on all interactive elements; no essential content behind animation or client JS.
+Same bar as `SPEC-FE.md` §8, from the design side: keyboard-complete flows; status never color-only (plain label + icon + color; §1.5); AA contrast in both embed themes; 360px card without horizontal scroll; the claim sentence as first content element on the card (screen-reader priority); on the embed the plain headline and status line open the card ahead of the sentence `h1` (all inside the self-contained `.cf-embed` article); tables with captions; focus visible on all interactive elements; no essential content behind animation or client JS.
 
 ## 11. Design language (adopted system)
 
@@ -240,6 +240,8 @@ Judging penalizes recipe reskins, so the four slate entries must be visibly dive
 
 ## 12. Brand assets (normative)
 
+Visual register superseded by `design.md` (locked 2026-12-09); token schema unchanged.
+
 Production domain: **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1 — `docs/DESIGN-ADR.md` ADR-014). All brand assets reference this domain in canonical links, embeds, and og-image metadata.
 
 **Direction.** The logo extends the §11 editorial register — the light-default research journal, monochrome-first. It must read like the product: a citation, not a tech-brand mark.
@@ -256,4 +258,4 @@ Production domain: **https://claimflow.rectorspace.com** (Vercel Pro custom doma
 4. og-image 1200×630 using the claim-card motif (§11.1): production URL, one claim sentence headline in the display serif, monochrome-first with the status accent.
 5. README badge variant (lockup + edition status, shields-style width) for the repository header.
 
-**Usage rules.** Monochrome-first everywhere; color enters only through the token file (`background`/`foreground`/`border` + brand quad) — never hardcoded hex. Legibility at 16px is a hard requirement for mark, monogram, and favicon. Light and dark variants ship together; the og-image and badges are light-default. No asset mixes in CoinGecko/GeckoTerminal marks (§9 attribution stays separate and unmodified).
+**Usage rules.** Monochrome-first everywhere; color enters only through the token file (`background`/`foreground`/`border` + brand quad) — never hardcoded hex. Legibility at 16px is a hard requirement for mark, monogram, and favicon. Light and dark variants ship together; the shipped og-image is the dark-field glass composition with the differentiation headline in system sans (the dynamic `src/app/opengraph-image.tsx` route is the asset of record). No asset mixes in CoinGecko/GeckoTerminal marks (§9 attribution stays separate and unmodified).

@@ -68,6 +68,10 @@ export default async function WatchlistPage() {
       </section>
 
       <section className="mt-6">
+        <BudgetWidget />
+      </section>
+
+      <section className="mt-6">
         <h2 className="font-display text-lg text-foreground-emphasis">
           Demo recording
         </h2>
@@ -78,10 +82,6 @@ export default async function WatchlistPage() {
           controls
           preload="metadata"
         />
-      </section>
-
-      <section className="mt-6">
-        <BudgetWidget />
       </section>
 
       <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-4">

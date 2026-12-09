@@ -28,10 +28,10 @@ export function RwaSelector({
               href={`/rwa/${rwa.id}`}
               aria-current={rwa.id === selectedId ? "page" : undefined}
               className={cn(
-                "rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted",
+                "rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent",
                 rwa.id === selectedId
-                  ? "border-border-emphasis bg-muted font-medium text-foreground-emphasis"
-                  : "border-border-subtle text-foreground",
+                  ? "border-border-emphasis bg-glass-bg-raised font-medium text-foreground-emphasis"
+                  : "border-glass-border text-foreground",
               )}
             >
               <span className="font-display">{rwa.name}</span>{" "}

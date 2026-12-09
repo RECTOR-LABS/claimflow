@@ -41,25 +41,8 @@ vi.mock("next/navigation", async (importOriginal) => ({
   }),
 }));
 
-// WatchlistPage's reader-first front door no longer renders a budget panel;
-// RwaPage still renders <BudgetWidget /> until the workspace task lands, and
-// React cannot render the async server component in jsdom — so the sweep
-// stubs it for the workspace route only (the widget itself is axe-checked
-// against the real component in tests/component/methodology.test.ts).
-const stub = vi.hoisted(() => ({ budgetWidget: false }));
-vi.mock("@/components/watchlist/budget-widget", async (importOriginal) => {
-  const actual =
-    await importOriginal<
-      typeof import("@/components/watchlist/budget-widget")
-    >();
-  return {
-    ...actual,
-    BudgetWidget: () =>
-      stub.budgetWidget
-        ? createElement("section", { "data-testid": "budget-widget-stub" })
-        : actual.BudgetWidget(),
-  };
-});
+// The budget panel lives only on /methodology now; its axe coverage runs
+// against the real component in tests/component/methodology.test.ts.
 
 // ——— seeded fixtures (visibly synthetic, the FE contract wire shapes) ——
 
@@ -483,7 +466,6 @@ const ROUTES: RouteSpec[] = [
   {
     name: "/rwa/[id] (workspace)",
     render: async () => {
-      stub.budgetWidget = true;
       serve({
         "/api/rwas": rwas,
         [`/api/rwas/${RWA_ID}/cohort`]: cohort,
@@ -535,7 +517,7 @@ const ROUTES: RouteSpec[] = [
     name: "/methodology",
     render: async () => {
       // The route is request-time now: it renders the real budget panel
-      // over the usage fixture (the stub stays reserved for the workspace).
+      // over the usage fixture.
       serve({ "/api/key-usage": usage });
       const { container } = render(await MethodologyPage());
       return container;
@@ -579,7 +561,6 @@ describe("public routes axe sweep", () => {
     cleanup();
     vi.useRealTimers();
     vi.resetAllMocks();
-    stub.budgetWidget = false;
   });
 
   for (const route of ROUTES) {
@@ -607,7 +588,6 @@ describe("watchlist keyboard walkthrough", () => {
   afterEach(() => {
     cleanup();
     vi.resetAllMocks();
-    stub.budgetWidget = false;
   });
 
   it("tab order follows DOM order over the row links, attribution and methodology link", async () => {

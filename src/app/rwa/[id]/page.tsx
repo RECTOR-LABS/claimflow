@@ -15,11 +15,11 @@ import {
 } from "@/components/workspace/cohort-table";
 import { EvaluationStatus } from "@/components/workspace/evaluation-status";
 import { FloorWarnings } from "@/components/workspace/floor-warnings";
-import { BudgetWidget } from "@/components/watchlist/budget-widget";
+import { workspaceLead } from "@/lib/reader";
 
-// The per-RWA workspace (SPEC-FE §2): the canonical RWA selector, the frozen
-// cohort review with visible floors, the evaluation status, and the API
-// budget. Same fail-closed contract as the watchlist front door: the API
+// The per-RWA workspace (SPEC-FE §2): the plain-sentence lead, the canonical
+// RWA selector, the frozen cohort review with visible floors, and the
+// evaluation status with its technical disclosure. Same fail-closed contract as the watchlist front door: the API
 // responses arrive contract-validated, and an unreachable surface degrades
 // to its labeled state — never a partial render, never a 500.
 
@@ -57,6 +57,10 @@ export default async function RwaPage({
             cohort, every failure named.
           </p>
         ) : null}
+        {/* Reader-first lead (reader-first plan): the typed sentence, never the enum. */}
+        <p data-testid="workspace-lead" className="mt-2 text-sm text-foreground">
+          {workspaceLead(evaluation === null ? null : evaluation.status)}
+        </p>
         {rwas !== null ? (
           <div className="mt-4">
             <RwaSelector rwas={rwas.rwas} selectedId={id} />
@@ -98,7 +102,7 @@ export default async function RwaPage({
 
           <section className="mt-6">
             {evaluation === null ? (
-              <section className="rounded-2xl border border-border-subtle bg-muted/40 p-4 text-sm text-foreground-subtle">
+              <section className="glass-panel rounded-2xl p-4 text-sm text-foreground-subtle">
                 <h2 className="font-display text-base text-foreground-emphasis">
                   Evaluation status
                 </h2>
@@ -115,11 +119,7 @@ export default async function RwaPage({
         </>
       )}
 
-      <section className="mt-6">
-        <BudgetWidget />
-      </section>
-
-      <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border-subtle pt-4">
+      <footer className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-glass-border pt-4">
         <CoinGeckoAttribution />
         <Link
           href="/methodology"

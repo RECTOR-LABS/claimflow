@@ -47,7 +47,7 @@ export function CohortRefreezeNotice({
     <aside
       data-testid="cohort-refreeze-notice"
       className={
-        className ?? "rounded-2xl border border-border-subtle bg-muted/40 p-4"
+        className ?? "glass-panel rounded-2xl p-4"
       }
     >
       <h3 className="font-display text-base text-foreground-emphasis">
@@ -158,7 +158,7 @@ export function EvaluationDetail({
     evaluation.cohortHash !== currentCohortHash;
 
   return (
-    <section className={className ?? "rounded-2xl border border-border-subtle bg-muted/40 p-4"}>
+    <section className={className ?? "glass-panel rounded-2xl p-4"}>
       <h2 className="font-display text-lg text-foreground-emphasis">
         Evaluation detail
       </h2>

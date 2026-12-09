@@ -12,7 +12,7 @@ import { WatchlistRow } from "@/components/watchlist/watchlist-row";
 import { EmptyScreen } from "@/components/states/empty-screen";
 import { STATUS_VALUES, statusMessage } from "@/lib/status";
 import { formatRobustScore } from "@/lib/format";
-import { checkedLine, plainRowLabel, summarizeWatchlist } from "@/lib/reader";
+import { plainRowLabel, summarizeWatchlist } from "@/lib/reader";
 import WatchlistPage from "@/app/page";
 import { GeckoTerminalAttribution } from "@/components/attribution/gecko-terminal-attribution";
 import { apiFetch } from "@/lib/api/client";
@@ -188,7 +188,7 @@ describe("WatchlistPage", () => {
         rwaId: "tokenized-gold",
         slot: 2 as const,
         status: "blocked" as const,
-        blockedReason: "LOW_LIQUIDITY",
+        blockedReason: "LOW_LIQUIDITY" as const,
       },
       {
         rwaId: "perena-unitas",
@@ -243,7 +243,7 @@ describe("WatchlistPage", () => {
     expect(rows).toHaveLength(3);
     const blockedRow = rows.find((el) => layer1Text(el).includes(statusMessage("LOW_LIQUIDITY")));
     expect(blockedRow).toBeTruthy();
-    expect(layer1Text(blockedRow)).not.toContain("LOW_LIQUIDITY");
+    expect(layer1Text(blockedRow!)).not.toContain("LOW_LIQUIDITY");
     expect(screen.getByText("Member 1 of 3")).toBeTruthy();
     expect(screen.getByText(/Checked .* ago\./)).toBeTruthy();
     for (const rowEl of rows) {

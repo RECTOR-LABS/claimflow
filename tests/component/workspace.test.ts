@@ -327,6 +327,14 @@ describe("BudgetWidget degradation", () => {
 
 describe("MethodologyPage", () => {
   it("renders the formula constants, gates and prohibited terms", async () => {
+    // The route is request-time now: BudgetWidget reads /api/key-usage at
+    // render; serve the usage ledger fixture (pattern of
+    // tests/component/methodology.test.ts).
+    vi.mocked(apiFetch).mockResolvedValue({
+      calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+      remaining: 49_958,
+      projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
+    });
     render(await MethodologyPage());
     expect(screen.getByText("0.0001")).toBeTruthy();
     expect(screen.getByText("1.4826")).toBeTruthy();

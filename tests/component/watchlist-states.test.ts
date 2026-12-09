@@ -1,6 +1,7 @@
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Fragment, createElement } from "react";
+import { existsSync } from "node:fs";
 import axe from "axe-core";
 import type { AxeResults } from "axe-core";
 
@@ -268,5 +269,17 @@ describe("WatchlistPage", () => {
       (v) => v.impact === "critical" || v.impact === "serious",
     );
     expect(serious).toEqual([]);
+  });
+
+  it("landing video carries a poster", async () => {
+    serveFixtures();
+    render(await WatchlistPage());
+    // The demo <video> ships with the designed poster frame (relative to the
+    // app root, which vitest runs from: process.cwd() is the repo root).
+    expect(document.querySelector("video")!.getAttribute("poster")).toBe(
+      "/demo/claimflow-demo-poster.png",
+    );
+    // And the poster PNG itself exists as a committed build artifact.
+    expect(existsSync("public/demo/claimflow-demo-poster.png")).toBe(true);
   });
 });

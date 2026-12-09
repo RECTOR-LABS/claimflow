@@ -86,6 +86,7 @@ export default async function WatchlistPage() {
         <video
           className="glass-panel mt-3 aspect-video w-full rounded-2xl"
           src="https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4"
+          poster="/demo/claimflow-demo-poster.png"
           controls
           preload="metadata"
         />

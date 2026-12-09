@@ -42,7 +42,7 @@ async function recordBeat(browser, name, cookies, run) {
 
 // Slow, deliberate cursor drift toward an element (one anchor per beat).
 async function driftTo(page, selector, steps = 8) {
-  const el = page.locator(selector).first();
+  const el = typeof selector === "string" ? page.locator(selector).first() : selector;
   await el.scrollIntoViewIfNeeded();
   const box = await el.boundingBox();
   if (!box) return;
@@ -78,11 +78,12 @@ const beats = {
   "3": { secs: 25, run: async (page) => {
     await page.goto(`${BASE}/rwa/synthetic-gold`, { waitUntil: "networkidle" });
     await driftTo(page, "section table, section h2");
-    await sleep(20000);
+    await sleep(23000);
   }},
   "4": { secs: 25, run: async (page) => {
     await page.goto(`${BASE}/rwa/synthetic-gold`, { waitUntil: "networkidle" });
-    await driftTo(page, "main section:last-of-type");
+    await page.getByRole("heading", { name: "Evaluation status" }).scrollIntoViewIfNeeded();
+    await driftTo(page, "text=Evaluation status");
     await sleep(12000);
     await page.goto(`${BASE}/evidence/seed-demo-001`, { waitUntil: "networkidle" });
     await sleep(9000);
@@ -102,10 +103,22 @@ const beats = {
   "6": { secs: 20, run: async (page) => {
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     await driftTo(page, "main section article, main section li, main section > div");
-    await sleep(8000);
+    // Shot list beat 6: open the blocked members' Technical detail
+    // disclosures on camera — the enum code + exact datum, one click each.
+    const detail = page.getByText("Technical detail");
+    const staleRow = detail.nth(1);
+    await staleRow.scrollIntoViewIfNeeded();
+    await driftTo(page, staleRow);
+    await staleRow.click();
+    await sleep(2500);
+    const noRouteRow = detail.nth(2);
+    await noRouteRow.scrollIntoViewIfNeeded();
+    await driftTo(page, noRouteRow);
+    await noRouteRow.click();
+    await sleep(2500);
     await page.goto(`${BASE}/editor/editions/2026-12-07`, { waitUntil: "networkidle" });
     await driftTo(page, "main h1");
-    await sleep(9000);
+    await sleep(10000);
   }},
   "7": { secs: 20, run: async (page) => {
     await page.goto(`${BASE}/claims/seed-demo-001`, { waitUntil: "networkidle" });
@@ -130,8 +143,8 @@ const beats = {
     await page.waitForLoadState("networkidle");
     await driftTo(page, "article h1");
     await sleep(6000);
-    await page.getByRole("heading", { name: "How CoinGecko API is used" }).scrollIntoViewIfNeeded();
-    await sleep(4000);
+    await page.getByText("conservative full evaluation uses at most 25 external calls").first().scrollIntoViewIfNeeded();
+    await sleep(4500);
   }},
 };
 

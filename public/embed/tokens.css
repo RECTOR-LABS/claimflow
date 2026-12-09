@@ -154,6 +154,31 @@
   font-weight: 600;
   color: var(--foreground-emphasis);
 }
+.cf-embed__headline {
+  margin: 0 0 4px;
+  font-family: var(--font-display-embed);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground-emphasis);
+}
+.cf-embed__status {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--foreground-subtle);
+}
+.cf-embed__tech-link {
+  margin: 12px 0 0;
+  font-size: 0.8125rem;
+  color: var(--foreground-muted);
+}
+.cf-embed__tech-link a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.cf-embed__tech-link a:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
 .cf-embed__banner {
   margin: 12px 0 0;
   padding: 8px 12px;

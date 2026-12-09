@@ -17,6 +17,7 @@ import {
   type Repos,
 } from "@/lib/repositories/types";
 import { buildEmbedTokensCss } from "../../scripts/build-embed-assets";
+import { EMBED_PLAIN_HEADLINE, embedPlainStatus } from "@/lib/reader";
 
 // The embed surfaces (plan Task 32, SPEC-FE §9/§11.1): `/embed/{claimId}` is
 // a standalone script-free document — zero `<script>`, zero `style=`, zero
@@ -276,18 +277,60 @@ describe("GET /embed/[claimId]", () => {
     // name is seeded), and the chart names the bundle's target issuer.
     expect(html).toContain(bundle.cohort.canonicalId);
     expect(html).toContain(bundle.cohort.targetIssuerId);
-    // The claim sentence is the first content element.
-    const card = html.slice(html.indexOf('data-testid="embed-card"'));
-    const sentence = card.slice(
-      card.indexOf('data-testid="embed-claim-sentence"'),
-    );
+    // The plain headline and status line open the card, and the claim
+    // sentence stays the card's first heading.
+    expect(html).toContain('data-testid="embed-headline"');
+    expect(html).toContain(EMBED_PLAIN_HEADLINE);
+    expect(html).toContain('data-testid="embed-status-line"');
+    expect(html).toContain(embedPlainStatus(claimFixture()));
+    const cardStart = html.indexOf('data-testid="embed-card"');
+    const headlineIdx = html.indexOf('data-testid="embed-headline"');
+    const statusIdx = html.indexOf('data-testid="embed-status-line"');
+    const sentenceIdx = html.indexOf('data-testid="embed-claim-sentence"');
+    expect(headlineIdx).toBeGreaterThan(cardStart);
+    expect(statusIdx).toBeGreaterThan(headlineIdx);
+    expect(sentenceIdx).toBeGreaterThan(statusIdx);
+    const card = html.slice(cardStart);
+    const sentenceIdx2 = card.indexOf('data-testid="embed-claim-sentence"');
+    const sentence = card.slice(sentenceIdx2);
     expect(sentence).toContain("Wrapper A");
     expect(sentence.indexOf("<h1")).toBeLessThan(
       sentence.indexOf("Wrapper A"),
     );
+    // The sentence stays first: its index precedes every other section.
+    for (const section of [
+      'class="cf-embed__stats"',
+      'class="cf-embed__figure"',
+      'aria-label="Claim context"',
+      'aria-label="Independent verification"',
+      'data-testid="embed-tech-link"',
+      'aria-label="Counterarguments"',
+      'data-testid="embed-attribution"',
+    ]) {
+      const idx = card.indexOf(section);
+      expect(idx, `${section} before the sentence`).toBeGreaterThan(
+        sentenceIdx2,
+      );
+    }
     // The context row renders the formatted base hour, not the raw pin — the
     // seed's plain-hour 14 keeps today's bytes.
     expect(html).toContain(formatBaseHour(bundle.claim.baseHour));
+  });
+
+  it("technical fields become a link-out to the evidence page", async () => {
+    const repos = createRepos("memory");
+    await seed(repos);
+    const html = await (await renderEmbed(repos)).text();
+    expect(html).toContain('data-testid="embed-tech-link"');
+    expect(html).toContain(`href="/evidence/${CLAIM_ID}"`);
+    // Link-out opens a new tab: navigating the iframe itself would hit the
+    // app CSP's frame-ancestors 'none' and destroy the embed.
+    expect(html).toContain('target="_blank"');
+    // No disclosure inside the iframe: the formula version, cohort hash,
+    // and RPC slot bytes must not render anywhere in the document.
+    expect(html).not.toContain("v1.2.0");
+    expect(html).not.toContain(COHORT_HASH.slice(0, 8));
+    expect(html).not.toContain("314159265");
   });
 
   it("base hour renders the human UTC hour for an epoch-ms pin, never the raw number", async () => {

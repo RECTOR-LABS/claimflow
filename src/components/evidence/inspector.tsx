@@ -8,6 +8,7 @@ import { CopyBundleJsonButton } from "@/components/evidence/copy-bundle-json";
 import { RecomputeGuide } from "@/components/evidence/recompute-guide";
 import { StaleCacheNotice } from "@/components/evidence/provenance-table";
 import { EmptyScreen } from "@/components/states/empty-screen";
+import { INSPECTOR_INTRO } from "@/lib/reader";
 import type { EvidenceBundlePayload } from "@/lib/api/contracts";
 import { stableStringify } from "@/lib/evidence/stable-stringify";
 import { cn } from "@/lib/utils";
@@ -28,7 +29,7 @@ function PublicationHead({ bundle }: { bundle: EvidenceBundlePayload }) {
   return (
     <header
       data-testid="publication-head"
-      className="rounded-2xl border border-border-subtle bg-muted/30 p-5"
+      className="glass-panel rounded-2xl p-5"
     >
       <p className="text-xs text-foreground-subtle">
         Publication evidence · evidence-schema@{bundle.schemaVersion}
@@ -121,7 +122,7 @@ export function EvidenceInspector({
               <Link
                 href="/methodology"
                 className={cn(
-                  "rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  "glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent",
                 )}
               >
                 Read the methodology
@@ -139,9 +140,11 @@ export function EvidenceInspector({
       <h1 className="font-display text-2xl text-foreground-emphasis">
         Evidence {bundle.claim.claimId}
       </h1>
-      <p className="mt-1 text-sm text-foreground-subtle">
-        The pinned recomputation record for the published claim: every
-        load-bearing input, and nothing else.
+      <p
+        data-testid="inspector-intro"
+        className="mt-1 text-sm text-foreground-subtle"
+      >
+        {INSPECTOR_INTRO}
       </p>
 
       {bundle.sourceCalls.some((call) => call.cacheStatus === "STALE_CACHE") ? (
@@ -180,7 +183,7 @@ export function EvidenceInspector({
               download
               data-testid="bundle-download"
               className={cn(
-                "rounded-lg border border-border-subtle px-3 py-1.5 text-sm text-foreground transition-colors hover:border-border-emphasis hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "glass-panel rounded-lg px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-glass-bg-raised hover:ring-4 hover:ring-border-subtle focus-visible:border-border-emphasis focus-visible:glow-accent",
               )}
             >
               Download the pinned bundle (.json)
@@ -195,7 +198,7 @@ export function EvidenceInspector({
         </p>
         <pre
           data-testid="bundle-json-pre"
-          className="mt-3 max-h-96 overflow-auto rounded-lg border border-border-subtle bg-muted/30 p-3 font-mono text-xs leading-relaxed"
+          className="glass-panel mt-3 max-h-96 overflow-auto rounded-lg p-3 font-mono text-xs leading-relaxed"
         >
           <code>{JSON.stringify(bundle, null, 2)}</code>
         </pre>

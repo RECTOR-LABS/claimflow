@@ -308,6 +308,23 @@ describe("EvidenceInspector", () => {
     expect(screen.queryByTestId("bundle-tree")).toBeNull();
   });
 
+  it("plain intro renders above the publication head", () => {
+    render(
+      createElement(EvidenceInspector, {
+        claimId: "claim-fixture-001",
+        bundle: bundle(),
+      }),
+    );
+    const intro = screen.getByTestId("inspector-intro");
+    expect(intro.textContent).toBe(
+      "This is the pinned evidence behind the claim — every input, hash, and provenance record that produced it, readable without trusting the card.",
+    );
+    const head = screen.getByTestId("publication-head");
+    expect(
+      intro.compareDocumentPosition(head) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it("publication renders reviewedBy next to the evidence hash", () => {
     render(
       createElement(EvidenceInspector, {

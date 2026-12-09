@@ -19,6 +19,10 @@ export const MEMBER_COUNT = 3;
 /** Embed plain-text headline. */
 export const EMBED_PLAIN_HEADLINE = "ClaimFlow — evidence-checked divergence research";
 
+/** Evidence inspector's plain intro sentence (pinned verbatim by the reader-first plan). */
+export const INSPECTOR_INTRO =
+  "This is the pinned evidence behind the claim — every input, hash, and provenance record that produced it, readable without trusting the card.";
+
 /**
  * Editorial vocabulary per row status (PRD §11). Exhaustive over
  * `WatchlistRowStatus` — a new row status is a compile error here.

@@ -14,8 +14,9 @@ import { cn } from "@/lib/utils";
 // The bundle tree (SPEC-FE §1.3, SPEC-BE §12): one Accordion over the
 // bundle's sections — claim, cohort, buckets, computed, sourceCalls,
 // quoteCheck, mintCheck, corporateAction, and revision when present — so a
-// reader can walk every load-bearing input. Monochrome-first document
-// layout: serif section headings over Inter body, tabular-nums values in
+// reader can walk every load-bearing input. Dark chart-forward register per
+// design.md: Space Grotesk (`font-display`) section headings over body text,
+// tabular-nums values in
 // right-aligned rows, hashes monospace and unwrapped at full length. The
 // claim and computed sections open by default; the accordion-down/up settle
 // is the accordion's own motion-safe animation with the reduced-motion

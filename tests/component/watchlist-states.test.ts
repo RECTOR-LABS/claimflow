@@ -281,5 +281,17 @@ describe("WatchlistPage", () => {
     );
     // And the poster PNG itself exists as a committed build artifact.
     expect(existsSync("public/demo/claimflow-demo-poster.png")).toBe(true);
+    // First-fold placement (submission polish): the demo recording lives in
+    // the hero header — it precedes the reproduce panel in DOM order.
+    const hero = screen.getByRole("banner");
+    expect(hero.querySelector("video")).toBe(document.querySelector("video"));
+    const video = document.querySelector("video")!;
+    const reproduceHeading = screen.getByRole("heading", {
+      name: /reproduce/i,
+    });
+    expect(
+      video.compareDocumentPosition(reproduceHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

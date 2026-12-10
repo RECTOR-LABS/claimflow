@@ -149,6 +149,22 @@ export default async function WatchlistPage() {
         <p className="mt-2 text-xs text-foreground-muted">
           The demo claim uses synthetic data — never observed market data.
         </p>
+
+        {/* Demo recording, first fold (design.md §7: the section stays,
+            relocated into the hero by RECTOR's submission-polish directive). */}
+        <section className="mt-6">
+          <h2 className="font-display text-xl text-foreground-emphasis">
+            Demo recording
+          </h2>
+          <p className="mt-1 text-xs text-foreground-muted">2:51</p>
+          <video
+            className="glass-panel mt-3 aspect-video w-full rounded-2xl"
+            src="https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4"
+            poster="/demo/claimflow-demo-poster.png"
+            controls
+            preload="metadata"
+          />
+        </section>
       </header>
 
       {/* 2. Reproduce panel — the machinery, demonstrated */}
@@ -290,21 +306,6 @@ export default async function WatchlistPage() {
             ))}
           </ol>
         )}
-      </section>
-
-      {/* Demo recording (design.md §7: the section stays) */}
-      <section className="mt-12">
-        <h2 className="font-display text-xl text-foreground-emphasis">
-          Demo recording
-        </h2>
-        <p className="mt-1 text-xs text-foreground-muted">2:51</p>
-        <video
-          className="glass-panel mt-3 aspect-video w-full rounded-2xl"
-          src="https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4"
-          poster="/demo/claimflow-demo-poster.png"
-          controls
-          preload="metadata"
-        />
       </section>
 
       {/* 7. Under the hood */}

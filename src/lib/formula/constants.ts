@@ -25,6 +25,14 @@ export const CORPORATE_ACTION_SUPPRESSION_MS = 24 * 3_600_000;
 /** xStocks documented ±15-minute interaction pause around activation (§6). */
 export const CORPORATE_ACTION_PAUSE_MS = 15 * 60_000;
 
+/** The trailing evaluation window (CoinGecko `market_chart` `days: 7`):
+ * the span both the evaluator's charts and any pinned `baseHour` must live
+ * inside. Single source of truth for the baseHour-expiry predicate — the
+ * evaluator stops (INSUFFICIENT_DATA) when the pinned bucket is missing
+ * from this window; discovery's drift check uses the same span so the two
+ * sites cannot drift apart. */
+export const CHART_WINDOW_MS = 7 * 24 * 3_600_000;
+
 /** A multiplier change applied inside this window is a structural break (§6):
  * pre/post units cannot be compared and history is never silently rebased. */
 export const CORPORATE_ACTION_BREAK_WINDOW_MS = 7 * 24 * 3_600_000;

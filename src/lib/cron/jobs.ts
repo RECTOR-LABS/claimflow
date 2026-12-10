@@ -3,6 +3,7 @@ import { BudgetExceededError, UsageRecorder } from "@/lib/budget/usage";
 import { KEY_CACHE_KEY, type CoinGeckoClient } from "@/lib/cg/client";
 import type { MarketRow, RwaDetail, TickerPage } from "@/lib/cg/schemas";
 import { FORMULA_VERSION, freezeCohort } from "@/lib/cohort/freeze";
+import { CHART_WINDOW_MS } from "@/lib/formula/constants";
 import {
   buildDossier,
   MIN_COHORT_ISSUERS,
@@ -345,7 +346,16 @@ async function discoverMember(
     dossier.issuers.map((member) => [member.coinId, member.issuerId]),
   );
   const latest = await deps.repos.cohorts.latestByCanonicalId(row.rwaId);
-  if (latest !== null && !(await cohortHasDrifted(latest, coinToIssuer, issuerIds, target.issuerId))) {
+  if (
+    latest !== null &&
+    !(await cohortHasDrifted(
+      latest,
+      coinToIssuer,
+      issuerIds,
+      target.issuerId,
+      now().getTime(),
+    ))
+  ) {
     return {
       rwaId: row.rwaId,
       eligible: true,
@@ -427,12 +437,22 @@ function dossierDeps(client: CoinGeckoClient): DossierDeps {
  * tokens or an unreproducible hash are drift, and drift is the discovery
  * job's refresh trigger — never the evaluator's.
  */
-async function cohortHasDrifted(
+export async function cohortHasDrifted(
   latest: { cohortHash: string; canonicalId: string; issuerTokenIds: string[]; baseHour: number; formulaVersion: string },
   coinToIssuer: Map<string, string>,
   issuerIds: string[],
   targetIssuerId: string,
+  nowMs: number,
 ): Promise<boolean> {
+  // Age-out: the evaluator (evaluate.ts) stops with INSUFFICIENT_DATA the
+  // moment the pinned baseHour bucket falls outside the trailing
+  // CHART_WINDOW_MS chart window — the same span `market_chart(days: 7)`
+  // returns. Share that predicate (formula/constants.ts) so the two sites
+  // cannot drift apart: an expired pin is drift, and drift is discovery's
+  // refresh trigger, so the next tick re-freezes with a current baseHour
+  // instead of the gate dead-zoning forever. The pinned membership,
+  // target, and decisions of record are otherwise untouched.
+  if (nowMs - latest.baseHour >= CHART_WINDOW_MS) return true;
   const pinnedIssuerIds: string[] = [];
   for (const coinId of latest.issuerTokenIds) {
     const issuerId = coinToIssuer.get(coinId);

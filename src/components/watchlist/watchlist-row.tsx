@@ -52,17 +52,17 @@ export function WatchlistRow({
     <li
       data-testid="reader-row"
       className={cn(
-        "flex flex-col gap-3 px-4 py-4",
+        "flex flex-col gap-3 px-5 py-3 sm:px-6 md:flex-row md:items-start md:justify-between",
         className,
       )}
     >
-      <div>
+      <div className="min-w-0 flex-1">
         {/* SPEC-FE §3: the front door links into each per-RWA workspace;
          * the member id is the link, so the row's name survives focus. */}
         <p className="flex flex-wrap items-center gap-2">
           <Link
             href={`/rwa/${row.rwaId}`}
-            className="font-display text-base text-foreground-emphasis underline-offset-4 transition-colors hover:text-primary-emphasis hover:underline focus-visible:glow-accent"
+            className="font-display text-base font-medium text-foreground-emphasis underline-offset-4 transition-colors hover:text-primary-emphasis hover:underline focus-visible:glow-accent"
           >
             {row.rwaId}
           </Link>
@@ -76,20 +76,20 @@ export function WatchlistRow({
             {plainRowLabel(row.status)}
           </span>
         </p>
-        <p className="mt-1 text-xs text-foreground-subtle">
+        <p className="mt-1 text-xs text-foreground-muted">
           Member {row.slot} of {MEMBER_COUNT}
         </p>
         {layerOne(row)}
         <p className="mt-1 text-xs tabular-nums text-foreground-muted">
           {checkedLine(row.lastCycleAt, new Date().toISOString())}
         </p>
-        <details className="mt-1">
-          <summary className="cursor-pointer rounded-md px-1 py-0.5 text-xs text-foreground-subtle hover:text-foreground focus-visible:glow-accent">
-            Technical detail
-          </summary>
-          <div className="mt-2">{disclosure(row, thresholds)}</div>
-        </details>
       </div>
+      <details className="shrink-0 md:w-56 md:border-l md:border-glass-border md:pl-5 lg:w-64">
+        <summary className="w-fit cursor-pointer rounded-md px-1 py-0.5 text-xs text-foreground-subtle transition-colors hover:text-foreground focus-visible:glow-accent">
+          Technical detail
+        </summary>
+        <div className="mt-3 text-sm">{disclosure(row, thresholds)}</div>
+      </details>
     </li>
   );
 }

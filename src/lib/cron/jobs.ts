@@ -296,6 +296,22 @@ async function discoverMember(
     return { rwaId: row.rwaId, eligible: false, reason: dossier.reason, proposed: false };
   }
 
+  // §7.1 bootstrap: discovery is the first time the registry sees these
+  // issuers, so persist every not-yet-registered one as `unreviewed`.
+  // Idempotent by construction — only rows `byId` returned null for are
+  // written, so an editor's approved/rejected verdict is never overwritten;
+  // the approved-filter below still excludes them until review.
+  for (const issuer of dossier.issuers) {
+    if ((await deps.repos.issuers.byId(issuer.issuerId)) !== null) continue;
+    await deps.repos.issuers.put({
+      id: issuer.issuerId,
+      name: issuer.name,
+      termsUrl: `https://www.coingecko.com/en/coins/${issuer.coinId}`,
+      termsReviewStatus: "unreviewed",
+      reviewer: "discovery bootstrap (pre-review)",
+    });
+  }
+
   // §7.1 step 4: identity/terms review that cannot be established excludes
   // the issuer before the pin — the same filter the evaluation freeze runs.
   const approved: typeof dossier.issuers = [];

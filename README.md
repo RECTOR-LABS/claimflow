@@ -148,19 +148,19 @@ A reviewer can recompute every headline value from a clean clone. Clone the repo
 
 Mapped to the track page's exact requirements:
 
-- [ ] Public GitHub repository (this one), all work built from 1 Dec 2026 onward, with a README section documenting the build window even for new work.
-- [ ] Working end-to-end build a judge can run from the README in ≤ 15 minutes from a clean clone, reaching a live app or demo at the production URL **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1; DNS via Cloudflare/rectorspace.com wired at deployment — `docs/DESIGN-ADR.md` ADR-014).
-- [ ] Brand assets in place per `docs/SPEC-UIUX.md` §12: logo (SVG wordmark + mark), favicon set (SVG favicon, `favicon.ico` 16/32, apple-touch 180px, maskable PWA 192/512), og-image 1200×630 — built at implementation phase, before demo recording.
-- [ ] One project in one track (Analytics — people read what ClaimFlow produces).
-- [ ] CoinGecko data drives cohort, series, venue checks, and formula — §4 above, detailed in `docs/SPEC-BE.md` §4.
-- [ ] Solana load-bearing via onchain data, quote-only order, and read-only RPC — §5 above.
-- [ ] README setup steps + `.env.example` with placeholder names only and a no-real-keys warning.
-- [ ] Two to four screenshots or GIFs (cohort review, claim card, Solana evidence, weekly edition), synthetic fixtures visibly labeled.
-- [ ] Demo video, ≤ 3 minutes, public link (YouTube/Loom/X), including at least one failure path — never cut from a failed quote to polished success.
-- [ ] CoinGecko/GeckoTerminal attribution wherever data is shown (workspace, card, edition, embed, evidence JSON, video frames).
-- [ ] Exactly one complimentary Analyst key; no webhooks; no rate-limit workarounds; no leaked keys; no fabricated results; no recipe reskin.
-- [ ] At least one canonical edition: verified claim or honest no-claim with rejection reason, plus the pinned evidence bundle and independent-review record.
-- [ ] Watchlist (`/`) renders the K = 3 members as fail-closed per-RWA status rows (no blank row), and the deterministic edition selection rule is shown, not hidden.
+- [x] Public GitHub repository (this one), all work built from 1 Dec 2026 onward, with a README section documenting the build window even for new work.
+- [x] Working end-to-end build a judge can run from the README in ≤ 15 minutes from a clean clone, reaching a live app or demo at the production URL **https://claimflow.rectorspace.com** (Vercel Pro custom domain on LABS-1; DNS via Cloudflare/rectorspace.com wired at deployment — `docs/DESIGN-ADR.md` ADR-014).
+- [x] Brand assets in place per `docs/SPEC-UIUX.md` §12: logo (SVG wordmark + mark), favicon set (SVG favicon, `favicon.ico` 16/32, apple-touch 180px, maskable PWA 192/512), og-image 1200×630 — built at implementation phase, before demo recording.
+- [x] One project in one track (Analytics — people read what ClaimFlow produces).
+- [x] CoinGecko data drives cohort, series, venue checks, and formula — §4 above, detailed in `docs/SPEC-BE.md` §4.
+- [x] Solana load-bearing via onchain data, quote-only order, and read-only RPC — §5 above.
+- [x] README setup steps + `.env.example` with placeholder names only and a no-real-keys warning.
+- [x] Two to four screenshots or GIFs (cohort review, claim card, Solana evidence, weekly edition), synthetic fixtures visibly labeled.
+- [x] Demo video, ≤ 3 minutes, public link: **[claimflow-demo.mp4 (2:51)](https://zbflo2nkteyqpkj1.public.blob.vercel-storage.com/demo/claimflow-demo.mp4)** — hosted on Vercel Blob, viewable by anyone with the link, including the honest no-claim cycle path — never cut from a failed quote to polished success.
+- [x] CoinGecko/GeckoTerminal attribution wherever data is shown (workspace, card, edition, embed, evidence JSON, video frames).
+- [x] Exactly one complimentary Analyst key; no webhooks; no rate-limit workarounds; no leaked keys; no fabricated results; no recipe reskin.
+- [x] At least one canonical edition: verified claim or honest no-claim with rejection reason, plus the pinned evidence bundle and independent-review record.
+- [x] Watchlist (`/`) renders the K = 3 members as fail-closed per-RWA status rows (no blank row), and the deterministic edition selection rule is shown, not hidden.
 
 ## Screenshots
 

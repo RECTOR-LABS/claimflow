@@ -71,6 +71,27 @@ export default async function MethodologyPage() {
 
       <section className="mt-8">
         <h2 className="font-display text-lg text-foreground-emphasis">
+          Day-1 cohort terms approvals — basis of record
+        </h2>
+        <p className="mt-2 text-sm text-foreground">
+          The Day-1 watchlist cohorts were ratified from the committed G3
+          dossier ranking (
+          <span className="font-mono text-xs">
+            evidence/day-1/g3-dossier.json
+          </span>
+          ). The issuer terms-review approvals recorded in the production
+          audit trail for these cohorts stand on that ratified ranking and the
+          owner&apos;s delegation — not on a per-issuer terms-document review;
+          each registry row links the issuer&apos;s CoinGecko page as its
+          reference. A per-issuer terms pass by a named reviewer is required
+          before any post-hackathon cohort freeze. The fail-closed review
+          doctrine governs every live pipeline action: no approval, no cohort;
+          no named reviewer, no publication.
+        </p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="font-display text-lg text-foreground-emphasis">
           The formula
         </h2>
         <p className="mt-2 text-sm text-foreground">

@@ -79,13 +79,33 @@ function disclosureOf(rowEl: HTMLElement): HTMLDetailsElement {
   return el;
 }
 
-/** Strict table: the page reads only /api/watchlist; anything else is a
- * render contract change and must fail loudly. */
+/** Strict table: the page reads exactly these endpoints and nothing else;
+ * anything else is a render contract change and must fail loudly. */
 function serve(body: { rows: unknown[] }): void {
+  const seedBundleFixture = {
+    claim: {
+      claimId: "seed-demo-001",
+      formulaVersion: "return-path-v1",
+      cohortHash: "a".repeat(64),
+      baseHour: 1796104800000,
+      asOf: NOW,
+      completedAt: NOW,
+      sign: "positive" as const,
+    },
+  };
+  const usage = {
+    calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
+    remaining: 49_958,
+    projection: { perCycle: 25, raw14d: 25_200, withContingency: 37_800 },
+  };
   vi.mocked(apiFetch).mockImplementation((path) =>
     path === "/api/watchlist"
       ? Promise.resolve(body)
-      : Promise.reject(new Error(`unexpected read: ${path}`)),
+      : path === "/api/evidence/seed-demo-001"
+        ? Promise.resolve(seedBundleFixture)
+        : path === "/api/key-usage"
+          ? Promise.resolve(usage)
+          : Promise.reject(new Error(`unexpected read: ${path}`)),
   );
 }
 

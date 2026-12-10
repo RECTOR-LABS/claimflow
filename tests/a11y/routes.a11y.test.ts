@@ -73,6 +73,21 @@ const watchlist = {
   ],
 };
 
+// The landing telemetry strip reads the pinned seed bundle's publication
+// metadata (formula version, cohort hash, as-of) alongside the key budget;
+// the mock returns the fields the strip renders.
+const seedBundleFixture = {
+  claim: {
+    claimId: CLAIM_ID,
+    formulaVersion: "return-path-v1",
+    cohortHash: "a".repeat(64),
+    baseHour: 14,
+    asOf: NOW,
+    completedAt: NOW,
+    sign: "positive" as const,
+  },
+};
+
 const usage = {
   calls: [{ provider: "coingecko", endpoint: "/coins/markets", count: 42 }],
   remaining: 49_958,
@@ -453,7 +468,11 @@ const ROUTES: RouteSpec[] = [
   {
     name: "/ (watchlist)",
     render: async () => {
-      serve({ "/api/watchlist": watchlist });
+      serve({
+        "/api/watchlist": watchlist,
+        "/api/evidence/seed-demo-001": seedBundleFixture,
+        "/api/key-usage": usage,
+      });
       const { container } = render(await WatchlistPage());
       return container;
     },
@@ -590,7 +609,11 @@ describe("watchlist keyboard walkthrough", () => {
   });
 
   it("tab order follows DOM order over the row links, attribution and methodology link", async () => {
-    serve({ "/api/watchlist": watchlist });
+    serve({
+      "/api/watchlist": watchlist,
+      "/api/evidence/seed-demo-001": seedBundleFixture,
+      "/api/key-usage": usage,
+    });
     const { container } = render(await WatchlistPage());
     expect(screen.getByRole("heading", { name: "ClaimFlow" })).toBeTruthy();
 

@@ -24,6 +24,7 @@ import {
 import { cumulativeReturns, divergenceAgainstPeers } from "@/lib/formula/median";
 import { evidenceGrade } from "@/lib/formula/grade";
 import {
+  CHART_DAYS,
   CORPORATE_ACTION_BREAK_WINDOW_MS,
   CORPORATE_ACTION_PAUSE_MS,
   CORPORATE_ACTION_SUPPRESSION_MS,
@@ -218,12 +219,12 @@ async function fetchCharts(
 ): Promise<Map<string, PricePoint[]>> {
   const perIssuer = new Map<string, PricePoint[]>();
   for (const coinId of coinIds) {
-    const chart = await deps.client.marketChart(coinId);
+    const chart = await deps.client.marketChart(coinId, CHART_DAYS);
     assertLive(chart.meta, "/coins/{id}/market_chart");
     record({
       provider: "coingecko",
       endpoint: "/coins/{id}/market_chart",
-      sanitizedParams: { coinId, days: 7 },
+      sanitizedParams: { coinId, days: CHART_DAYS },
       requestId: "",
       fetchedAt: chart.meta.fetchedAt,
       httpStatus: 200,

@@ -7,10 +7,10 @@ import { nonceCsp } from "@/lib/csp";
 // per the Next.js 15 CSP guide. The policy is set both on the response and
 // on the forwarded request headers: Next parses the request CSP during SSR
 // and attaches the nonce to its framework/flight scripts, and `x-nonce`
-// carries it for any manual script tag. The embed and cron surfaces are
-// matcher-excluded — the embed card and the pinned evidence JSON answer to
-// the frozen §11.1 policy from next.config.ts, and the cron routes keep
-// their bearer guard untouched.
+// The embed surface is matcher-excluded — the embed card answers to the
+// frozen §11.1 policy from next.config.ts. The /api/* gate runs first
+// regardless of the matcher (see below): parked routes answer 410 before
+// any handler, provider, or database call.
 
 /** The public evidence URL `/evidence/{claimId}.json` is rewritten onto the
  * pinned-bundle route handler (§9.3): a page.tsx and a route.ts cannot
@@ -25,16 +25,14 @@ const EVIDENCE_JSON = /^\/evidence\/([A-Za-z0-9_-]+)\.json$/;
  * own RegExp from the exported config instead of repeating the string. The
  * asset extensions are the public files (favicon, brand marks, embed
  * styles); `.json` is deliberately absent — the evidence URL must reach
- * the middleware to be rewritten. `api/evidence` is excluded so a direct
- * GET /api/evidence/{claimId} serves the route handler's explicit EMBED_CSP
- * alone — the app nonce policy must not stack a stricter frame-ancestors on
- * top of the §11.1 embed contract; the /evidence/{claimId}.json rewrite
- * path is unaffected and still matches. */
+ * the middleware to be rewritten. `/api/*` is deliberately NOT excluded:
+ * it must reach the middleware so the parked gate below can answer 410
+ * before any route handler runs. */
 export const config = {
   matcher: [
     {
       source:
-        "/((?!embed|api/cron|api/evidence|_next/static|_next/image|favicon.ico|.*\\.(?:css|js|map|txt|xml|svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+        "/((?!embed|_next/static|_next/image|favicon.ico|.*\\.(?:css|js|map|txt|xml|svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
     },
   ],
 };
@@ -42,7 +40,20 @@ export const config = {
 const MATCHED = new RegExp(`^${config.matcher[0].source}$`);
 
 export function middleware(request: NextRequest): NextResponse {
-  // The evidence surface is an embed surface: return the rewrite before any
+  // Parked gate: every /api/* route answers 410 while the project is
+  // parked (hackathon wind-down). Fires before the evidence rewrite, the
+  // matcher guard, and any handler/provider/DB call. Set API_PARKED=0 to
+  // re-enable the API surface.
+  if (
+    request.nextUrl.pathname.startsWith("/api/") &&
+    process.env.API_PARKED !== "0"
+  ) {
+    return NextResponse.json(
+      { status: "parked", reason: "project parked — hackathon wind-down 2026-12-25" },
+      { status: 410 },
+    );
+  }
+
   // nonce/CSP is attached, so the §11.1 policy that next.config headers
   // applies on the pre-rewrite path is never overwritten by the app policy.
   const evidence = EVIDENCE_JSON.exec(request.nextUrl.pathname);

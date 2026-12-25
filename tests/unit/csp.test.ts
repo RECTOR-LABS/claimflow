@@ -28,36 +28,39 @@ describe("csp policies", () => {
 });
 
 describe("middleware", () => {
-  it("middleware skips embed and cron paths", () => {
-    // the production matcher excludes those surfaces outright
+  it("middleware skips embed paths", () => {
+    // the production matcher excludes the embed surface outright; /api/*
+    // is deliberately NOT excluded so the parked gate can answer 410
+    // before any route handler runs
     expect(config.matcher).toHaveLength(1);
     const source = (config.matcher as readonly { source: string }[])[0]
       .source;
     for (const excluded of [
       "embed",
-      "api/cron",
-      "api/evidence",
       "_next/static",
       "_next/image",
       "favicon.ico",
     ]) {
       expect(source).toContain(excluded);
     }
-    // the evidence JSON URL must still reach the middleware — it is
-    // rewritten onto the route handler, never excluded
-    expect(source).not.toContain("json");
+    for (const included of ["api/cron", "api/evidence"]) {
+      expect(source).not.toContain(included);
+    }
 
-    // and a direct invocation stays inert on those surfaces — a direct
-    // /api/evidence/{claimId} must serve the route handler's explicit
-    // EMBED_CSP alone, never the app nonce policy stacked on top
+    // a direct invocation stays inert on the embed surface — no app nonce
+    // policy stacked on top of the frozen §11.1 policy
+    const embed = middleware(new NextRequest("http://localhost/embed/claim_x"));
+    expect(embed.headers.get("content-security-policy")).toBeNull();
+    expect(embed.headers.get("x-middleware-request-x-nonce")).toBeNull();
+
+    // /api/* paths are gated by the parked gate: 410 with no CSP attached
     for (const path of [
-      "/embed/claim_x",
       "/api/cron/snapshot",
       "/api/evidence/claim_gold_abc_1",
     ]) {
       const response = middleware(new NextRequest(`http://localhost${path}`));
+      expect(response.status).toBe(410);
       expect(response.headers.get("content-security-policy")).toBeNull();
-      expect(response.headers.get("x-middleware-request-x-nonce")).toBeNull();
     }
   });
 

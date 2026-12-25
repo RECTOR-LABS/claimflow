@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 import { EMBED_CSP, nonceCsp } from "@/lib/csp";
 import { config, middleware } from "@/middleware";
@@ -65,6 +69,8 @@ describe("middleware", () => {
   });
 
   it("middleware rewrites evidence json to the api route", () => {
+    // API_PARKED=0: the parked gate would otherwise answer 410 pre-rewrite
+    vi.stubEnv("API_PARKED", "0");
     const response = middleware(
       new NextRequest("http://localhost/evidence/claim_gold_abc_1.json"),
     );

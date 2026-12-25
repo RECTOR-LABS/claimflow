@@ -40,14 +40,17 @@ export const config = {
 const MATCHED = new RegExp(`^${config.matcher[0].source}$`);
 
 export function middleware(request: NextRequest): NextResponse {
-  // Parked gate: every /api/* route answers 410 while the project is
-  // parked (hackathon wind-down). Fires before the evidence rewrite, the
-  // matcher guard, and any handler/provider/DB call. Set API_PARKED=0 to
+  // Parked gate: every /api/* route — and the /evidence/{claimId}.json
+  // public URL that rewrites onto /api/evidence/* — answers 410 while the
+  // project is parked (hackathon wind-down). Internal rewrites do not
+  // re-run middleware, so the evidence URL must be gated here, before the
+  // rewrite return, or a real claimId would still serve the stored bundle
+  // (DB read) with 200. Fires before the evidence rewrite, the matcher
+  // guard, and any handler/provider/DB call. Set API_PARKED=0 to
   // re-enable the API surface.
-  if (
-    request.nextUrl.pathname.startsWith("/api/") &&
-    process.env.API_PARKED !== "0"
-  ) {
+  const isApi = request.nextUrl.pathname.startsWith("/api/");
+  const isEvidenceJson = EVIDENCE_JSON.test(request.nextUrl.pathname);
+  if ((isApi || isEvidenceJson) && process.env.API_PARKED !== "0") {
     return NextResponse.json(
       { status: "parked", reason: "project parked — hackathon wind-down 2026-12-25" },
       { status: 410 },

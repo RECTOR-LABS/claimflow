@@ -26,6 +26,9 @@ describe("middleware API parked gate", () => {
     expect(middleware(request("/api/editor/login")).status).toBe(410);
     expect(middleware(request("/api/cron/snapshot")).status).toBe(410);
     expect(middleware(request("/api/evidence/claim_x_1_2")).status).toBe(410);
+    // the public evidence URL rewrites onto /api/evidence/* internally and
+    // does not re-run middleware, so the gate must catch it pre-rewrite
+    expect(middleware(request("/evidence/claim_x_1_2.json")).status).toBe(410);
   });
 
   it("passes page routes through", () => {
